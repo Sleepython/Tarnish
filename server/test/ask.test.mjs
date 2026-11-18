@@ -67,7 +67,12 @@ test('同条同问题并发只调用一次，文件缓存跨 Store 重建回放�
   Object.assign(process.env, { DEMO_MODE: 'false', LIVE_MODE: 'false', ASK_DAILY_LIMIT: '80' })
   const bar = (await readVaultSeeds())[0]
   let calls = 0
-  const client = { async *streamChat(messages) { calls++; assert.ok(messages[0].content.includes(bar.front)); await delay(10); yield '这是回答。'; yield '没有思维过程。' } }
+  const client = { async *streamChat(messages) {
+    calls++
+    assert.deepEqual(messages, [{ role: 'user', content: `「${bar.front}」（中文）常被译成「${bar.back}」（英语）。这个词在什么场合用？` }])
+    assert.doesNotMatch(messages[0].content, /银条|刻/)
+    await delay(10); yield '这是回答。'; yield '没有思维过程。'
+  } }
   try {
     const store = new FileStore(root), service = new AskService(store, client)
     const a = [], b = []

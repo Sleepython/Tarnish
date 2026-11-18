@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { SilverBar } from '../types'
 import { askStream } from '../lib/ask-stream'
 import kanshan from '../assets/kanshan/idle.webp'
+import AnswerMarkdown from './AnswerMarkdown'
 
 const presets = ['这个词在什么场合用？', '和相近的词有什么不同？', '能给一个使用例句吗？']
 
@@ -46,7 +47,7 @@ export default function AskZhihu({ bar }: { bar: SilverBar }) {
     </form>
     {(busy || answer) && <div className="ask-response" aria-busy={busy}>
       <p className="ask-attribution">由知乎直答回答{cached === true ? ' · 已读取缓存回答' : ''}</p>
-      {answer ? <div className="ask-answer">{answer}</div> : busy && <p role="status">刘看山正在想……</p>}
+      {answer ? <AnswerMarkdown text={answer} /> : busy && <p role="status">刘看山正在想……</p>}
       {!busy && !error && <p className="ask-status" role="status">回答完毕</p>}
     </div>}
     {error && <p className="error" role="alert">{error}{answer ? ' 以上为已收到的部分内容。' : ''}</p>}

@@ -51,7 +51,7 @@ export class AskService {
     flight.fromCache = false
     broadcast({ event: 'meta', data: { fromCache: false } })
     const lang = { zh: '中文', en: '英语', yue: '粤语', other: '其他语言' }
-    const content = `我在银条两面刻下了${lang[bar.frontLang]}的“${bar.front}”和${lang[bar.backLang]}译词“${bar.back}”，想请教：${question}`
+    const content = `「${bar.front}」（${lang[bar.frontLang]}）常被译成「${bar.back}」（${lang[bar.backLang]}）。${question}`
     try {
       for await (const chunk of this.client.streamChat([{ role: 'user', content }])) {
         if (flight.text.length + chunk.length > 24_000) throw new AskError('回答过长，已停止接收，未保存为完整回答。')

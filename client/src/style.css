@@ -98,7 +98,12 @@ summary { width: fit-content; padding-block: .35rem; }
 .ask-kanshan form button { justify-self: start; }
 .ask-response { margin-top: 1.5rem; border-top: 1px solid #424852; }
 .ask-attribution, .ask-status { color: #b9bec8; font-size: .85rem; }
-.ask-answer { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+.ask-answer { overflow-wrap: anywhere; line-height: 1.8; }
+.ask-answer p { margin: .7rem 0; }
+.ask-answer li { margin: .35rem 0; }
+.ask-answer li > p { margin: .25rem 0; }
+.ask-answer pre { white-space: pre-wrap; }
+.ask-answer strong { color: #f0f1f4; }
 .error, .notice { color: #f3c79b; }
 .standalone { margin-top: 2rem; color: #bec2cb; }
 .standalone form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
