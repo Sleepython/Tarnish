@@ -21,7 +21,7 @@ test('主模型 HTTP/超时/空响应/Zod 失败均只降级一套两轮流程�
       const mock = t.mock.method(globalThis, 'fetch', async (_url, init) => {
         primary++
         const body = JSON.parse(init.body)
-        assert.equal(body.temperature, 0.7)
+        assert.equal(body.temperature, 0.5)
         assert.deepEqual(body.response_format, { type: 'json_object' })
         assert.deepEqual(body.thinking, { type: 'disabled' })
         if (failure === 'timeout') throw new DOMException('timeout', 'TimeoutError')
@@ -34,8 +34,8 @@ test('主模型 HTTP/超时/空响应/Zod 失败均只降级一套两轮流程�
         return response(JSON.stringify(fallback === 1 ? {
           front: valid.front, back: valid.back, confidence: valid.confidence, answer: valid.answer,
           lost: valid.lost.map(l => ({ ...l, tangibility: 'high', exclusive_to_front: true, absence_reason: '测试理由' })), chosen_lost: [0,1],
-        } : { magic: '能让两人相遇', cost: '遗忘一次相遇', selected: 0, selected_lost: 0,
-          candidates: [0,0,1,1].map(lost_index => ({lost_index, magic: '能让两人相遇', cost: '遗忘一次相遇'})) }))
+        } : { magic: '持银条让两人相遇', cost: '遗忘一次相遇', selected: 0, selected_lost: 0,
+          candidates: [0,0,1,1].map(lost_index => ({lost_index, magic: '持银条让两人相遇', cost: '遗忘一次相遇'})) }))
       })
       const result = await generate({ word: valid.front, sourceLang: 'zh', targetLang: 'en' }, store,
         { client, retriever: { search: async () => [] } })

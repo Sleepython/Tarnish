@@ -3,11 +3,11 @@ import { performance } from 'node:perf_hooks'
 import { z } from 'zod'
 import { configureRetrieval } from './retrievers/configured.js'
 import { displayCitation } from './retrievers/types.js'
-import type { ForgeInput, SilverBar, Store } from './stores/types.js'
+import type { ForgeInput, ForgeStage, SilverBar, Store } from './stores/types.js'
 import { ZhihuClient, ZhihuError } from './zhihu/client.js'
 import { systemPrompt, magicPrompt } from './prompt.js'
 import { twoRound, type Round } from './two-round.js'
-import { fallbackConfig, modelConfig } from './llm.js'
+import { fallbackConfig, fallbackLlmConfig, modelConfig, roundSampling } from './llm.js'
 import { reserveForge } from './daily-limit.js'
 import { reserveDevice } from './live-mode.js'
 import { DemoCacheMiss, demoMode, findVaultBar } from './demo.js'
@@ -26,19 +26,20 @@ interface GenerationRecord {
 }
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
-export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string, device?: string) {
+export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string, device?: string, onStage?: (stage: ForgeStage) => void) {
   const { word, sourceLang: source, targetLang: target } = input
   const saved = await findVaultBar(input) ?? (demoMode() ? await storage.findLatest(input) : undefined)
-  if (saved) return { provider: saved.provider?.startsWith('deepseek') ? 'openai_compatible' : saved.provider?.startsWith('zhida') ? 'zhida' : 'unknown',
+  if (saved) return { provider: /^(deepseek|mimo)/.test(saved.provider || '') ? 'openai_compatible' : saved.provider?.startsWith('zhida') ? 'zhida' : 'unknown',
     model: saved.provider || 'historical-demo', word, source, target, trial, elapsedMs: 0, citations: saved.citations,
     attempts: [], result: saved, limited: false, timedOut: false, fromCache: true }
   if (demoMode()) throw new DemoCacheMiss()
   const config = modelConfig()
   const fallback = config.provider !== 'zhida' ? fallbackConfig() : undefined
+  const secondary = config.provider !== 'zhida' ? fallbackLlmConfig() : undefined
   const { retriever, client } = retrieval
   const store = storage.forgeCache
   const secret = process.env.ZHIHU_ACCESS_SECRET || ''
-  const normalKey = hash([7, systemPrompt, magicPrompt, config, fallback, word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
+  const normalKey = hash([8, systemPrompt, magicPrompt, config, secondary, fallback, roundSampling(), word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
     hash(secret), process.env.LLM_JSON_MODE === 'true'])
   const key = trial ? hash([normalKey, 'trial', trial]) : normalKey
   const cached = await store.get(key)
@@ -49,6 +50,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   await reserveDevice(store, device)
   await reserveForge(store)
   const start = performance.now()
+  onStage?.('search')
   const citations = await retriever.search(word, source, target, true)
   const zhihu = client ?? new ZhihuClient(secret, store)
   const attempts = []
@@ -63,12 +65,14 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
     const began = performance.now()
     const rounds: Round[] = []
     try {
-      const generated = await twoRound(candidate, word, source, target, citations, zhihu, round => { rounds.push(round) })
+      const generated = await twoRound(candidate, word, source, target, citations, zhihu, round => { rounds.push(round) }, undefined,
+        { fallbacks: !trial && candidate.provider !== 'zhida' && secondary ? [secondary] : [], onStage })
+      actual = { ...candidate, ...generated.models.magic }
       attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs: Math.round(performance.now() - began),
-        received: true, zodPassed: true, rounds })
+        received: true, zodPassed: true, rounds, models: generated.models })
       limited = false
       timedOut = false
-      result = { ...generated.result, provider: candidate.model, frontLang: source, backLang: target, citations: citations.map(displayCitation),
+      result = { ...generated.result, provider: [...new Set(Object.values(generated.models).map(m => m.model))].join(' + '), frontLang: source, backLang: target, citations: citations.map(displayCitation),
         id: randomUUID(), endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() }
       break
     } catch (error) {

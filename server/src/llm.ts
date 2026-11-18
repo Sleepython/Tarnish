@@ -57,16 +57,34 @@ export function finishAnswer(answer: string, magic: string) {
   return [body.trimEnd() + note, '本条银条的魔法效果是：' + magic].filter(Boolean).join('\n\n')
 }
 
-export function modelConfig() {
+export interface Sampling { temperature: number; top_p?: number }
+export function roundSampling() {
+  const number = (name: string, fallback: number, max: number) => z.coerce.number().finite().min(0).max(max).parse(process.env[name]?.trim() || fallback)
+  return { analysis: { temperature: number('ROUND1_TEMPERATURE', 0.5, 1.5) },
+    magic: { temperature: number('ROUND2_TEMPERATURE', 1.0, 1.5), top_p: number('ROUND2_TOP_P', 0.95, 1) } }
+}
+export interface ModelConfig { provider: 'zhida' | 'openai_compatible'; model: string; base: string; authHeader?: 'Bearer' | 'api-key'; keyEnv?: string; sampling?: Sampling }
+function validateBase(base: string) {
+  const url = new URL(base)
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw new Error('模型地址必须是无凭据的 HTTPS 地址')
+  return base.replace(/\/+$/, '')
+}
+export function modelConfig(): ModelConfig {
   const provider = z.enum(['zhida', 'openai_compatible']).parse(process.env.LLM_PROVIDER || 'openai_compatible')
   const zhida = provider === 'zhida'
   const model = process.env.LLM_MODEL || (zhida ? 'zhida-fast-1p5' : 'deepseek-flash')
   const base = (process.env.LLM_BASE_URL || (zhida ? 'https://developer.zhihu.com/v1' : 'https://api.deepseek.com')).replace(/\/+$/, '')
   if (!model || !base) throw new Error('请配置 LLM_MODEL 和 LLM_BASE_URL')
   if (zhida && base !== 'https://developer.zhihu.com/v1') throw new Error('直答需要知乎官方 v1 地址')
-  const url = new URL(base)
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) throw new Error('模型地址必须是无凭据的 HTTPS 地址')
-  return { provider, model, base }
+  return { provider, model, base: validateBase(base), authHeader: z.enum(['Bearer','api-key']).parse(process.env.LLM_AUTH_HEADER || 'Bearer'), keyEnv: 'LLM_API_KEY' }
+}
+
+export function fallbackLlmConfig(): ModelConfig | undefined {
+  if (!process.env.FALLBACK_LLM_MODEL) return undefined
+  if (!process.env.FALLBACK_LLM_BASE_URL || !process.env.FALLBACK_LLM_API_KEY) throw Error('备用模型配置不完整')
+  return { provider: 'openai_compatible', model: process.env.FALLBACK_LLM_MODEL,
+    base: validateBase(process.env.FALLBACK_LLM_BASE_URL), keyEnv: 'FALLBACK_LLM_API_KEY',
+    authHeader: z.enum(['Bearer','api-key']).parse(process.env.FALLBACK_LLM_AUTH_HEADER || 'Bearer') }
 }
 
 export function fallbackConfig() {
@@ -75,18 +93,19 @@ export function fallbackConfig() {
   return provider ? { provider: 'zhida' as const, model: 'zhida-fast-1p5', base: 'https://developer.zhihu.com/v1' } : undefined
 }
 
-export async function complete(config: ReturnType<typeof modelConfig>, messages: Message[], client: ZhihuClient) {
+export async function complete(config: ModelConfig, messages: Message[], client: ZhihuClient) {
   let response: unknown
   if (config.provider === 'zhida') {
     response = await client.chat(config.model, messages)
   } else {
-    if (!process.env.LLM_API_KEY) throw new Error('请配置 LLM_API_KEY')
+    const key = process.env[config.keyEnv || 'LLM_API_KEY']
+    if (!key) throw new Error('请配置模型 API Key')
     const res = await fetch(config.base + '/chat/completions', {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000),
-      headers: { Authorization: 'Bearer ' + process.env.LLM_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: config.model, messages, stream: false, temperature: 0.7,
+      headers: { ...(config.authHeader === 'api-key' ? { 'api-key': key } : { Authorization: 'Bearer ' + key }), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: config.model, messages, stream: false, ...(config.sampling ?? { temperature: 0.7 }),
         response_format: { type: 'json_object' },
-        ...(new URL(config.base).hostname === 'api.deepseek.com' ? { thinking: { type: 'disabled' } } : {}) }),
+        ...(['api.deepseek.com','api.xiaomimimo.com'].includes(new URL(config.base).hostname) ? { thinking: { type: 'disabled' } } : {}) }),
     })
     if (!res.ok) throw new Error('模型服务 HTTP ' + res.status)
     response = await res.json()

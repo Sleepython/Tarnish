@@ -9,6 +9,7 @@ import ResultCard from '../components/ResultCard'
 import CitationSearch from '../components/CitationSearch'
 import Community from '../components/Community'
 import { isCracked } from '../lib/purity'
+import type { ForgeStage } from '../../../server/src/stores/types'
 
 const cacheNotice: Record<string, string> = {
   demo: '演示模式：已读取缓存银条', timeout: '生成超时，已返回已有缓存',
@@ -20,6 +21,7 @@ const cacheNotice: Record<string, string> = {
 export default function ForgePage() {
   const [{ word, source, target, automatic }, language] = useReducer(languageReducer, initialLanguage)
   const [busy, setBusy] = useState(false)
+  const [stage, setStage] = useState<ForgeStage>('search')
   const [error, setError] = useState('')
   const [bar, setBar] = useState<Awaited<ReturnType<typeof forgeBar>>>()
 
@@ -31,8 +33,9 @@ export default function ForgePage() {
     if (!term || Array.from(term).length > 20) { setError('请输入 1–20 个字符。'); return }
     if (source === target) { setError('请选择不同的原语言和目标语言。'); return }
     setBusy(true)
+    setStage('search')
     setBar(undefined)
-    try { setBar(await forgeBar({ word: term, sourceLang: source, targetLang: target })) }
+    try { setBar(await forgeBar({ word: term, sourceLang: source, targetLang: target }, setStage)) }
     catch (err) { setError(err instanceof TypeError ? '无法连接刻银服务，请检查网络后重试。'
       : err instanceof Error ? err.message : '刻银失败，请重试。') }
     finally { setBusy(false) }
@@ -54,7 +57,7 @@ export default function ForgePage() {
     {bar && <p role="status" className="status">{bar.fromCache ? cacheNotice[bar.cacheReason || ''] || '已读取缓存银条' : '银条已刻好'}</p>}
   </form><div className="workbench-display">
     <SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} />
-    <ForgingLoader busy={busy} error={error} result={bar} />
+    <ForgingLoader busy={busy} error={error} result={bar} stage={stage} />
   </div></section>
   {bar && <Community bar={bar} onChange={updated => setBar(previous => ({ ...previous, ...updated }))} />}
   {bar && <ResultCard key={bar.id} bar={bar} />}

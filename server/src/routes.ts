@@ -35,7 +35,23 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   routes.post('/forge', async (req, res) => {
     const input = forgeInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '词须为 1–20 字，源语言与目标语言须有效且不同' })
-    return res.json(await service.forge(input.data, deviceId(req.get('X-Silver-Device'))))
+    const device = deviceId(req.get('X-Silver-Device'))
+    if (!req.get('Accept')?.includes('text/event-stream')) return res.json(await service.forge(input.data, device))
+    res.set({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform',
+      'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' })
+    res.flushHeaders()
+    const send = (event: string, data: unknown) => {
+      if (!res.destroyed && !res.writableEnded) res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+    }
+    const heartbeat = setInterval(() => { if (!res.destroyed) res.write(': keep-alive\n\n') }, 10_000)
+    res.once('close', () => clearInterval(heartbeat))
+    try {
+      const bar = await service.forge(input.data, device, stage => send('stage', { stage }))
+      send('result', bar)
+    } catch (error) {
+      send('error', { error: error instanceof GenerationError || error instanceof DemoCacheMiss || error instanceof DailyLimitError
+        || error instanceof DeviceLimitError ? error.message : '刻银服务暂不可用，请稍后重试。' })
+    } finally { clearInterval(heartbeat); res.end() }
   })
   routes.post('/ask', async (req, res) => {
     const input = askInput.safeParse(req.body)

@@ -13,6 +13,7 @@ export interface CacheStore {
   put(key: string, entry: CacheEntry): Promise<void>
 }
 export type ForgeInput = { word: string; sourceLang: Lang; targetLang: Lang }
+export type ForgeStage = 'search' | 'analysis' | 'magic'
 export type SilverBar = z.infer<typeof generationSchema> & {
   provider?: string // 实际模型名；历史记录允许缺省。
   id: string; frontLang: Lang; backLang: Lang; citations: Citation[]

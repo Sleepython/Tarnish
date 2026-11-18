@@ -1,20 +1,13 @@
-import { useEffect, useState } from 'react'
+import type { ForgeStage } from '../../../server/src/stores/types'
 import computer from '../assets/kanshan/computer.webp'
 import still from '../assets/kanshan/computer-still.webp'
 import idle from '../assets/kanshan/idle.webp'
 
-const stages = ['正在知乎里收集银素……', '正在对齐两面的意义……', '正在刻入银条……']
+const stages: Record<ForgeStage, string> = { search: '正在检索知乎讨论…', analysis: '正在寻找丢失的意义…', magic: '正在刻银…' }
 
-export default function ForgingLoader({ busy, error, result }: {
-  busy: boolean; error: string; result?: { front: string; back: string }
+export default function ForgingLoader({ busy, error, result, stage = 'search' }: {
+  busy: boolean; error: string; result?: { front: string; back: string }; stage?: ForgeStage
 }) {
-  const [stage, setStage] = useState(0)
-  useEffect(() => {
-    setStage(0)
-    if (!busy) return
-    const timers = stages.slice(1).map((_, i) => window.setTimeout(() => setStage(i + 1), (i + 1) * 2000))
-    return () => timers.forEach(window.clearTimeout)
-  }, [busy])
   const message = busy ? stages[stage] : error || (result
     ? `刻银完成：${result.front} / ${result.back}` : '刘看山在等一个词')
   return <div className={'status forging-status' + (error ? ' error' : '')}>

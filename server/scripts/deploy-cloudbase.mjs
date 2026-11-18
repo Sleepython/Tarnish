@@ -23,7 +23,7 @@ for (const directory of ['client/src', 'client/public', 'server/src', 'server/da
     if (directory !== 'client/public' || error.code !== 'ENOENT') throw error
   })
 }
-const secretKeys = ['LLM_API_KEY', 'ZHIHU_ACCESS_SECRET', 'CLOUDBASE_APIKEY', 'TCB_SECRET_ID', 'TCB_SECRET_KEY']
+const secretKeys = ['LLM_API_KEY', 'FALLBACK_LLM_API_KEY', 'MIMO_API_KEY', 'ZHIHU_ACCESS_SECRET', 'CLOUDBASE_APIKEY', 'TCB_SECRET_ID', 'TCB_SECRET_KEY']
 const secrets = secretKeys.map(key => config[key]).filter(value => value?.length >= 8)
 async function inspect(directory) {
   for (const item of await readdir(directory, { withFileTypes: true })) {
@@ -40,6 +40,8 @@ console.log('上传白名单和密钥检查通过：', source)
 if (process.argv.includes('--prepare-only')) process.exit(0)
 if (!config.TCB_ENV_ID || !config.CLOUDBASE_APIKEY) throw Error('请先配置完整 TCB_ENV_ID 和专用 CLOUDBASE_APIKEY')
 const env = Object.fromEntries(['LLM_PROVIDER', 'LLM_BASE_URL', 'LLM_MODEL', 'LLM_API_KEY', 'FALLBACK_PROVIDER',
+  'ROUND1_TEMPERATURE', 'ROUND2_TEMPERATURE', 'ROUND2_TOP_P',
+  'LLM_AUTH_HEADER', 'FALLBACK_LLM_BASE_URL', 'FALLBACK_LLM_MODEL', 'FALLBACK_LLM_API_KEY', 'FALLBACK_LLM_AUTH_HEADER',
   'ZHIHU_ACCESS_SECRET', 'ZHIHU_KB_ID', 'RETRIEVER', 'TCB_ENV_ID', 'CLOUDBASE_APIKEY', 'TCB_SECRET_ID', 'TCB_SECRET_KEY']
   .filter(key => config[key]).map(key => [key, config[key]]))
 Object.assign(env, { STORE: 'cloudbase', LIVE_MODE: 'true', DEMO_MODE: config.DEMO_MODE || 'false',

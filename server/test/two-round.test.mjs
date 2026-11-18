@@ -6,7 +6,7 @@ import { generationSchema } from '../src/llm.ts'
 const analysis = { front: '测试词', back: 'test', chosen_lost: [1], confidence: 'low', answer: '只有词义分析。'.repeat(45),
   lost: [{ meaning: '不选的共同意义', cite: [], tangibility: 'high', exclusive_to_front: false, absence_reason: '译词也具备' },
     { meaning: '两物之间的缝隙', cite: [], tangibility: 'high', exclusive_to_front: true, absence_reason: '译词不含缝隙义' }] }
-const effect = { magic: '能让拥挤书架腾出一格空隙', cost: '忘记一本书的位置' }
+const effect = { magic: '银条贴在书架上，腾出一格空隙', cost: '忘记一本书的位置' }
 const magic = { ...effect, selected: 1, selected_lost: 1, candidates: [0,1].map(() => ({...effect, lost_index: 1})) }
 const config = { provider: 'openai_compatible', model: 'fixture', base: 'https://fixture.invalid' }
 

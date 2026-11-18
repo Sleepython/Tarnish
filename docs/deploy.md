@@ -1,6 +1,6 @@
 # CloudBase 云托管
 
-使用国内上海环境 `immediate-tiger-d2fjiga1ecfdc2aa`，容器服务 `silver`。一个 Docker 镜像由 Express 同时提供页面与 `/api/*`，端口 8787（读取 `PORT`），启动命令 `npm start`。当前默认模型为 DeepSeek `deepseek-flash`，降级为知乎直答 `zhida-fast-1p5`。
+使用国内上海环境 `immediate-tiger-d2fjiga1ecfdc2aa`，容器服务 `silver`。一个 Docker 镜像由 Express 同时提供页面与 `/api/*`，端口 8787（读取 `PORT`），启动命令 `npm start`。本地待发布配置已切到 MiMo pro；失败的当前轮先回退 DeepSeek flash，仍失败时沿用直答回退。此次未部署，线上配置保持原状。
 
 ## 环境变量
 
@@ -12,9 +12,14 @@
 | TCB_ENV_ID | 完整环境 ID，不能使用别名 |
 | CLOUDBASE_APIKEY | 专为 silver-server 创建的服务端 API Key；仅后端使用 |
 | TCB_SECRET_ID / TCB_SECRET_KEY | 不用 API Key 时可选的服务端凭据对 |
-| LLM_PROVIDER / LLM_MODEL | openai_compatible / deepseek-flash |
-| LLM_BASE_URL | https://api.deepseek.com |
-| LLM_API_KEY / ZHIHU_ACCESS_SECRET | 本地已配置的模型与知乎密钥 |
+| LLM_PROVIDER / LLM_MODEL / LLM_BASE_URL | 主生成模型配置；从本地已验证的后端配置同步 |
+| ROUND1_TEMPERATURE / ROUND2_TEMPERATURE / ROUND2_TOP_P | 两轮采样参数；重试和备用沿用当前轮参数，直答不发送这些字段 |
+| LLM_AUTH_HEADER | 主模型鉴权方式；兼容旧配置的默认行为 |
+| LLM_API_KEY | 主生成模型密钥；仅后端保存 |
+| FALLBACK_LLM_MODEL / FALLBACK_LLM_BASE_URL | 当前轮备用模型配置 |
+| FALLBACK_LLM_AUTH_HEADER | 当前轮备用模型鉴权方式 |
+| FALLBACK_LLM_API_KEY | 当前轮备用模型密钥，与主模型密钥分开保存 |
+| ZHIHU_ACCESS_SECRET | 原有知乎密钥，保持不变 |
 | FALLBACK_PROVIDER | zhida |
 | LIVE_MODE | true |
 | DEMO_MODE | false；临时改 true 时仅返回准备好的缓存 |
@@ -25,6 +30,18 @@
 刻银采用滑动 60 秒窗口，每设备最多 6 根；追问每设备每 60 秒最多 3 次。缓存命中不计次数。失败请求仍占用已预留次数。日计数与设备窗口保存在 Store 缓存，重启仍生效。未登录时浏览器保存随机 UUID；后端只保存其哈希，同设备对同根银条只能投一票。清理浏览器数据或换浏览器会视作新设备；OAuth 留待后续实现。
 
 **实例最小值和最大值都必须为 1。** 每个容器只运行一个 Node 进程，不使用 cluster 或 PM2 多进程。当前日计数和设备限流的锁仅在单进程内有效；不能直接横向扩容。发布期间避免同时向两个版本分流。
+
+## 下次发布前的模型变量变更清单
+
+- 替换：`LLM_PROVIDER`、`LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`。
+- 新增：`ROUND1_TEMPERATURE`、`ROUND2_TEMPERATURE`、`ROUND2_TOP_P`、`LLM_AUTH_HEADER`、`FALLBACK_LLM_BASE_URL`、`FALLBACK_LLM_MODEL`、`FALLBACK_LLM_API_KEY`、`FALLBACK_LLM_AUTH_HEADER`。
+- 保留：`FALLBACK_PROVIDER`、`ZHIHU_ACCESS_SECRET`。问问刘看山的模型与缓存不变。
+
+以上只列变量名；实际值通过后端安全配置同步到 CloudBase 控制台，不能写入报告或前端。此次仅更新本地文件，不执行部署脚本或控制台变更。下次部署仍保持单实例。
+
+兼容接口每次调用超时为 30 秒。分析轮和魔法轮分别优先使用主模型；某轮超时、接口错误或校验失败时，仅该轮尝试备用兼容模型，保留已经通过的分析。备用也失败时，按原有逻辑使用直答重做两轮；30001 立即停止。生成记录的 rounds 逐次保存实际 provider/model，银条 provider 汇总最终分析及魔法所用模型。
+
+`POST /api/forge` 在请求接受 SSE 时发送 `stage`（search / analysis / magic）和 `result` 或 `error`，含心跳；原 JSON 调用保持兼容。刘看山文字由实际阶段事件更新，没有新增动画。命中缓存直接返回结果，不伪造生成进度。
 
 ## 数据库
 

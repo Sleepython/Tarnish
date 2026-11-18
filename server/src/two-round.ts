@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { complete, generationSchema, validateContent, type modelConfig } from './llm.js'
+import { complete, generationSchema, validateContent, roundSampling, type Sampling, type ModelConfig } from './llm.js'
+import { ZhihuError } from './zhihu/client.js'
 import { buildMessages, buildMagicMessages } from './prompt.js'
 import { cleanAnswer } from './bar-normalize.js'
 import type { Lang, RetrievedCitation } from './retrievers/types.js'
@@ -26,7 +27,14 @@ const inscription = (max: number) => z.string().trim().min(1)
   .refine(v => !/[。！？!?][\s\S]*\S/.test(v), '只能写一句话')
 // 这里只拦截明确的条件/效果限制；代价是否合理仍需人工语义复核。
 const cost = inscription(20).refine(v => !/^(?:每次持续|效果持续|离开.*(?:失效|消失)|每次只能|只能对|仅对|只对|每[天周月年日].*(?:可用|使用)\d*次)/u.test(v), 'cost 不能只是使用条件或效果限制')
-const effect = z.object({ magic: inscription(30), cost }).strict()
+const placement = '(?:贴(?:在|到|上|近)|放(?:在|到|入|进)|插(?:入|进|在)|按(?:在|住)|压(?:在|住)|置(?:于|入)|抵(?:住|在)|靠(?:近|在)|搭(?:在|上)|埋(?:入|进|在)|掷(?:入|进|向)|抛(?:入|进|向)|撒(?:在|向|入)|交给|递给|挂(?:在|上)|系(?:在|上)|触碰|触及|划过|掠过|悬在)'
+const silverAction = new RegExp(`^(?:(?:将|把)?银条(?:轻轻|轻)?${placement}|(?:手持|持|握住|握着)银条|${placement})`)
+const otherCarrier = /(?:用|借助|通过|手持|持|握着|拿着|挥动|佩戴|戴上)(?:一[枚根面张块条个]?|这[枚根面张块条个]?|该)?(?:魔法|小)?(?:徽章|绳子?|镜子?|薄片|印章|符纸|法杖|魔杖|护符)/u
+export function usesSilverBar(text: string) {
+  return silverAction.test(text) && !otherCarrier.test(text)
+    && !/银条(?:化为|变成|变为|制成)/u.test(text)
+}
+const effect = z.object({ magic: inscription(30).refine(usesSilverBar, '须以银条操作起句，不得另用其他器物施法'), cost }).strict()
 const candidate = effect.extend({ lost_index: z.number().int().min(0).max(2) })
 export const magicSchema = effect.extend({ candidates: z.array(candidate).min(1).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(2) })
   .strict().refine(v => v.magic === v.candidates[v.selected]?.magic && v.cost === v.candidates[v.selected]?.cost
@@ -79,33 +87,52 @@ export function validateAnalysis(content: string, word: string, citations: Retri
   return data
 }
 
-export interface Round { stage: 'analysis' | 'magic'; attempt: number; messages: ReturnType<typeof buildMessages>; content?: string; elapsedMs: number; error?: string }
-export async function twoRound(config: ReturnType<typeof modelConfig>, word: string, source: Lang, target: Lang,
-  citations: RetrievedCitation[], client: ZhihuClient, record: (round: Round) => void | Promise<void> = () => {}, request = complete) {
-  async function call(stage: Round['stage'], messages: Round['messages'], attempt = 1) {
+export interface Round { stage: 'analysis' | 'magic'; attempt: number; provider: string; model: string; sampling?: Sampling; messages: ReturnType<typeof buildMessages>; content?: string; elapsedMs: number; error?: string }
+export async function twoRound(config: ModelConfig, word: string, source: Lang, target: Lang,
+  citations: RetrievedCitation[], client: ZhihuClient, record: (round: Round) => void | Promise<void> = () => {}, request = complete,
+  options: { fallbacks?: ModelConfig[]; onStage?: (stage: Round['stage']) => void } = {}) {
+  const sampling = roundSampling()
+  async function call(actual: ModelConfig, stage: Round['stage'], messages: Round['messages'], attempt = 1) {
+    actual = { ...actual, sampling: actual.provider === 'zhida' ? undefined : sampling[stage] }
     const started = performance.now()
     let content: string
-    try { content = await request(config, messages, client) }
+    try { content = await request(actual, messages, client) }
     catch (error) {
-      await record({ stage, attempt, messages, elapsedMs: Math.round(performance.now() - started), error: error instanceof Error ? error.message : '调用失败' })
+      await record({ stage, attempt, provider: actual.provider, model: actual.model, sampling: actual.sampling, messages, elapsedMs: Math.round(performance.now() - started), error: error instanceof Error ? error.message : '调用失败' })
       throw error
     }
-    await record({ stage, attempt, messages, content, elapsedMs: Math.round(performance.now() - started) })
+    await record({ stage, attempt, provider: actual.provider, model: actual.model, sampling: actual.sampling, messages, content, elapsedMs: Math.round(performance.now() - started) })
     return content
   }
-  const messages = buildMessages(word, source, target, citations)
-  let analysis: z.infer<typeof analysisSchema>
-  try { analysis = validateAnalysis(await call('analysis', messages), word, citations) }
-  catch (error) {
-    if (!(error instanceof AnalysisFormatError)) throw error
-    analysis = validateAnalysis(await call('analysis', [...messages, { role: 'user', content:
-      `${error.message}。请按系统指定结构重新输出完整 JSON，保留全部必填字段。这是唯一一次格式重试。` }], 2), word, citations)
+  async function stage<T>(name: Round['stage'], messages: Round['messages'], validate: (text: string) => T) {
+    options.onStage?.(name)
+    let failure: unknown
+    for (const actual of [config, ...(options.fallbacks ?? [])]) {
+      try {
+        let value: T
+        try { value = validate(await call(actual, name, messages)) }
+        catch (error) {
+          if (name !== 'analysis' || !(error instanceof AnalysisFormatError)) throw error
+          value = validate(await call(actual, name, [...messages, { role: 'user', content:
+            `${error.message}。请按系统指定结构重新输出完整 JSON，保留全部必填字段。这是唯一一次格式重试。` }], 2))
+        }
+        return { value, model: actual.model, provider: actual.provider }
+      } catch (error) {
+        if (error instanceof ZhihuError && error.limited) throw error
+        failure = error
+      }
+    }
+    throw failure
   }
+  const first = await stage('analysis', buildMessages(word, source, target, citations), text => validateAnalysis(text, word, citations))
+  const analysis = first.value
   if (!analysis.chosen_lost.length) throw Error('没有译词完全不具备的合格来源层，停止魔法生成')
   const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning }))
-  const { magic, filtering } = filterMagic(json(await call('magic', buildMagicMessages(word, analysis.back, layers))), analysis.chosen_lost)
+  const second = await stage('magic', buildMagicMessages(word, analysis.back, layers), text => filterMagic(json(text), analysis.chosen_lost))
+  const { magic, filtering } = second.value
   const result = validateContent(JSON.stringify({ ...analysis, magic: magic.magic, cost: magic.cost, selected_lost: magic.selected_lost }), word, citations)
   if (!result.valid) throw Error(result.issues.join('；'))
   if (result.unknownIds.length) throw Error('出现未知引用 ID')
-  return { result: result.result, analysis, magic, filtering }
+  return { result: result.result, analysis, magic, filtering,
+    models: { analysis: { model: first.model, provider: first.provider }, magic: { model: second.model, provider: second.provider } } }
 }

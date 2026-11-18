@@ -1,6 +1,8 @@
 import type { ForgeInput, SilverBar, Vote } from './types'
 import { listLocalBars, readLocalBar, saveLocalBar, voteLocal } from './lib/localVotes'
 import { deviceId } from './lib/device'
+import { readForgeStream } from './lib/forge-stream'
+import type { ForgeStage } from '../../server/src/stores/types'
 
 type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean; kanshanProps: boolean }
 async function request<T>(path: string, body?: unknown): Promise<T> {
@@ -12,9 +14,11 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   return data
 }
 export const getConfig = () => request<Config>('/config')
-export async function forgeBar(input: ForgeInput) {
+export async function forgeBar(input: ForgeInput, onStage?: (stage: ForgeStage) => void) {
   const { store } = await getConfig()
-  const bar = await request<SilverBar & { fromCache?: boolean; cacheReason?: string }>('/forge', input)
+  const bar = onStage ? await readForgeStream(await fetch('/api/forge', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', 'X-Silver-Device': deviceId() }, body: JSON.stringify(input),
+  }), onStage) : await request<SilverBar & { fromCache?: boolean; cacheReason?: string }>('/forge', input)
   if (store !== 'browser') return bar
   const { fromCache, cacheReason, ...contents } = bar
   return { ...saveLocalBar(contents), fromCache, cacheReason }
