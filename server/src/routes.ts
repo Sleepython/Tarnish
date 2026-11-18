@@ -6,7 +6,7 @@ import { displayCitation } from './retrievers/types.js'
 import { BrowserVoteError, DuplicateVoteError } from './stores/types.js'
 import type { SilverBar, Store } from './stores/types.js'
 import { DailyLimitError, AskDailyLimitError } from './daily-limit.js'
-import { DemoCacheMiss } from './demo.js'
+import { DemoCacheMiss, findArchivedBar } from './demo.js'
 import { liveMode, deviceId, DeviceError, DeviceLimitError } from './live-mode.js'
 import { AskService, AskError, askInput } from './ask-service.js'
 import { ZhihuError } from './zhihu/client.js'
@@ -41,7 +41,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
     const input = askInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择银条，并输入 1–200 字的问题。' })
     const device = deviceId(req.get('X-Silver-Device'))
-    const bar = await store.getBar(input.data.barId) ?? seeds.find(row => row.id === input.data.barId)
+    const bar = await store.getBar(input.data.barId) ?? seeds.find(row => row.id === input.data.barId) ?? await findArchivedBar(input.data.barId)
     if (!bar) return res.status(404).json({ error: '银库中没有这根银条' })
     res.set({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform',
       'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' })
@@ -66,14 +66,14 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
     res.json(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
   })
   routes.get('/bars/:id', async (req, res) => {
-    const bar = await store.getBar(req.params.id) ?? seeds.find(bar => bar.id === req.params.id)
+    const bar = await store.getBar(req.params.id) ?? seeds.find(bar => bar.id === req.params.id) ?? await findArchivedBar(req.params.id)
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
   })
   routes.post('/bars/:id/vote', async (req, res) => {
     const input = voteInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择认可或质疑，说明须为文字' })
     const device = deviceId(req.get('X-Silver-Device'))
-    const seed = seeds.find(bar => bar.id === req.params.id)
+    const seed = seeds.find(bar => bar.id === req.params.id) ?? await findArchivedBar(req.params.id)
     if (seed) await store.save(seed)
     const bar = await store.vote(req.params.id, input.data, device)
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })

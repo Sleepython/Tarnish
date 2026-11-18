@@ -12,7 +12,7 @@ await mkdir(source, { recursive: true })
 const files = ['Dockerfile', '.dockerignore', 'package.json', 'package-lock.json',
   'client/package.json', 'client/index.html', 'client/tsconfig.json', 'client/vite.config.ts',
   'server/package.json', 'server/tsconfig.json', 'server/start.mjs',
-  'server/data/corpus.json', 'server/data/demo-cache.json', 'server/data/vault-cache.json']
+  'server/data/corpus.json', 'server/data/demo-cache.json', 'server/data/vault-cache.json', 'server/data/vault-archive.json']
 for (const file of files) {
   await mkdir(join(source, file, '..'), { recursive: true })
   await cp(join(root, file), join(source, file))

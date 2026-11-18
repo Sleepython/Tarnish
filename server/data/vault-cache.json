@@ -211,5 +211,330 @@
     "challenge": 0,
     "notes": [],
     "createdAt": "2026-11-18T03:41:30.866Z"
+  },
+  {
+    "front": "追溯",
+    "back": "trace back to",
+    "lost": [
+      {
+        "meaning": "把“溯”字里逆水行舟、迎流而上的身体动作抹平了：译成 trace back to 后只剩一条抽象的线索被拉回，读者感觉不到“逆着水流走”的方向感和阻力。",
+        "cite": [
+          "-9040396517877841762",
+          "5889353321454339727"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "原词可以带“追本溯源”“回溯往事”这类主动求索、回想的态度，译成 trace back to 后常以被动形式出现，主体探寻的意志被淡化为“被追溯”的被动关系。",
+        "cite": [
+          "-7038761666140491231"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "“追溯”在中文里可指沿事件链条层层上推，译成 trace back to 后重心落在终点上，过程中的连续推演感减弱。",
+        "cite": [
+          "-890696476613742323"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": 0,
+    "magic": "贴在船头，逆流时船自动上溯",
+    "cost": "每里消耗一桨的力气",
+    "answer": "“追溯”译成 trace back to，最常用也最贴近，但它把几层意思留在了中文里。第一层是字面意象：@董哈哈 提到“溯”本义为“逆着水流的方向走、逆水而行”，@端木弗貢 也从字形说明“溯”本义为逆流而上；译成 trace back to 后，迎水而上的身体动作变成一条抽象线索被拉回，方向感与阻力感消失。第二层是语气与关系：@翻译匠吴佑廉 指出 be traced back to“实际上是被追溯”，原词中主动“追本溯源”“回溯往事”的求索姿态，在译词里常转为被动，主体意志被淡化。第三层是过程感：@哈哈哈哈 说明 trace back to 可接具体事件，强调沿事件链条上推；而“追溯”本身也含连续推演之意，译成 trace back to 后重心落在终点，层层上推的过程感减弱。\n\n本条银条的魔法效果是：贴在船头，逆流时船自动上溯",
+    "confidence": "high",
+    "id": "fa98dc2d-d9a7-40f6-adef-33752457af9f",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "2983632546320867970",
+        "author": "小于很烦躁",
+        "question": " 合规人实测:AI摘要+整篇翻译+官方溯源,一站式政策查询 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2093295148474052719?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "打开任意一条政策，最上面不是英文标题，而是一段已经写好的中文摘要。以这条新加坡MPA第3/2026号通告为例，AI直接点出四个核心变化：申请不得早于到期日12个月提交；Deck Officer换发需满",
+        "voteUpCount": 0,
+        "keywords": [
+          "追溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "5889353321454339727",
+        "author": "端木弗貢",
+        "question": "古代「溯」的翻译为何随朝代不同而不同? - 知乎",
+        "url": "https://www.zhihu.com/question/272319192/answer/366955143?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "首先從字形上來推求。\n溯有兩種寫法：溯和㴑（泝）。表面上看只是聲符不同的重文異體，實質上聲符本身作為「文」，跟由之滋乳而成的形聲「字」，意思上往往是有關聯的。朔、㡿（斥）本身也都是形聲字，兩者共同的原",
+        "voteUpCount": 0,
+        "keywords": [
+          "追溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7038761666140491231",
+        "author": "翻译匠吴佑廉",
+        "question": "大学英语四级历年翻译真题精讲:中国武术(2016年6月第1套) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/423544652?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "b. 中国武术的起源可以追溯到自卫的需要、狩猎活动以及古代中国的军事训练。\n1. 起源：origins。origin可作不可数名词，亦可作可数名词。此处源头有三，用复数。\n2. 追溯：be trace",
+        "voteUpCount": 2,
+        "keywords": [
+          "追溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-890696476613742323",
+        "author": "哈哈哈哈",
+        "question": "trace back to和date back to怎么区别? - 知乎",
+        "url": "https://www.zhihu.com/question/415896065/answer/1436510913?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 29,
+        "excerpt": "这两个短语都可以译为“追溯到”，但是词意上，date back to只能接具体时间，即，而trace back to 则可以接具体的事件。因为to describe what happened in ",
+        "voteUpCount": 29,
+        "keywords": [
+          "追溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-9040396517877841762",
+        "author": "董哈哈",
+        "question": "溯是什么意思? - 知乎",
+        "url": "https://www.zhihu.com/question/311405878/answer/680390954?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "1.逆着水流的方向走、逆水而行：～流而上。\n2.后引申为追求根源或回想，比喻回首往事、探寻渊源：回～。追～。上～。追本～源。\n目录\n声明：词条人人可编辑，创建、修改和认证均免费\n 详情\n溯 [sù]\n",
+        "voteUpCount": 0,
+        "keywords": [
+          "追溯"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-18T09:45:56.500Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "依赖",
+    "back": "depend on",
+    "lost": [
+      {
+        "meaning": "译作 depend on 后，原词“依”所含的“倚靠、贴着某物支撑身体”的具体形象丢失，只剩抽象的“取决于、需要”关系。",
+        "cite": [],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "译作 depend on 后，原词“赖”所含的“赖着不走、纠缠、把责任推给对方”的贬义色彩与口语语气丢失，变得中性。",
+        "cite": [],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "译作 depend on 后，原词作为动词直接带宾语的紧凑结构丢失，英语需用介词 on 引出对象，动作与对象之间多了一层距离。",
+        "cite": [],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": 0,
+    "magic": "贴在倾斜墙面上，让人能靠住不滑落",
+    "cost": "离开墙面即失效",
+    "answer": "“依赖”译作 depend on，最常用也最贴近，但几层意思在转换中脱落。首先是“依”的字面意象：依是靠着、贴着，像人倚在门框或树干上，身体重量交给外物支撑。depend on 只剩“取决于、需要”的抽象关系，那个可触摸的倚靠动作消失了。@语法怪兽研究所 提到“当你依赖翻译来表达时，大脑实际上在同时进行‘双重加工’”，这里的“依赖”是习惯性借助工具，depend on 能表达这层意思，却读不出“靠着不放”的形象。其次是“赖”的语气：赖有赖着不走、纠缠、把责任推给对方的口语色彩，带轻微贬义，depend on 则是中性的。@Protostar抱抱星英语 提到“家长想减少依赖，又担心一关掉工具”，此处的“依赖”已含负面评价，译成 depend on 后这层评价需靠上下文补出。再者，“依赖”是动词直接带宾语，结构紧凑；depend on 要用介词引出对象，动作与对象之间多了一层距离。\n\n本条银条的魔法效果是：贴在倾斜墙面上，让人能靠住不滑落",
+    "confidence": "low",
+    "id": "cd3e1e1d-8cb6-4917-837c-ee09a8665243",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "3921026201521090970",
+        "author": "语法怪兽研究所",
+        "question": "如何停止在脑子里先中文后英文翻译:如何真正建立英语思维? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2076443203390255983?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "“用英语思考”是一种玄学，但从认知语言学的角度来看，它本质上是大脑检索和提取词汇的速度问题。\n当你依赖翻译来表达时，大脑实际上在同时进行“双重加工”：\n1.先在母语概念库中搜索并生成想法；\n2.再去匹",
+        "voteUpCount": 0,
+        "keywords": [
+          "依赖"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "4934671239003147998",
+        "author": "我是宝库",
+        "question": "大学生读英文文献时依赖翻译软件,会不会反而削弱自己的英语能力? - 知乎",
+        "url": "https://www.zhihu.com/question/2085692074284920876/answer/2104247791757410718?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "别说大学生了，就我读研的时候，我看英文文献的时候，我也完全使用翻译软件。\n我又不是学英文专业的，所以我根本就不需要我的英文能力有多么的好。\n我只需要我能够看懂这篇文献表达的什么内容，这个内容能够为我所",
+        "voteUpCount": 0,
+        "keywords": [
+          "依赖"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-1418537043436365759",
+        "author": "Protostar抱抱星英语",
+        "question": "全英课依赖翻译,应该先查哪一部分理解出了问题? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2097057919812514388?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "全英课同时有文章和口头要求，孩子先打开翻译工具才开始做。家长想减少依赖，又担心一关掉工具，他连要做什么都不知道。\n先分清他在查生词、理解句子，还是听一条包含多个动作的指令。把任务拆开，能让困难出现得更",
+        "voteUpCount": 0,
+        "keywords": [
+          "依赖"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1979561744482416386",
+        "author": "田家大院院士",
+        "question": "大家看文献都是看英文吗还是机器翻译? - 知乎",
+        "url": "https://www.zhihu.com/question/660178807/answer/2048102735040475878?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 11,
+        "excerpt": "译再准，也可能把一些专业概念翻得不够稳定。\n尤其是模型名称、参数含义、统计指标、实验材料，不能完全依赖翻译。\n第三遍，积累英文表达。\n当你已经看懂内容以后，再回头看英文句子是怎么写的。\n比如作者怎么描",
+        "voteUpCount": 11,
+        "keywords": [
+          "依赖"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-3345133961500823054",
+        "author": "英语猫",
+        "question": "既然学英语不推荐把英文逐字逐句翻译成中文,为什么还要有那么多的翻译比赛? - 知乎",
+        "url": "https://www.zhihu.com/question/660748029/answer/128605510997?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "翻译比赛中的翻译是一种技能，是把外语译成目的语，是为了让人看懂。不止要看懂，还要有趣，有文采，即所谓“信，达，雅”。\n而听、读中为了理解而逐句翻译，是要尽量避免的，因为它会导致跟不上正常的听、读速度。",
+        "voteUpCount": 0,
+        "keywords": [
+          "依赖"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-18T09:46:09.507Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "诗歌",
+    "back": "poetry",
+    "lost": [
+      {
+        "meaning": "“诗歌”由“诗”与“歌”并列构成，译作 poetry 后丢失了“歌”这一与音乐、吟唱相连的具象成分，只剩一个统称文类的抽象名词。",
+        "cite": [],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "译作 poetry 后丢失了汉语中“诗”作为可数篇目与“歌”作为可咏唱之辞的合称关系，原词既能指具体作品又能指整体文类，poetry 偏重整体文类。",
+        "cite": [],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "译作 poetry 后丢失了“歌”所唤起的口头传唱、声调与韵律的身体感，原词带有可诵可唱的听觉联想。",
+        "cite": [],
+        "tangibility": "high"
+      }
+    ],
+    "chosen_lost": 2,
+    "magic": "能让诗稿自行吟唱，旁人听清每个字",
+    "cost": "吟唱时翻页者双手不能动",
+    "answer": "“诗歌”在汉语里是“诗”与“歌”的并列复合词，字面上同时指向书写之作与可咏唱之辞。译成英语最常用的统称是 poetry，它把重心放在作为一种文类的“诗”上，于是原词中“歌”的那一半被压平了。\n第一层，poetry 作为不可数的文类名词，丢失了“诗歌”既能指整体又能指具体篇目的弹性：汉语说“一首诗歌”并不别扭，而 poetry 通常不作可数单位使用，具体作品要说 poem。@惠焕章 提到《诗经》各篇被作为一首首可诵读、可评析的具体诗篇来处理，正可见汉语“诗”常落在篇目层面，而 poetry 的统称意味更重。\n第二层，poetry 丢失了“歌”所携带的听觉与传唱联想。汉语“诗歌”让人想到吟、诵、唱，声音与韵律是词内自带的；poetry 虽也与韵律相关，但词形本身不提示“歌”。@天风海雨踏莎行 提到古诗英译时讲究韵律、对仗与画面感，说明原文的声韵特质在翻译中需要额外经营，而非由译词自然带出。\n第三层，poetry 作为外来统称，丢失了“诗”与“歌”并列所体现的汉语内部构词关系，即两种可咏之体的合称；英语里没有对应的并列结构来承接这层关系。@皿然观照 提到在双语选译中借助模型辨析中文语料的文学性与翻译，也侧面说明这类文类统称在跨语言时需另行澄清。\n\n本条银条的魔法效果是：能让诗稿自行吟唱，旁人听清每个字",
+    "confidence": "low",
+    "id": "0927c14d-2cab-4ab5-be22-19d2215d7564",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "2353158129589331260",
+        "author": "惠焕章",
+        "question": "《诗经通俗全译》连载88 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2104136029057848748?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "评析：传统观点认为，这是一首女子对错过婚约表达后悔的诗。\n但我认为，这是一首衣锦还乡的男子向当年抛弃自己的女子表达炫耀之情的诗。\n你当年风光的时候，挨着我站在你家的巷子口，你很后悔当时没有送我吧。\n—",
+        "voteUpCount": 2,
+        "keywords": [
+          "诗歌"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "4359026938778258413",
+        "author": "皿然观照",
+        "question": "诗歌选译 | 序 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2051791736821781267?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "；再加上生图模型对复杂场景与特定风格的组织和呈现能力，让我对这件事有了一定的信心。\n在正式开启这个诗歌选译系列之前，我先在整理个人近体诗诗集的过程中，综合使用了上述的各项能力：搭建相应的技能为诗作撰写",
+        "voteUpCount": 2,
+        "keywords": [
+          "诗歌"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-3030326034368246708",
+        "author": "adamlam",
+        "question": "古诗古文英文翻译 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/250084707?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 380,
+        "excerpt": "古诗古文英文翻译\n(prepared by: alexcwlin; edited by: Adam Lam)\n包括:\n唐诗三百首:  adamlam99：唐诗三百首英文翻译\n宋词三百首:  adaml",
+        "voteUpCount": 380,
+        "keywords": [
+          "诗歌"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-1746083089253694541",
+        "author": "天风海雨踏莎行",
+        "question": "有哪些很好的中国古诗的英文翻译? - 知乎",
+        "url": "https://www.zhihu.com/question/68747573/answer/2080936115469542011?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 5,
+        "excerpt": "我喜欢中国古代诗词，也很欣赏那些通俗易懂的英语版本。很多译作虽然达不到讲究韵律、对仗的原文意境，但是一些侧重画面感的意译唯美版和注重韵律、意境还原的诗意押韵版，读起来朗朗上口，别有一番韵味，有一种“美",
+        "voteUpCount": 5,
+        "keywords": [
+          "诗歌"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "4788136967396844949",
+        "author": "Sophus",
+        "question": "乌克兰语诗歌翻译《曾有过黄金时代》 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2041902947764793706?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "前言：最近沉迷于乌克兰的氛围黑金属乐队Drudkh，他们以宏大苍凉的黑金属音乐与斯拉夫神话和乌克兰诗歌的完美融合著称。例如，他们2005年发布的专辑《天鹅之路》中的歌词就全部是塔拉斯·舍甫琴科的诗作。",
+        "voteUpCount": 2,
+        "keywords": [
+          "诗歌"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-18T09:45:41.509Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
   }
 ]

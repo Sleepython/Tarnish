@@ -27,3 +27,11 @@ export async function readVaultSeeds(): Promise<SilverBar[]> {
 export async function findVaultBar(input: ForgeInput): Promise<SilverBar | undefined> {
   return (await readVaultSeeds()).find(bar => matchesInput(bar, input))
 }
+
+// 档案只供旧 ID 回读，不参与列表、默认刻银命中或问答缓存迁移。
+export async function findArchivedBar(id: string): Promise<SilverBar | undefined> {
+  const rows: { bar: SilverBar; replacedBy: string; archivedAt: string }[] = JSON.parse(
+    await readFile(new URL('../data/vault-archive.json', import.meta.url), 'utf8'))
+  const row = rows.find(row => row.bar.id === id)
+  return row && normalizeBar(row.bar)
+}

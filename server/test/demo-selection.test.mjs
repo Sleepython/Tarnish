@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, rm, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -57,4 +57,28 @@ test('银库包含种子，旧版同词不重复展示，种子投票经 Store �
     await new Promise(resolve => server.close(resolve))
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+test('三根 C 版使用预分配 ID，旧版仅按 ID 回读，旧问答键不迁移', async () => {
+  const archive = JSON.parse(await readFile(new URL('../data/vault-archive.json', import.meta.url), 'utf8'))
+  const seeds = await readVaultSeeds()
+  const store = new BrowserStore()
+  const app = express().use('/api', createRoutes(store, seeds))
+  const server = app.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  const base = 'http://127.0.0.1:' + server.address().port + '/api'
+  try {
+    const rows = await (await fetch(base + '/bars')).json()
+    for (const {bar, replacedBy} of archive) {
+      const candidate = JSON.parse(await readFile(new URL('../../verification/vault-regen-v2/' + bar.front + '.json', import.meta.url), 'utf8')).candidate
+      assert.equal(replacedBy, candidate.id)
+      assert.deepEqual(seeds.find(row => row.id === replacedBy), candidate)
+      assert.equal(rows.filter(row => row.front === bar.front).length, 1)
+      assert.equal(rows.find(row => row.front === bar.front).id, replacedBy)
+      const old = await (await fetch(base + '/bars/' + bar.id)).json()
+      assert.equal(old.id, bar.id)
+      assert.equal(old.magic, bar.magic)
+      assert.equal(await store.getBar(bar.id), undefined)
+    }
+  } finally { await new Promise(resolve => server.close(resolve)) }
 })
