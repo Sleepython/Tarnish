@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { keywordWindows } from './keyword-window.js'
 
 export type Lang = 'zh' | 'en' | 'yue' | 'other'
 export const authorSchema = z.string().nullish().transform(name => {
@@ -12,9 +13,8 @@ export const excerptSchema = z.object({
   type: z.enum(['Answer', 'Article']),
   votes: z.number().int().nonnegative().nullable(),
 })
-export function citationText(text: string) {
-  const chars = Array.from(text.trim())
-  return { excerpt: chars.slice(0, 100).join(''), context: chars.slice(0, 400).join('') }
+export function citationText(text: string, keyword = '') {
+  return keywordWindows(text, keyword)
 }
 export type Excerpt = z.infer<typeof excerptSchema>
 export type Citation = Excerpt & {

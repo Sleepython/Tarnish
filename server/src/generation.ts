@@ -6,7 +6,9 @@ import { displayCitation } from './retrievers/types.js'
 import type { ForgeInput, SilverBar, Store } from './stores/types.js'
 import { ZhihuClient, ZhihuError } from './zhihu/client.js'
 import { buildMessages, systemPrompt } from './prompt.js'
-import { complete, modelConfig, validateContent } from './llm.js'
+import { complete, fallbackConfig, modelConfig, validateContent } from './llm.js'
+import { reserveForge } from './daily-limit.js'
+import { findDemo } from './demo.js'
 
 const lang = z.enum(['zh','en','yue','other'])
 export const forgeInput = z.object({
@@ -23,48 +25,61 @@ const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(valu
 export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string) {
   const { word, sourceLang: source, targetLang: target } = input
   const config = modelConfig()
+  const fallback = config.provider !== 'zhida' ? fallbackConfig() : undefined
   const { retriever, client } = retrieval
   const store = storage.forgeCache
   const secret = process.env.ZHIHU_ACCESS_SECRET || ''
-  const normalKey = hash([3, systemPrompt, config, word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
+  const normalKey = hash([5, systemPrompt, config, fallback, word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
     hash(secret), process.env.LLM_JSON_MODE === 'true'])
   const key = trial ? hash([normalKey, 'trial', trial]) : normalKey
   const cached = await store.get(key)
   if (cached) {
     return { ...cached.data as GenerationRecord, fromCache: true }
   }
+  const demo = await findDemo(input)
+  if (demo) return { provider: 'unknown', model: 'historical-demo', word, source, target, trial,
+    elapsedMs: 0, citations: demo.citations, attempts: [], result: demo, limited: false, timedOut: false, fromCache: true }
+  await reserveForge(store)
   const start = performance.now()
-  const citations = await retriever.search(word, source, target, config.provider === 'zhida')
+  const citations = await retriever.search(word, source, target, true)
   const messages = buildMessages(word, source, target, citations)
   const zhihu = client ?? new ZhihuClient(secret, store)
   const attempts = []
   let result
   let limited = false
   let timedOut = false
-  // 独立验收每个编号只发一次，以保留首次响应的真实成功率。
-  for (let i = 0; i < (trial ? 1 : 2); i++) {
+  let actual = config
+  // 编号验收只调用一次；正常请求主模型一次，必要时直答降级一次。
+  const candidates = trial ? [config] : fallback ? [config, fallback]
+    : config.provider === 'zhida' ? [config, config] : [config]
+  for (const candidate of candidates) {
+    actual = candidate
     const began = performance.now()
     let content: string
-    try { content = await complete(config, messages, zhihu) }
+    try { content = await complete(candidate, messages, zhihu) }
     catch (error) {
       limited = error instanceof ZhihuError && error.limited
       timedOut = error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)
-      attempts.push({ elapsedMs: Math.round(performance.now() - began), received: false,
+      attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs: Math.round(performance.now() - began), received: false,
         error: error instanceof Error ? error.message : '模型调用失败' })
-      break
+      if (limited || candidate.provider === 'zhida') break
+      continue
     }
     const validation = validateContent(content, word, citations)
     const elapsedMs = Math.round(performance.now() - began)
     if (validation.valid) {
-      attempts.push({ elapsedMs, received: true, zodPassed: true, citeCount: validation.citeCount, unknownIds: validation.unknownIds, content })
+      attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs, received: true, zodPassed: true, citeCount: validation.citeCount, unknownIds: validation.unknownIds, content })
+      limited = false
+      timedOut = false
       result = { ...validation.result, frontLang: source, backLang: target, citations: citations.map(displayCitation),
         id: randomUUID(), endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() }
       break
     }
-    attempts.push({ elapsedMs, received: true, zodPassed: false, issues: validation.issues, content })
-    messages[1] = { role: 'user', content: messages[1].content + '\n请重新生成完整 JSON。上次的问题：' + validation.issues.join('；') }
+    attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs, received: true, zodPassed: false, issues: validation.issues, content })
+    if (config.provider === 'zhida')
+      messages[1] = { role: 'user', content: messages[1].content + '\n请重新生成完整 JSON。上次的问题：' + validation.issues.join('；') }
   }
-  const record = { provider: config.provider, model: config.model, word, source, target, trial,
+  const record = { provider: actual.provider, model: actual.model, word, source, target, trial,
     elapsedMs: Math.round(performance.now() - start), citations, attempts, result: result ?? null, limited, timedOut }
   const entry = { expiresAt: Date.now() + 86_400_000, data: record }
   // 普通失败短时保留，避免反复点击又消耗额度；编号验收连失败也完整保留 24 小时。

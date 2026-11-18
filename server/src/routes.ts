@@ -5,6 +5,7 @@ import { forgeInput } from './generation.js'
 import { displayCitation } from './retrievers/types.js'
 import { BrowserVoteError } from './stores/types.js'
 import type { Store } from './stores/types.js'
+import { DailyLimitError } from './daily-limit.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
@@ -42,6 +43,7 @@ export function createRoutes(store: Store) {
   })
   const errors: ErrorRequestHandler = (error, _req, res, _next) => {
     if (error instanceof BrowserVoteError) res.status(409).json({ error: error.message })
+    else if (error instanceof DailyLimitError) res.status(429).json({ error: error.message })
     else if (error instanceof GenerationError) res.status(502).json({ error: error.message })
     else if (error.type === 'entity.parse.failed') res.status(400).json({ error: '请求体不是有效 JSON' })
     else if (error.type === 'entity.too.large') res.status(413).json({ error: '请求体过大' })

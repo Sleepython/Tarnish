@@ -1,1 +1,9 @@
-export {}
+import type { SilverBar } from '../types'
+import { purity } from '../lib/purity'
+
+export default function PurityMeter({ bar }: { bar: SilverBar }) {
+  const value = purity(bar)
+  return <div className="purity">
+    <label>成色 <strong>{value}%</strong><meter min="0" max="100" value={value} aria-label="银条成色" /></label>
+  </div>
+}

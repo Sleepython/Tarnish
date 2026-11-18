@@ -23,7 +23,7 @@ export class ZhihuSearchRetriever {
       hits.push({ score: item.RankingScore + (type === 'Answer' ? 0.01 : 0), citation: {
         id: item.ContentID, author: item.AuthorName, question: item.Title, url: item.Url,
         type, votes: item.VoteUpCount,
-        ...citationText(item.ContentText.replace(/<\/?em>/gi, '')),
+        ...citationText(item.ContentText.replace(/<\/?em>/gi, ''), word),
         voteUpCount: item.VoteUpCount, keywords: [word], source: 'zhihu_search',
       } })
     }

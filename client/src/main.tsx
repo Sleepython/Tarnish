@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import ForgePage from './pages/ForgePage'
+import App from './App'
 import './style.css'
 
-createRoot(document.getElementById('root')!).render(<ForgePage />)
+createRoot(document.getElementById('root')!).render(<App />)

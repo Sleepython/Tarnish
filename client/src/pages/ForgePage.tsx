@@ -6,6 +6,8 @@ import ForgingLoader from '../components/ForgingLoader'
 import SilverBar from '../components/SilverBar'
 import ResultCard from '../components/ResultCard'
 import CitationSearch from '../components/CitationSearch'
+import Community from '../components/Community'
+import { isCracked } from '../lib/purity'
 
 export default function ForgePage() {
   const [word, setWord] = useState('')
@@ -43,7 +45,8 @@ export default function ForgePage() {
     </fieldset>
     {busy && <ForgingLoader />}{error && <p role="alert" className="error">{error}</p>}
     {bar && <p role="status" className="status">{bar.fromCache ? '已读取缓存银条' : '银条已刻好'}</p>}
-  </form><SilverBar key={bar?.id || 'blank'} bar={bar} /></section>
+  </form><SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} /></section>
+  {bar && <Community bar={bar} onChange={updated => setBar(previous => ({ ...previous, ...updated }))} />}
   {bar && <ResultCard key={bar.id} bar={bar} />}
   <details className="standalone"><summary>单独检索引用</summary><CitationSearch /></details>
   </main>

@@ -9,7 +9,7 @@ magic 写一两句具体的效果，cost 写一句相关的代价。answer 写 3
 只返回一个 JSON 对象，结构为 {"front":"…","back":"…","lost":[{"meaning":"…","cite":["摘录id"]}],"magic":"…","cost":"…","answer":"…","confidence":"high或mid或low"}。`
 
 export function buildMessages(word: string, source: Lang, target: Lang, citations: RetrievedCitation[]): Message[] {
-  const names = { zh: '中文', en: '英语', yue: '粤语', other: '其他方言' }
+  const names = { zh: '中文', en: '英语', yue: '粤语', other: '其他语言' }
   const material = JSON.stringify({
     word, sourceLang: names[source], targetLang: names[target],
     citations: citations.map(({ id, author, question, context }) => ({ id, author, title: question, excerpt: context })),

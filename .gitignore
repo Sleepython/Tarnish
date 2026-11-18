@@ -11,6 +11,8 @@ server/data/bars.json
 !server/data/demo-cache.json
 /kanshan_material/
 /kanshan_material.zip
+server/data/preview/
+verification/kanshan/
 /verification/kanshan/
 *.psd
 *.ai

@@ -33,9 +33,9 @@ npm run dev
 
 ## 模型验收
 
-在本目录运行 `npm run --silent forge -- 缘分 zh en`。默认使用 `zhida-fast-1p5`。通过后端环境变量 `LLM_MODEL` 选择 thinking 档，或用 `LLM_PROVIDER=openai_compatible` 配置可从国内访问的兼容服务。兼容服务明确支持 JSON 模式时可设置 `LLM_JSON_MODE=true`。
+在本目录运行 `npm run --silent forge -- 缘分 zh en`。默认使用 `zhida-fast-1p5`。通过后端环境变量 `LLM_MODEL` 选择 thinking 档，或用 `LLM_PROVIDER=openai_compatible` 配置可从国内访问的兼容服务。兼容服务固定使用 JSON 输出模式与 temperature=0.7。
 
-命令输出 JSON。`result` 是通过校验的银条，包含全部候选引用和各层实际使用的 ID；`attempts` 记录原始正文、校验结果和耗时。无法生成时返回非零退出码。普通生成可针对格式问题再试一次，限流和网络错误立即停止。成功记录缓存 24 小时，普通失败缓存 1 分钟。
+命令输出 JSON。`result` 是通过校验的银条，包含全部候选引用和各层实际使用的 ID；`attempts` 记录原始正文、校验结果、provider 和耗时。无法生成时返回非零退出码。OpenAI 兼容主模型失败、超时或 Zod 不通过时，配置 FALLBACK_PROVIDER=zhida 可降级一次。直答仅在格式问题时允许原有的同模型重试，遇到 30001 立即停止。成功记录缓存 24 小时，普通失败缓存 1 分钟。
 
 独立验收使用 `--trial 1` 等编号。一个新的模型与编号组合只发一次模型请求，成功、解析失败和限流都保存。相同输入、模型、配置和编号在 24 小时内重跑会显示 `fromCache: true`。本地持久化验收使用 `STORE=file`，记录位于 `server/data/forge-cache/`。窗口内重放的是原样本，不能据此判断修改后的提示词效果。
 
@@ -56,3 +56,26 @@ file 模式用于单个本地服务进程，银条与累计票数存于 `server/
 ## 里程碑 6 离线验收
 
 运行 `npm run build`，再运行 `node server/scripts/preview-visuals.mjs`。打开 http://127.0.0.1:4176/ ，窗口宽度设为 1280px。输入已有缓存的 `serendipity`，选择英文 → 中文，点击“刻银”：高光扫过一次，意义、魔法、代价依次出现；点击银条或聚焦后按空格可翻面。打开系统“减少动态效果”后会直接切换。此预览只读本地成功缓存，未命中也不会检索或调用模型。
+
+## 里程碑 7 验收
+
+刻银后可认可、质疑并补充理解，成色随票数更新。质疑至少 3 次且多于认可时出现裂纹。
+点击顶部“银库”查看已有银条，点击卡片进入详情。file 模式由后端保存投票，browser 模式写入 localStorage。
+
+离线预览同样支持银库和投票，使用独立的 server/data/preview/ 目录。用 PREVIEW_STORE 切换 file/browser，用 PREVIEW_DELAY_MS 延长缓存请求以观察官方加载动画。
+原始素材清单、截图和验证记录见 [里程碑 7 验证](verification/m7/verification.md)。
+
+## DeepSeek 接入与模型对比
+
+按当前官方文档，使用 LLM_PROVIDER=openai_compatible、LLM_BASE_URL=https://api.deepseek.com、LLM_MODEL=deepseek-flash。
+Key 只在本地 .env 的 LLM_API_KEY 中填写。兼容请求固定使用 JSON 输出模式和 temperature=0.7，DeepSeek 关闭思考模式以使温度生效。
+配置 FALLBACK_PROVIDER=zhida 后，普通生成至多一次主模型请求和一次直答降级。生成记录的 provider/model 表示实际最终使用的模型，attempts 保留各次来源，并通过 result.id 对应银条，SilverBar 结构沿用原定义。
+
+FORGE_DAILY_LIMIT 默认 100，按北京时间自然日计数。一根新银条的主模型和降级合计占一次，失败也占用已预留次数，缓存命中不计。
+file 模式通过缓存保留当天计数，按当前单进程部署使用；browser 模式计数随后端进程保存。demo-cache.json 中已保存的语言对直接读取，不重新生成。
+历史演示文件没有 provider 字段时报告 unknown，不凭空补写来源。
+
+运行 `npm run compare -- 缘分 zh en`，会读取最近的成功直答缓存，使用同一批引用与当前提示词调用兼容模型一次，输出 verification/compare/缘分.md。
+对比模式没有直答降级。DeepSeek 成功或失败结果均保存在被 Git 忽略的 forge-cache，重复运行相同样本与配置不重复调用。
+旧记录没有 context 时使用其原 excerpt。报告区分历史直答耗时和新模型耗时，语义引用支撑需要人工核对。
+本轮四词核对与三词候选清单见 verification/compare/ 和 verification/easter-candidates.md。

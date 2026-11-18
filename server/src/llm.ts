@@ -62,6 +62,12 @@ export function modelConfig() {
   return { provider, model, base }
 }
 
+export function fallbackConfig() {
+  const provider = process.env.FALLBACK_PROVIDER || ''
+  if (provider && provider !== 'zhida') throw new Error('FALLBACK_PROVIDER 目前只支持 zhida')
+  return provider ? { provider: 'zhida' as const, model: 'zhida-fast-1p5', base: 'https://developer.zhihu.com/v1' } : undefined
+}
+
 export async function complete(config: ReturnType<typeof modelConfig>, messages: Message[], client: ZhihuClient) {
   let response: unknown
   if (config.provider === 'zhida') {
@@ -72,7 +78,8 @@ export async function complete(config: ReturnType<typeof modelConfig>, messages:
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000),
       headers: { Authorization: 'Bearer ' + process.env.LLM_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: config.model, messages, stream: false, temperature: 0.7,
-        ...(process.env.LLM_JSON_MODE === 'true' ? { response_format: { type: 'json_object' } } : {}) }),
+        response_format: { type: 'json_object' },
+        ...(new URL(config.base).hostname === 'api.deepseek.com' ? { thinking: { type: 'disabled' } } : {}) }),
     })
     if (!res.ok) throw new Error('模型服务 HTTP ' + res.status)
     response = await res.json()
