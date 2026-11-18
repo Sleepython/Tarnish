@@ -7,7 +7,7 @@ import { join, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { once } from 'node:events'
 import express from 'express'
-import { AskService, askCacheKey, askInput } from '../src/ask-service.ts'
+import { AskService, askCacheKey, askInput, askPrompt } from '../src/ask-service.ts'
 import { ZhihuClient } from '../src/zhihu/client.ts'
 import { BrowserStore } from '../src/stores/browser.ts'
 import { FileStore } from '../src/stores/file.ts'
@@ -20,6 +20,30 @@ import { askStream } from '../../client/src/lib/ask-stream.ts'
 const frame = obj => 'data: ' + JSON.stringify(obj) + '\r\n\r\n'
 const delta = text => frame({ choices: [{ delta: { content: text }, finish_reason: null }] })
 const ending = frame({ choices: [{ delta: {}, finish_reason: 'stop' }] }) + 'data: [DONE]\r\n\r\n'
+test('定向追问约束只附加到指定词与问题，缓存仍使用原预设问题', async () => {
+  const old = { ...process.env }
+  Object.assign(process.env, { DEMO_MODE: 'false', LIVE_MODE: 'false', ASK_DAILY_LIMIT: '80' })
+  try {
+    for (const [word, question, instruction] of [
+      ['捱', '和相近的词有什么不同？', '只依据可靠的通行释义，不要编造字源'],
+      ['居場所', '能给一个使用例句吗？', '请给出完整的日语原句和中文翻译'],
+    ]) {
+      const bar = (await readVaultSeeds()).find(row => row.front === word)
+      const store = new BrowserStore()
+      let calls = 0
+      const service = new AskService(store, { async *streamChat(messages) {
+        calls++
+        assert.ok(messages[0].content.endsWith(question + instruction))
+        yield '修订后的完整回答'
+      } })
+      assert.ok(!askPrompt(bar, '其他问题').includes(instruction))
+      await service.stream(bar, question, undefined, () => {})
+      assert.equal((await store.forgeCache.get(askCacheKey(bar.id, question))).data.question, question)
+      await service.stream(bar, question, undefined, event => { if (event.event === 'meta') assert.equal(event.data.fromCache, true) })
+      assert.equal(calls, 1)
+    }
+  } finally { process.env = old }
+})
 function response(text, size = 2) {
   const bytes = new TextEncoder().encode(text)
   return new Response(new ReadableStream({ start(controller) {

@@ -1,8 +1,9 @@
 import type { SilverBar } from '../types'
 import CitationList from './CitationList'
 import AnswerExport from './AnswerExport'
-import kanshan from '../assets/kanshan/idle.webp'
+import KanshanPortrait from './KanshanPortrait'
 import AskZhihu from './AskZhihu'
+import SupplementNote from './SupplementNote'
 
 export default function ResultCard({ bar }: { bar: SilverBar }) {
   const used = new Set(bar.lost.flatMap(layer => layer.cite))
@@ -12,7 +13,7 @@ export default function ResultCard({ bar }: { bar: SilverBar }) {
       {bar.confidence === 'low' && <p className="notice">成色存疑，欢迎质疑</p>}
       <ol className="layers">{bar.lost.map((layer, i) => <li key={i}>
         <p>{layer.meaning}</p>
-        {!layer.cite.length && <span className="unattributed">补充说明（无知乎出处）</span>}
+        {!layer.cite.length && <SupplementNote />}
         {[...new Set(layer.cite)].map(id => {
           const row = byId.get(id)
           return row ? <blockquote key={id}><p>{row.excerpt}</p>
@@ -21,7 +22,7 @@ export default function ResultCard({ bar }: { bar: SilverBar }) {
         })}
       </li>)}</ol>
     </section>
-    <div className="effects"><section className="reveal magic"><img className="kanshan-result" src={kanshan} width="80" height="80" alt="刘看山" /><h2>魔法效果</h2><p>{bar.magic}</p></section>
+    <div className="effects"><section className="reveal magic"><KanshanPortrait variant="magic" /><h2>魔法效果</h2><p>{bar.magic}</p></section>
       <section className="reveal cost"><h2>代价</h2><p>{bar.cost}</p></section></div></div>
     <CitationList rows={bar.citations} used={used} /><AnswerExport answer={bar.answer} />
     <AskZhihu key={bar.id} bar={bar} />

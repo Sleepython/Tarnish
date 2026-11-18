@@ -19,6 +19,13 @@ async function request(path, body) {
 try {
   const bars = JSON.parse(await readFile(new URL('server/data/demo-cache.json', root), 'utf8'))
   const warm = JSON.parse(await readFile(new URL('verification/demo-ask-warm.json', root), 'utf8'))
+  // 保留最初预热记录；有明确修订时使用新回答做缓存比对。
+  const repair = await readFile(new URL('verification/demo-ask-repair.json', root), 'utf8').then(JSON.parse).catch(error => { if (error.code === 'ENOENT') return []; throw error })
+  for (const row of repair) {
+    const index = warm.findIndex(previous => previous.barId === row.barId && previous.question === row.question)
+    assert.ok(index >= 0 && row.status === 'complete')
+    warm[index] = row
+  }
   assert.equal(warm.length, 12)
   const store = new CloudBaseStore()
   for (const row of warm) {

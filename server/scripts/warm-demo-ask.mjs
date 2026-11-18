@@ -9,9 +9,10 @@ import { ZhihuClient } from '../src/zhihu/client.ts'
 
 dotenv.config({ quiet: true })
 const root = new URL('../../', import.meta.url)
-const directory = new URL('server/data/forge-cache/demo-ask-20261118/', root)
-const reportPath = new URL('verification/demo-ask-warm.json', root)
-const words = ['缘分', 'traduttore', '捱', '居場所']
+const repair = process.argv.includes('--repair')
+const directory = new URL(repair ? 'server/data/forge-cache/demo-ask-repair-20261118/' : 'server/data/forge-cache/demo-ask-20261118/', root)
+const reportPath = new URL(repair ? 'verification/demo-ask-repair.json' : 'verification/demo-ask-warm.json', root)
+const words = repair ? ['捱', '居場所'] : ['缘分', 'traduttore', '捱', '居場所']
 const presets = ['这个词在什么场合用？', '和相近的词有什么不同？', '能给一个使用例句吗？']
 const reports = []
 let calls = 0, lastCall = 0
@@ -22,6 +23,7 @@ try {
   for (const word of words) {
     const bar = bars.find(row => row.front === word)
     for (const question of presets) {
+      if (repair && question !== (word === '捱' ? presets[1] : presets[2])) continue
       const key = askCacheKey(bar.id, question)
       const path = new URL(key + '.json', directory)
       let record
@@ -46,7 +48,7 @@ try {
       const serviceStore = Object.create(store)
       serviceStore.forgeCache = cache
       const client = new ZhihuClient(process.env.ZHIHU_ACCESS_SECRET, cache, (url, options) => {
-        if (++record.calls !== 1 || ++calls > 12) throw Error('超过本次授权的调用次数')
+        if (++record.calls !== 1 || ++calls > (repair ? 2 : 12)) throw Error('超过本次授权的调用次数')
         lastCall = Date.now()
         record.request = JSON.parse(options.body)
         if (/银条|刻/.test(record.request.messages[0].content)) throw Error('请求含产品措辞')

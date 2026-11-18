@@ -23,7 +23,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   const ask = new AskService(store)
   routes.use(json({ limit: '8kb' }))
   routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
-  routes.get('/config', (_req, res) => { res.json({ store: store.mode, loginEnabled: false, liveMode: liveMode() }) })
+  routes.get('/config', (_req, res) => { res.set('Cache-Control', 'no-store').json({ store: store.mode, loginEnabled: false, liveMode: liveMode(), kanshanProps: (process.env.KANSHAN_PROPS ?? 'true').trim().toLowerCase() === 'true' }) })
   routes.post('/search', async (req, res) => {
     // 现场检索只由受限额保护的刻银流程触发，避免公开入口绕过额度控制。
     if (liveMode()) return res.status(403).json({ error: '现场模式请通过刻银页检索' })

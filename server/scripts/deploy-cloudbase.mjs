@@ -57,6 +57,7 @@ if (listed.ServerList.some(service => service.ServerName === 'silver')) {
   remoteEnv = JSON.parse(detail.ServerConfig.EnvParams || '{}')
   secrets.push(...Object.entries(remoteEnv).filter(([key, value]) => /key|secret|token|password/i.test(key) && typeof value === 'string' && value.length >= 8).map(([, value]) => value))
 }
+env.KANSHAN_PROPS = config.KANSHAN_PROPS ?? remoteEnv.KANSHAN_PROPS ?? 'true'
 const args = [cli, 'cloudrun', 'deploy', '-e', env.TCB_ENV_ID, '-s', 'silver', '--source', source,
   '--port', '8787', '--min-num', '1', '--max-num', '1', '--open-access-types', 'PUBLIC',
   '--env-params', JSON.stringify({ ...remoteEnv, ...env }), '--force', '--yes', '--wait']

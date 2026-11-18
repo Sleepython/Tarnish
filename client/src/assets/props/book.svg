@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="cover"><stop stop-color="#6c8494"/><stop offset=".5" stop-color="#435e72"/><stop offset="1" stop-color="#293e51"/></linearGradient>
+    <linearGradient id="paper"><stop stop-color="#f6eedc"/><stop offset="1" stop-color="#c9bea7"/></linearGradient>
+  </defs>
+  <ellipse cx="262" cy="287" rx="49" ry="9" fill="#111820" opacity=".25"/>
+  <path d="M221 161 L287 151 Q297 150 300 162 L310 276 L237 288 L220 277Z" fill="#283d50"/>
+  <path d="M233 165 L295 156 L305 272 L240 282Z" fill="url(#paper)"/>
+  <path d="M244 271 L302 263 M244 275 L303 267" stroke="#ac9e87" stroke-width="2"/>
+  <path d="M216 160 Q218 155 225 155 L287 146 L298 268 L234 279 Q224 280 224 272Z" fill="url(#cover)"/>
+  <path d="M225 155 L235 278" stroke="#a5b6bd" stroke-width="3" opacity=".45"/>
+  <path d="M242 182 L279 177 M244 191 L281 186" stroke="#d9c8a7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M257 208 L264 217 L259 228 L252 219Z" fill="#c5b38c"/>
+  <path d="M275 269 L277 287 L283 282 L288 286 L286 267" fill="#c0a074"/>
+</svg>

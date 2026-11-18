@@ -14,6 +14,15 @@ type Flight = { text: string; fromCache?: boolean; listeners: Set<Emit>; promise
 type CachedAnswer = { text: string; question: string; barId: string; createdAt: string; provider: 'zhida-fast-1p5' }
 export const askCacheKey = (barId: string, question: string) => digest(JSON.stringify(['ask-v1', barId, question]))
 
+export function askPrompt(bar: SilverBar, question: string) {
+  const lang = { zh: '中文', en: '英语', yue: '粤语', ja: '日语', it: '意大利语', other: '其他语言' }
+  const instruction = bar.front === '捱' && question === '和相近的词有什么不同？'
+    ? '只依据可靠的通行释义，不要编造字源'
+    : bar.front === '居場所' && question === '能给一个使用例句吗？'
+      ? '请给出完整的日语原句和中文翻译' : ''
+  return `「${bar.front}」（${lang[bar.frontLang]}）常被译成「${bar.back}」（${lang[bar.backLang]}）。${question}${instruction}`
+}
+
 export class AskService {
   private pending = new Map<string, Flight>()
   constructor(private store: Store, private client = new ZhihuClient(process.env.ZHIHU_ACCESS_SECRET || '', store.forgeCache)) {}
@@ -50,8 +59,7 @@ export class AskService {
     await reserveAsk(cache)
     flight.fromCache = false
     broadcast({ event: 'meta', data: { fromCache: false } })
-    const lang = { zh: '中文', en: '英语', yue: '粤语', ja: '日语', it: '意大利语', other: '其他语言' }
-    const content = `「${bar.front}」（${lang[bar.frontLang]}）常被译成「${bar.back}」（${lang[bar.backLang]}）。${question}`
+    const content = askPrompt(bar, question)
     try {
       for await (const chunk of this.client.streamChat([{ role: 'user', content }])) {
         if (flight.text.length + chunk.length > 24_000) throw new AskError('回答过长，已停止接收，未保存为完整回答。')

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { SilverBar } from '../types'
 import { askStream } from '../lib/ask-stream'
-import kanshan from '../assets/kanshan/idle.webp'
+import KanshanPortrait from './KanshanPortrait'
 import AnswerMarkdown from './AnswerMarkdown'
 
 const presets = ['这个词在什么场合用？', '和相近的词有什么不同？', '能给一个使用例句吗？']
@@ -36,7 +36,7 @@ export default function AskZhihu({ bar }: { bar: SilverBar }) {
   }
   function submit(event: FormEvent) { event.preventDefault(); void ask(question) }
   return <section className="ask-kanshan" aria-labelledby={'ask-' + bar.id}>
-    <header><img src={kanshan} width="56" height="56" alt="" /><div>
+    <header><KanshanPortrait variant="ask" /><div>
       <h2 id={'ask-' + bar.id}>问问刘看山</h2><p>关于“{bar.front}”，还想知道什么？</p>
     </div></header>
     <div className="ask-presets">{presets.map(preset => <button key={preset} disabled={busy} onClick={() => void ask(preset)}>{preset}</button>)}</div>

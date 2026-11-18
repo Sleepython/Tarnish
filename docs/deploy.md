@@ -56,6 +56,8 @@ CloudRun 不依赖本地 CLI 的登录态访问数据库。`silver-server` 专�
 
 ## 问问刘看山
 
+`KANSHAN_PROPS=true`（默认）显示魔法帽/魔法棒及问答区的大书；这些是独立 SVG 图层，官方 `idle.webp` 不变。将云托管运行时环境变量改为 `KANSHAN_PROPS=false` 并重启服务，刷新页面即可恢复官方原图，无需重新构建前端。`/api/config` 仅公开布尔值且不缓存；读取配置失败时也只显示原图。发布脚本优先本地显式配置，否则保留线上值，最后才使用默认 true，避免重新部署意外恢复已关闭的道具。减少动态效果模式下星光静止。
+
 `POST /api/ask` 接收 `{ barId, question }`，问题 1–200 字。SSE 事件为 `meta`（fromCache）、`delta`（text）、`done` 或 `error`（error）；服务端每 10 秒发送注释心跳。不依赖反向代理缓冲，返回 `X-Accel-Buffering: no` 和 `Cache-Control: no-cache, no-transform`。
 
 直答固定 zhida-fast-1p5，只发送 model/messages/stream=true。中途报错、30001、超时或未正常结束都不重试，不把半篇内容缓存为成功。失败问题短时冷却 60 秒。同条同问题并发只共用一次请求，成功回答缓存 365 天；改版银条换 ID 后自然隔离旧问答。重复请求仍按 SSE 分片回放。浏览器离开页面时取消本地接收，已经开始的后端调用最多持续 90 秒并写入缓存，避免已消耗的回答丢失。
@@ -95,3 +97,5 @@ answer 的确定性后处理删除 confidence / cite / JSON 等元信息句、�
 原语言自动识别完全在浏览器运行；任一语言下拉框手动改动或互换后停止自动覆盖，清空输入恢复。日文字符规则是启发式，繁体汉字也可能误判；traduttore 等拉丁词默认英语，需要手动选意大利语。生产构建不显示“单独检索引用”，后端现场模式仍保留 403 保护。
 
 预热脚本：`node --import tsx server/scripts/warm-demo-ask.mjs`，仅对四根最终版的三个预设问题调用直答，每项只尝试一次，间隔至少 65 秒。使用现有 AskService 和 Store 写入云缓存，后续页面按正常接口回放。此脚本仅在明确授权预热时执行，不随部署自动执行；失败或 30001 立即停止，绝不自动重试。结果和逐条切题检查保存在 `verification/demo-ask-warm.json` 与验收报告。回滚应用版本不会删除这些缓存；无需迁移数据库结构。
+
+2026-11-18 定向修订：`node --import tsx server/scripts/warm-demo-ask.mjs --repair` 仅处理捱的近义问题、居場所的例句问题，各一次，共两次。向模型附加指定约束，但保留原预设问题和缓存键，因此页面仍命中同一缓存。成功后覆盖、失败保留旧记录；旧缓存备份留在忽略目录，原始预热验收记录不改写。结果见 `verification/demo-ask-repair.json`；线上验收脚本合并修订记录进行对照。该批次已执行，不要为部署重复调用。

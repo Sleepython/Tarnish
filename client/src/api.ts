@@ -2,7 +2,7 @@ import type { ForgeInput, SilverBar, Vote } from './types'
 import { listLocalBars, readLocalBar, saveLocalBar, voteLocal } from './lib/localVotes'
 import { deviceId } from './lib/device'
 
-type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean }
+type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean; kanshanProps: boolean }
 async function request<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch('/api' + path, body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Silver-Device': deviceId() }, body: JSON.stringify(body),
