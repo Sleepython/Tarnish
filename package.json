@@ -12,6 +12,7 @@
     "search": "tsx server/src/search.ts",
     "forge": "tsx server/src/forge.ts",
     "compare": "tsx server/src/compare.ts",
+    "demo:cache": "tsx server/src/cache-demo.ts",
     "zhihu": "node server/scripts/zhihu-cli.mjs"
   },
   "devDependencies": {

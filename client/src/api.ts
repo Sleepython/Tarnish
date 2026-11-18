@@ -13,10 +13,10 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 export const getConfig = () => request<Config>('/config')
 export async function forgeBar(input: ForgeInput) {
   const { store } = await getConfig()
-  const bar = await request<SilverBar & { fromCache?: boolean }>('/forge', input)
+  const bar = await request<SilverBar & { fromCache?: boolean; cacheReason?: string }>('/forge', input)
   if (store !== 'browser') return bar
-  const { fromCache, ...contents } = bar
-  return { ...saveLocalBar(contents), fromCache }
+  const { fromCache, cacheReason, ...contents } = bar
+  return { ...saveLocalBar(contents), fromCache, cacheReason }
 }
 export async function listBars() {
   if ((await getConfig()).store !== 'browser') return request<SilverBar[]>('/bars')

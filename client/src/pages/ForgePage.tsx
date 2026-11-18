@@ -9,6 +9,13 @@ import CitationSearch from '../components/CitationSearch'
 import Community from '../components/Community'
 import { isCracked } from '../lib/purity'
 
+const cacheNotice: Record<string, string> = {
+  demo: '演示模式：已读取缓存银条', timeout: '生成超时，已返回已有缓存',
+  'rate-limit': '知乎额度或频率受限，已返回已有缓存',
+  'daily-limit': '今日新银已刻满，已返回已有缓存',
+  'upstream-error': '生成服务暂不可用，已返回已有缓存',
+}
+
 export default function ForgePage() {
   const [word, setWord] = useState('')
   const [source, setSource] = useState<Lang>('zh')
@@ -44,7 +51,7 @@ export default function ForgePage() {
       <button className="primary">{busy ? '刻银中…' : '刻银'}</button>
     </fieldset>
     {busy && <ForgingLoader />}{error && <p role="alert" className="error">{error}</p>}
-    {bar && <p role="status" className="status">{bar.fromCache ? '已读取缓存银条' : '银条已刻好'}</p>}
+    {bar && <p role="status" className="status">{bar.fromCache ? cacheNotice[bar.cacheReason || ''] || '已读取缓存银条' : '银条已刻好'}</p>}
   </form><SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} /></section>
   {bar && <Community bar={bar} onChange={updated => setBar(previous => ({ ...previous, ...updated }))} />}
   {bar && <ResultCard key={bar.id} bar={bar} />}

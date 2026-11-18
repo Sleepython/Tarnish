@@ -8,7 +8,7 @@ import { ZhihuClient, ZhihuError } from './zhihu/client.js'
 import { buildMessages, systemPrompt } from './prompt.js'
 import { complete, fallbackConfig, modelConfig, validateContent } from './llm.js'
 import { reserveForge } from './daily-limit.js'
-import { findVaultBar } from './demo.js'
+import { DemoCacheMiss, demoMode, findVaultBar } from './demo.js'
 
 const lang = z.enum(['zh','en','yue','other'])
 export const forgeInput = z.object({
@@ -24,6 +24,11 @@ const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(valu
 
 export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string) {
   const { word, sourceLang: source, targetLang: target } = input
+  const saved = await findVaultBar(input) ?? (demoMode() ? await storage.findLatest(input) : undefined)
+  if (saved) return { provider: saved.provider?.startsWith('deepseek') ? 'openai_compatible' : saved.provider?.startsWith('zhida') ? 'zhida' : 'unknown',
+    model: saved.provider || 'historical-demo', word, source, target, trial, elapsedMs: 0, citations: saved.citations,
+    attempts: [], result: saved, limited: false, timedOut: false, fromCache: true }
+  if (demoMode()) throw new DemoCacheMiss()
   const config = modelConfig()
   const fallback = config.provider !== 'zhida' ? fallbackConfig() : undefined
   const { retriever, client } = retrieval
@@ -36,9 +41,6 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   if (cached) {
     return { ...cached.data as GenerationRecord, fromCache: true }
   }
-  const demo = await findVaultBar(input)
-  if (demo) return { provider: demo.provider?.startsWith('deepseek') ? 'openai_compatible' : 'unknown', model: demo.provider || 'historical-demo', word, source, target, trial,
-    elapsedMs: 0, citations: demo.citations, attempts: [], result: demo, limited: false, timedOut: false, fromCache: true }
   await reserveForge(store)
   const start = performance.now()
   const citations = await retriever.search(word, source, target, true)
@@ -59,7 +61,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
     try { content = await complete(candidate, messages, zhihu) }
     catch (error) {
       limited = error instanceof ZhihuError && error.limited
-      timedOut = error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)
+      timedOut ||= error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)
       attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs: Math.round(performance.now() - began), received: false,
         error: error instanceof Error ? error.message : '模型调用失败' })
       if (limited || candidate.provider === 'zhida') break
