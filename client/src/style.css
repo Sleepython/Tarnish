@@ -1,6 +1,8 @@
 :root { color-scheme: dark; background: #0f1115; color: #d9dbe0; font: 16px/1.65 system-ui, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; }
+html { scrollbar-color: #747b87 #1a1d23; }
+option { background: #1a1d23; color: #d9dbe0; }
 main { width: min(1120px, 92%); margin: 0 auto; padding: clamp(2rem, 4.5vh, 4rem) 0 4rem; }
 .masthead { padding-bottom: 2rem; border-bottom: 1px solid #4a4d54; }
 h1, h2, legend { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
@@ -104,6 +106,7 @@ a { color: #8cbbff; text-underline-offset: .16em; }
 .purity meter { width: 100%; height: 16px; grid-column: 1 / -1; }
 .purity meter::-webkit-meter-bar { background: #252a32; border: 1px solid #535862; }
 .purity meter::-webkit-meter-optimum-value { background: linear-gradient(90deg,#8d9099,#e6e8ec); }
+.purity meter::-webkit-meter-suboptimum-value, .purity meter::-webkit-meter-even-less-good-value { background: linear-gradient(90deg,#60646e,#a3a8b2); }
 .purity meter::-moz-meter-bar { background: linear-gradient(90deg,#8d9099,#e6e8ec); }
 .vote-actions { display: flex; gap: .75rem; margin-top: .75rem; }
 .challenge-form { max-width: 580px; margin-top: 1rem; }

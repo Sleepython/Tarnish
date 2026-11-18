@@ -16,7 +16,13 @@ const production = process.env.NODE_ENV === 'production'
 if (production) {
   const clientDist = new URL('../../client/dist/', import.meta.url)
   accessSync(new URL('index.html', clientDist))
-  app.use(express.static(fileURLToPath(clientDist)))
+  app.use(express.static(fileURLToPath(clientDist), {
+    setHeaders(res, path) {
+      // 入口每次重新取得，只有 Vite 带内容哈希的产物长期缓存。
+      res.setHeader('Cache-Control', /[\\/]assets[\\/].+-[\w-]+\.[\w]+$/.test(path)
+        ? 'public, max-age=31536000, immutable' : 'no-store')
+    },
+  }))
 }
 
 const host = production ? '0.0.0.0' : '127.0.0.1'
