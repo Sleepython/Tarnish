@@ -85,7 +85,7 @@ for (const mode of ['file', 'browser']) {
     let http = await serve(store)
     try {
       assert.deepEqual((await http.call('/health')).data, { ok: true })
-      assert.deepEqual((await http.call('/config')).data, { store: mode, loginEnabled: false })
+      assert.deepEqual((await http.call('/config')).data, { store: mode, loginEnabled: false, liveMode: false })
       assert.deepEqual((await http.call('/bars')).data, [])
       assert.equal((await http.call('/bars/missing')).code, 404)
       assert.equal((await http.call('/forge', { word: '缘分', sourceLang: 'zh', targetLang: 'zh' })).code, 400)

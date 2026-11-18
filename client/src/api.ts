@@ -1,10 +1,11 @@
 import type { ForgeInput, SilverBar, Vote } from './types'
 import { listLocalBars, readLocalBar, saveLocalBar, voteLocal } from './lib/localVotes'
+import { deviceId } from './lib/device'
 
-type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean }
+type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean }
 async function request<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch('/api' + path, body === undefined ? {} : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Silver-Device': deviceId() }, body: JSON.stringify(body),
   })
   const data = await res.json().catch(() => { throw new Error('刻银服务未返回有效响应，请稍后重试。') })
   if (!res.ok) throw new Error(data.error || '请求失败')
@@ -31,6 +32,7 @@ export async function getBar(id: string) {
   return readLocalBar(id) ?? saveLocalBar(await request<SilverBar>('/bars/' + encodeURIComponent(id)))
 }
 export async function voteBar(id: string, vote: Vote) {
-  return (await getConfig()).store === 'browser' ? voteLocal(id, vote)
+  const config = await getConfig()
+  return config.store === 'browser' ? voteLocal(id, vote, config.liveMode)
     : request<SilverBar>('/bars/' + encodeURIComponent(id) + '/vote', vote)
 }

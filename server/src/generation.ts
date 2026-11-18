@@ -8,6 +8,7 @@ import { ZhihuClient, ZhihuError } from './zhihu/client.js'
 import { buildMessages, systemPrompt } from './prompt.js'
 import { complete, fallbackConfig, modelConfig, validateContent } from './llm.js'
 import { reserveForge } from './daily-limit.js'
+import { reserveDevice } from './live-mode.js'
 import { DemoCacheMiss, demoMode, findVaultBar } from './demo.js'
 
 const lang = z.enum(['zh','en','yue','other'])
@@ -22,7 +23,7 @@ interface GenerationRecord {
 }
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
-export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string) {
+export async function generate(input: ForgeInput, storage: Store, retrieval: ReturnType<typeof configureRetrieval>, trial?: string, device?: string) {
   const { word, sourceLang: source, targetLang: target } = input
   const saved = await findVaultBar(input) ?? (demoMode() ? await storage.findLatest(input) : undefined)
   if (saved) return { provider: saved.provider?.startsWith('deepseek') ? 'openai_compatible' : saved.provider?.startsWith('zhida') ? 'zhida' : 'unknown',
@@ -41,6 +42,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   if (cached) {
     return { ...cached.data as GenerationRecord, fromCache: true }
   }
+  await reserveDevice(store, device)
   await reserveForge(store)
   const start = performance.now()
   const citations = await retriever.search(word, source, target, true)

@@ -29,7 +29,7 @@ npm run dev
 
 设置 `ZHIHU_KB_ID` 后，少于三条引用时会调用知识库。单独运行 `npm run search -- --inspect-kb 缘分` 可查看返回字段名、类型与片段数。目前仅将与已核对本地摘录完全匹配的片段标记为 `knowledge`。补齐其他引用字段需先核对实测结构。遇到 30001 会结束本次知乎请求，正常检索保留已有结果并按需用本地条目补足。
 
-每个成功的知乎查询缓存 24 小时。`STORE=file` 缓存在后端的 `server/data/search-cache/`，重复启动 CLI 也可复用。`STORE=browser` 的检索缓存位于当前后端进程。CloudBase 缓存随里程碑 9 接入。
+每个成功的知乎查询缓存 24 小时。`STORE=file` 缓存在后端的 `server/data/search-cache/`，重复启动 CLI 也可复用。`STORE=browser` 的检索缓存位于当前后端进程。STORE=cloudbase 时缓存保存在云数据库。
 
 ## 模型验收
 
@@ -71,7 +71,7 @@ file 模式用于单个本地服务进程，银条与累计票数存于 `server/
 Key 只在本地 .env 的 LLM_API_KEY 中填写。兼容请求固定使用 JSON 输出模式和 temperature=0.7，DeepSeek 关闭思考模式以使温度生效。
 配置 FALLBACK_PROVIDER=zhida 后，普通生成至多一次主模型请求和一次直答降级。生成记录的 provider/model 表示实际最终使用的模型，attempts 保留各次来源，并通过 result.id 对应银条，SilverBar 结构沿用原定义。
 
-FORGE_DAILY_LIMIT 默认 100，按北京时间自然日计数。一根新银条的主模型和降级合计占一次，失败也占用已预留次数，缓存命中不计。
+FORGE_DAILY_LIMIT 默认 300，按北京时间自然日计数。一根新银条的主模型和降级合计占一次，失败也占用已预留次数，缓存命中不计。
 file 模式通过缓存保留当天计数，按当前单进程部署使用；browser 模式计数随后端进程保存。demo-cache.json 中已保存的语言对直接读取，不重新生成。
 历史演示文件没有 provider 字段时报告 unknown，不凭空补写来源。
 
@@ -84,7 +84,7 @@ file 模式通过缓存保留当天计数，按当前单进程部署使用；bro
 
 演示缓存使用 compare 中的 DeepSeek 缘分、捱、居場所，SilverBar.provider 记录实际模型名 deepseek-flash。serendipity 原样放入 vault-cache.json，只作银库条目。服务启动时将两份种子加入银库，投票仍经 Store 保存；browser 模式的投票仍只在本地。历史版本保留在生成缓存，不覆盖其原始记录。
 
-后续依次为：两根新银条 traduttore 与气（各调用 DeepSeek 一次并停下等待确认）；里程碑 8 演示保障；里程碑 9 CloudBase 与现场模式（每日默认 100，云托管固定 1 实例）；问问刘看山（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答）；OAuth（11/20 之后）。每步完成分别提交 Git。
+已完成两根新银条、里程碑 8 演示保障与里程碑 9 CloudBase 现场模式；traduttore 按确认采用 B 版进入演示缓存。接下来是问问刘看山（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答），OAuth 留到 11/20 之后。每步完成分别提交 Git。
 
 ## 里程碑 8：演示保障
 
@@ -98,6 +98,10 @@ file 模式通过缓存保留当天计数，按当前单进程部署使用；bro
 npm run demo:cache -- 词 源语言 目标语言 --from 结果.json
 ```
 
-省略 `--from` 时只从已收录银库或当前 Store 找结果；找不到则停止。导入时校验完整 SilverBar、语言对、100 字 excerpt 和真实引用 ID；同语言对替换演示版本，并从普通银库种子中移除重复项。原始候选 JSON 不变。traduttore 两版仍等待选择，切勿擅自导入。
+省略 `--from` 时只从已收录银库或当前 Store 找结果；找不到则停止。导入时校验完整 SilverBar、语言对、100 字 excerpt 和真实引用 ID；同语言对替换演示版本，并从普通银库种子中移除重复项。原始候选 JSON 不变。traduttore 已按用户确认选用 B 版进入演示缓存；气 → qi 作为普通银条保留在银库。
 
 离线验收：`node --import tsx --test server/test/demo-mode.test.mjs`；随后 `npm run build`、`npm start`，在本机页面输入已准备的词，应在一秒内取得结果。测试使用禁止外网的替身验证缓存路径，并模拟超时与 30001；不会消耗接口额度。
+
+## CloudBase 与现场模式
+
+部署步骤、后端变量和回滚方式见 [docs/deploy.md](docs/deploy.md)。云托管固定单实例。现场刻银每设备每分钟 6 根、FORGE_DAILY_LIMIT 默认 300；追问每设备每分钟 3 次、ASK_DAILY_LIMIT 默认 80，独立计数。缓存不占额度。

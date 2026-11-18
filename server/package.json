@@ -7,12 +7,13 @@
     "build": "tsc"
   },
   "dependencies": {
-    "express": "^5.1.0",
+    "@cloudbase/node-sdk": "^4.2.1",
     "dotenv": "^16.6.1",
+    "express": "^5.1.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "tsx": "^4.20.0",
-    "@types/express": "^5.0.0"
+    "@types/express": "^5.0.0",
+    "tsx": "^4.20.0"
   }
 }

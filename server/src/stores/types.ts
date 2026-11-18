@@ -19,6 +19,9 @@ export type SilverBar = z.infer<typeof generationSchema> & {
   endorse: number; challenge: number; notes: string[]; createdAt: string
 }
 export type Vote = { type: 'endorse' | 'challenge'; note?: string }
+export class DuplicateVoteError extends Error {
+  constructor() { super('这台设备已经为这根银条投过票了。') }
+}
 export class BrowserVoteError extends Error {
   constructor() { super('browser 模式的投票由浏览器本地保存') }
 }
@@ -30,5 +33,5 @@ export interface Store {
   findLatest(input: ForgeInput): Promise<SilverBar | undefined>
   getBar(id: string): Promise<SilverBar | undefined>
   save(bar: SilverBar): Promise<SilverBar>
-  vote(id: string, vote: Vote): Promise<SilverBar | undefined>
+  vote(id: string, vote: Vote, device?: string): Promise<SilverBar | undefined>
 }

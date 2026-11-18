@@ -1,6 +1,10 @@
 import { mkdir, readFile, rename, writeFile, readdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import type { CacheEntry, CacheStore, ForgeInput, SilverBar, Store, Vote } from './types.js'
+import { DuplicateVoteError } from './types.js'
+
+type StoredBar = SilverBar & { _voters?: string[] }
+function publicBar({ _voters, ...bar }: StoredBar): SilverBar { return bar }
 
 export class FileCache implements CacheStore {
   constructor(private directory = new URL('../../data/search-cache/', import.meta.url)) {}
@@ -37,6 +41,10 @@ export class FileStore implements Store {
     this.forgeCache = new FileCache(new URL('forge-cache/', root))
   }
   async getBar(id: string): Promise<SilverBar | undefined> {
+    const bar = await this.read(id)
+    return bar && publicBar(bar)
+  }
+  private async read(id: string): Promise<StoredBar | undefined> {
     if (!/^[\da-f-]{36}$/i.test(id)) return undefined
     try { return JSON.parse(await readFile(new URL(id + '.json', this.directory), 'utf8')) }
     catch (error) {
@@ -62,21 +70,23 @@ export class FileStore implements Store {
     this.writes = next.catch(() => {})
     return next
   }
-  private async write(bar: SilverBar) {
+  private async write(bar: StoredBar) {
     if (!/^[\da-f-]{36}$/i.test(bar.id)) throw new Error('无效的银条 ID')
     await mkdir(this.directory, { recursive: true })
     const tmp = new URL(randomUUID() + '.tmp', this.directory)
     await writeFile(tmp, JSON.stringify(bar), { mode: 0o600 })
     await rename(tmp, new URL(bar.id + '.json', this.directory))
-    return bar
+    return publicBar(bar)
   }
   save(bar: SilverBar) {
     return this.serialize(async () => await this.getBar(bar.id) ?? this.write(bar))
   }
-  vote(id: string, vote: Vote) {
+  vote(id: string, vote: Vote, device?: string) {
     return this.serialize(async () => {
-      const bar = await this.getBar(id)
+      const bar = await this.read(id)
       if (!bar) return undefined
+      if (device && bar._voters?.includes(device)) throw new DuplicateVoteError()
+      if (device) bar._voters = [...(bar._voters ?? []), device]
       bar[vote.type]++
       if (vote.type === 'challenge' && vote.note) bar.notes.push(vote.note)
       return this.write(bar)

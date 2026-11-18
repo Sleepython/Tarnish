@@ -3,10 +3,11 @@ import { z } from 'zod'
 import { BarService, GenerationError } from './bar-service.js'
 import { forgeInput } from './generation.js'
 import { displayCitation } from './retrievers/types.js'
-import { BrowserVoteError } from './stores/types.js'
+import { BrowserVoteError, DuplicateVoteError } from './stores/types.js'
 import type { SilverBar, Store } from './stores/types.js'
 import { DailyLimitError } from './daily-limit.js'
 import { DemoCacheMiss } from './demo.js'
+import { liveMode, deviceId, DeviceError, DeviceLimitError } from './live-mode.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
@@ -19,8 +20,10 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   const service = new BarService(store)
   routes.use(json({ limit: '8kb' }))
   routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
-  routes.get('/config', (_req, res) => { res.json({ store: store.mode, loginEnabled: false }) })
+  routes.get('/config', (_req, res) => { res.json({ store: store.mode, loginEnabled: false, liveMode: liveMode() }) })
   routes.post('/search', async (req, res) => {
+    // 现场检索只由受限额保护的刻银流程触发，避免公开入口绕过额度控制。
+    if (liveMode()) return res.status(403).json({ error: '现场模式请通过刻银页检索' })
     const input = searchInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请填写 1–20 字的词并选择目标语言' })
     try { return res.json((await service.retrieval.retriever.search(input.data.word, 'zh', input.data.targetLang)).map(displayCitation)) }
@@ -29,7 +32,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   routes.post('/forge', async (req, res) => {
     const input = forgeInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '词须为 1–20 字，源语言与目标语言须有效且不同' })
-    return res.json(await service.forge(input.data))
+    return res.json(await service.forge(input.data, deviceId(req.get('X-Silver-Device'))))
   })
   routes.get('/bars', async (_req, res) => {
     const stored = await store.list()
@@ -44,13 +47,16 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   routes.post('/bars/:id/vote', async (req, res) => {
     const input = voteInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择认可或质疑，说明须为文字' })
+    const device = deviceId(req.get('X-Silver-Device'))
     const seed = seeds.find(bar => bar.id === req.params.id)
     if (seed) await store.save(seed)
-    const bar = await store.vote(req.params.id, input.data)
+    const bar = await store.vote(req.params.id, input.data, device)
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
   })
   const errors: ErrorRequestHandler = (error, _req, res, _next) => {
-    if (error instanceof BrowserVoteError) res.status(409).json({ error: error.message })
+    if (error instanceof BrowserVoteError || error instanceof DuplicateVoteError) res.status(409).json({ error: error.message })
+    else if (error instanceof DeviceError) res.status(400).json({ error: error.message })
+    else if (error instanceof DeviceLimitError) res.status(429).json({ error: error.message })
     else if (error instanceof DemoCacheMiss) res.status(503).json({ error: error.message })
     else if (error instanceof DailyLimitError) res.status(429).json({ error: error.message })
     else if (error instanceof GenerationError) res.status(502).json({ error: error.message })

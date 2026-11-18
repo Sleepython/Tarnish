@@ -3,6 +3,7 @@ import { generate } from './generation.js'
 import { ZhihuError } from './zhihu/client.js'
 import { DemoCacheMiss, demoMode, findVaultBar } from './demo.js'
 import { DailyLimitError } from './daily-limit.js'
+import { DeviceLimitError } from './live-mode.js'
 import type { ForgeInput, SilverBar, Store } from './stores/types.js'
 
 export class GenerationError extends Error {}
@@ -13,15 +14,15 @@ export class BarService {
   private pending = new Map<string, Promise<ForgeResponse>>()
   constructor(readonly store: Store) { this.retrieval = configureRetrieval(store) }
 
-  async forge(input: ForgeInput) {
+  async forge(input: ForgeInput, device?: string) {
     const key = JSON.stringify([input.word, input.sourceLang, input.targetLang])
     const existing = this.pending.get(key)
     if (existing) return existing
-    const pending = this.create(input)
+    const pending = this.create(input, device)
     this.pending.set(key, pending)
     try { return await pending } finally { this.pending.delete(key) }
   }
-  private async create(input: ForgeInput): Promise<ForgeResponse> {
+  private async create(input: ForgeInput, device?: string): Promise<ForgeResponse> {
     const curated = await findVaultBar(input)
     if (curated) return { ...await this.store.save(curated), fromCache: true, cacheReason: demoMode() ? 'demo' : 'saved' }
     const previous = await this.store.findLatest(input)
@@ -29,10 +30,10 @@ export class BarService {
       return { ...previous, fromCache: true, cacheReason: demoMode() ? 'demo' : 'recent' }
     if (demoMode()) throw new DemoCacheMiss()
     let record
-    try { record = await generate(input, this.store, this.retrieval) }
+    try { record = await generate(input, this.store, this.retrieval, undefined, device) }
     catch (error) {
       const reason = error instanceof ZhihuError && error.limited ? 'rate-limit'
-        : error instanceof DailyLimitError ? 'daily-limit'
+        : error instanceof DailyLimitError ? 'daily-limit' : error instanceof DeviceLimitError ? 'rate-limit'
         : error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name) ? 'timeout' : 'upstream-error'
       if (previous) return { ...previous, fromCache: true, cacheReason: reason }
       if (error instanceof ZhihuError && error.limited) {

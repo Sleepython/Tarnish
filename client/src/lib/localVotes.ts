@@ -22,11 +22,14 @@ export function listLocalBars() {
   }
   return bars.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
-export function voteLocal(id: string, vote: Vote) {
+export function voteLocal(id: string, vote: Vote, once = false) {
   const bar = readLocalBar(id)
   if (!bar) throw new Error('本浏览器中没有这根银条')
+  const key = 'silver:vote:' + id
+  if (once && localStorage.getItem(key)) throw new Error('这台设备已经为这根银条投过票了。')
   bar[vote.type]++
   if (vote.type === 'challenge' && vote.note?.trim()) bar.notes.push(vote.note.trim())
   localStorage.setItem(prefix + id, JSON.stringify(bar))
+  if (once) localStorage.setItem(key, vote.type)
   return bar
 }
