@@ -14,7 +14,9 @@ dotenv.config({ path: fileURLToPath(new URL('.env', root)), quiet: true })
 
 async function main() {
   const [word, ...extra] = process.argv.slice(2)
-  if (extra.length || !['traduttore', '气'].includes(word)) throw Error('仅支持本次已批准的 traduttore 或 气')
+  const revision = word === 'traduttore' && extra.length === 1 && extra[0] === '--revision'
+  if ((!revision && extra.length) || !['traduttore', '气'].includes(word)) throw Error('仅支持 traduttore [--revision] 或 气')
+  const outputName = word + (revision ? '-v2' : '')
   const italian = word === 'traduttore'
   const sourceLang = italian ? 'other' : 'zh', targetLang = italian ? 'zh' : 'en'
   const config = modelConfig()
@@ -31,7 +33,7 @@ async function main() {
   if (!citations.length) throw Error('检索缓存没有有效引用')
   const messages = buildMessages(word, sourceLang, targetLang, citations)
   if (italian) messages[1].content += '\n本次源语言“其他”具体指意大利语，输入词是 traduttore。'
-  const cachePath = new URL('server/data/forge-cache/candidate-20261118-' + encodeURIComponent(word) + '.json', root)
+  const cachePath = new URL('server/data/forge-cache/candidate-20261118-' + encodeURIComponent(outputName) + '.json', root)
   let record, calls = 0
   try { record = JSON.parse(await readFile(cachePath, 'utf8')) }
   catch (error) {
@@ -56,13 +58,13 @@ async function main() {
   if (!record.result) throw Error('本次记录未成功，不自动重试：' + (record.error || record.status))
   const vaultPath = new URL('server/data/vault-cache.json', root)
   const vault = JSON.parse(await readFile(vaultPath, 'utf8'))
-  if (!vault.some(bar => bar.id === record.result.id)) {
+  if (!revision && !vault.some(bar => bar.id === record.result.id)) {
     vault.push(record.result)
     await writeFile(vaultPath, JSON.stringify(vault, null, 2) + '\n')
   }
   const out = new URL('verification/new-bars/', root)
   await mkdir(out, { recursive: true })
-  await writeFile(new URL(encodeURIComponent(word) + '.json', out), JSON.stringify(record.result, null, 2) + '\n')
+  await writeFile(new URL(encodeURIComponent(outputName) + '.json', out), JSON.stringify(record.result, null, 2) + '\n')
   console.log(JSON.stringify({ word, query, calls: { deepseek: calls, zhida: 0, search: 0 },
     elapsedMs: record.elapsedMs, zodPassed: true, result: record.result }))
 }

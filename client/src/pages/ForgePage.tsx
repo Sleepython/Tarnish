@@ -33,7 +33,7 @@ export default function ForgePage() {
   }
 
   return <main><header className="masthead"><h1>失译之银</h1>
-    <p>在银条两面刻下原词和译词，看看哪些意思留在了翻译之间。</p>
+    <p>在银条两面刻下原词和译词，看看哪些意思遗失在了翻译之间。</p>
   </header>
   <section className="workbench" aria-label="刻银台"><form onSubmit={forge}>
     <fieldset disabled={busy}><legend>刻银台</legend>

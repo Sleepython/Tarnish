@@ -84,4 +84,4 @@ file 模式通过缓存保留当天计数，按当前单进程部署使用；bro
 
 演示缓存使用 compare 中的 DeepSeek 缘分、捱、居場所，SilverBar.provider 记录实际模型名 deepseek-flash。serendipity 原样放入 vault-cache.json，只作银库条目。服务启动时将两份种子加入银库，投票仍经 Store 保存；browser 模式的投票仍只在本地。历史版本保留在生成缓存，不覆盖其原始记录。
 
-后续依次为：两根新银条 traduttore 与气（各调用 DeepSeek 一次并停下等待确认）；里程碑 8 演示保障；里程碑 9 CloudBase 与现场模式（每日默认 100，云托管固定 1 实例）；问问知乎（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答）；OAuth（11/20 之后）。每步完成分别提交 Git。
+后续依次为：两根新银条 traduttore 与气（各调用 DeepSeek 一次并停下等待确认）；里程碑 8 演示保障；里程碑 9 CloudBase 与现场模式（每日默认 100，云托管固定 1 实例）；问问刘看山（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答）；OAuth（11/20 之后）。每步完成分别提交 Git。
