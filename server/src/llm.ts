@@ -8,7 +8,8 @@ const nonempty = z.string().trim().min(1)
 const answerLength = (text: string) => Array.from(text.replace(/\s/g, '')).length
 export const generationSchema = z.object({
   front: nonempty, back: nonempty,
-  lost: z.array(z.object({ meaning: nonempty, cite: z.array(nonempty) })).min(2).max(3),
+  lost: z.array(z.object({ meaning: nonempty, cite: z.array(nonempty), tangibility: z.enum(['high', 'mid', 'low']).optional() })).min(2).max(3),
+  chosen_lost: z.number().int().min(0).max(2).optional(),
   magic: nonempty, cost: nonempty,
   answer: nonempty.refine(text => {
     const length = answerLength(text)

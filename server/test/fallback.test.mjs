@@ -10,7 +10,7 @@ const valid = { front: '回退测试', back: 'fallback', confidence: 'low', lost
 ], magic: '相遇', cost: '等待', answer: '验证正文。'.repeat(70) }
 const response = content => Response.json({ choices: [{ message: { content } }] })
 
-test('主模型 HTTP/超时/空响应/Zod 失败均只降级一次，记录实际 provider', async t => {
+test('主模型 HTTP/超时/空响应/Zod 失败均只降级一套两轮流程，记录实际 provider', async t => {
   const env = { ...process.env }
   Object.assign(process.env, { LLM_PROVIDER: 'openai_compatible', LLM_BASE_URL: 'https://api.deepseek.com',
     LLM_MODEL: 'deepseek-flash', LLM_API_KEY: 'fixture', FALLBACK_PROVIDER: 'zhida', FORGE_DAILY_LIMIT: '100' })
@@ -31,12 +31,16 @@ test('主模型 HTTP/超时/空响应/Zod 失败均只降级一次，记录实�
       const client = new ZhihuClient('fixture', store.searchCache, async (_url, init) => {
         fallback++
         assert.deepEqual(Object.keys(JSON.parse(init.body)).sort(), ['messages', 'model', 'stream'])
-        return response(JSON.stringify(valid))
+        return response(JSON.stringify(fallback === 1 ? {
+          front: valid.front, back: valid.back, confidence: valid.confidence, answer: valid.answer,
+          lost: valid.lost.map(l => ({ ...l, tangibility: 'high' })), chosen_lost: 0,
+        } : { magic: '能让两人相遇', cost: '等待一刻', selected: 0,
+          candidates: Array.from({length: 3}, () => ({magic: '能让两人相遇', cost: '等待一刻'})) }))
       })
       const result = await generate({ word: valid.front, sourceLang: 'zh', targetLang: 'en' }, store,
         { client, retriever: { search: async () => [] } })
       assert.equal(primary, 1)
-      assert.equal(fallback, 1)
+      assert.equal(fallback, 2)
       assert.equal(result.provider, 'zhida')
       assert.ok(result.result)
       assert.equal(result.timedOut, false)

@@ -78,8 +78,11 @@ for (const mode of ['file', 'browser']) {
       if (limited) return Response.json({ Code: 30001 })
       const { messages } = JSON.parse(req.body)
       const word = messages[1].content.includes('"word":"测试词"') ? '测试词' : '测试'
-      const content = { front: word, back: 'affinity', magic: '相遇。', cost: '遗忘。', confidence: 'low',
-        lost: [{ meaning: '语气', cite: [] }, { meaning: '场景', cite: [] }], answer: '测试正文。'.repeat(70) }
+      const content = JSON.parse(messages[1].content).word ? {
+        front: word, back: 'affinity', confidence: 'low', chosen_lost: 0,
+        lost: [{ meaning: '语气', cite: [], tangibility: 'high' }, { meaning: '场景', cite: [], tangibility: 'mid' }], answer: '测试正文。'.repeat(70),
+      } : { magic: '相遇。', cost: '遗忘。', selected: 0,
+        candidates: Array.from({length: 3}, () => ({ magic: '相遇。', cost: '遗忘。' })) }
       return Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] })
     }
     const store = createStore(undefined, root)
@@ -103,7 +106,7 @@ for (const mode of ['file', 'browser']) {
       const search = await http.call('/search', { word: '缘分' })
       assert.ok(search.data.length && search.data.every(c => !('context' in c)))
       assert.equal(bar.id, second.data.id)
-      assert.equal(calls, 1)
+      assert.equal(calls, 2)
       assert.ok(bar.answer.endsWith('本条银条的魔法效果是：相遇。'))
       assert.equal((await http.call('/forge', input)).data.fromCache, true)
       const route = '/bars/' + bar.id

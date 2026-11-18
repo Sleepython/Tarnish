@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
 import { forgeInput } from './generation.js'
-import { buildMessages } from './prompt.js'
-import { complete, modelConfig, validateContent } from './llm.js'
+import { buildMessages, magicPrompt } from './prompt.js'
+import { twoRound } from './two-round.js'
+import { modelConfig, validateContent } from './llm.js'
 import { ZhihuClient } from './zhihu/client.js'
 import { MemoryCache } from './stores/browser.js'
 import type { SilverBar } from './stores/types.js'
@@ -52,7 +53,7 @@ async function main() {
   if (!cached) throw new Error('没有该词和语言对的成功直答缓存，已停止，未调用任何模型')
   const citations = cached.citations.map(citation => ({ ...citation, context: citation.context || citation.excerpt }))
   const messages = buildMessages(word, input.sourceLang, input.targetLang, citations)
-  const key = createHash('sha256').update(JSON.stringify([config, input, cached.result.id, messages])).digest('hex')
+  const key = createHash('sha256').update(JSON.stringify([config, input, cached.result.id, messages, magicPrompt])).digest('hex')
   const path = new URL('compare-' + key + '.json', dataRoot)
   let comparison: Comparison
   let calls = 0
@@ -63,9 +64,9 @@ async function main() {
     // 排他创建可阻止同时运行和异常退出后的重复计费。
     await writeFile(path, JSON.stringify(comparison), { flag: 'wx' })
     const started = performance.now()
-    calls++
     try {
-      comparison.content = await complete(config, messages, new ZhihuClient('', new MemoryCache()))
+      const generated = await twoRound(config, word, input.sourceLang, input.targetLang, citations, new ZhihuClient('', new MemoryCache()), () => { calls++ })
+      comparison.content = JSON.stringify(generated.result)
     } catch (error) {
       comparison.error = error instanceof Error ? error.message : '调用失败'
     }
@@ -118,7 +119,7 @@ async function main() {
     '直答样本 ID：' + cached.result.id + '。历史时间：' + cached.result.createdAt + '。',
     '样本校验标识：' + key,
     '',
-    '本次运行新增 DeepSeek 请求 ' + calls + ' 次，直答请求 0 次。本次对比样本累计 DeepSeek 请求 1 次。失败结果也缓存，重跑不会自动重试。引用的语义支撑需结合下面原文人工核对。',
+    '本次运行新增 DeepSeek 请求 ' + calls + ' 次，直答请求 0 次。本次对比样本成功时累计 DeepSeek 请求 2 次。失败结果也缓存，重跑不会自动重试。引用的语义支撑需结合下面原文人工核对。',
     '',
     '| 项目 | 直答 | DeepSeek |', '| --- | --- | --- |',
     ...rows.map(row => '| ' + row.map(escapeCell).join(' | ') + ' |'),
