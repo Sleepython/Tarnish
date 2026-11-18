@@ -309,5 +309,117 @@
     "challenge": 0,
     "notes": [],
     "createdAt": "2026-11-18T03:38:04.215Z"
+  },
+  {
+    "front": "traduttore",
+    "back": "译者",
+    "lost": [
+      {
+        "meaning": "翻译成“译者”后，丢失了 traduttore 与 traditore 之间几乎同音押韵、字母构成近似的双关谐趣；原文靠声音上的迷惑性与“魔力”增强说服力，单译“译者”只剩职业身份，形式游戏彻底泯灭。",
+        "cite": [
+          "6646430432369282139",
+          "2802988042296196394",
+          "5631592286883056897"
+        ]
+      },
+      {
+        "meaning": "翻译成“译者”后，丢失了谚语整体“翻译即背叛”的警句锋芒与道德重音：原文把译者和叛徒并置，带一种戏谑又尖锐的指控感；只留“译者”便成了中性称谓，听不出“背叛”这层贬义。",
+        "cite": [
+          "3970153295450506830",
+          "6501397918061550977"
+        ]
+      },
+      {
+        "meaning": "翻译成“译者”后，丢失了意大利语俗语的口传谚语身份与本土文化联想：它本是一句押韵的意大利谚语，意大利人因押韵而更易信服；单取“译者”无法提示这是一句谚语，也带不出“近韵即正确”的民间修辞心理。",
+        "cite": [
+          "6646430432369282139",
+          "2802988042296196394"
+        ]
+      }
+    ],
+    "magic": "念出“traduttore”时，听者耳中会同时响起“traditore”的回声，像两枚几乎相同的银币在掌心相击；被命名的译者会短暂感到自己舌上多出一道叛徒的齿痕，所说译文都带上押韵的余震。",
+    "cost": "每念一次，施术者便失去一种母语里无法押回的韵脚；被点名的译者则须以一次真实的误译或省略来偿付这声回响。",
+    "answer": "把 traduttore 译成“译者”，最直接的损失是声音层面的双关。@Euphrasie 提到，“tradutorre, traditore”的翻译可以传达“译者既叛徒”的语义，但原文两个几乎同音的词带来的声音迷惑性甚至魔力彻底泯灭，说服力大打折扣。@沧桑首陀罗 也指出，这两个词近似、押韵，俗语往往形式第一位，“叛徒”并非形容得多么准确。译成“译者”后，只剩职业身份，押韵的警句锋芒消失。其次，语义上的道德重音被削平。《从“翻译即背叛”谈起:什么是信息点?什么是权重? - 知乎》一文提到，这句意大利语名言常译成“翻译即背叛”，讨论的是不可译性；@雅珂茉诺 引用的材料也把它释为“翻译即背叛”或“译者即叛徒”。单取“译者”，听不出“背叛”的贬义与戏谑指控。最后，文化身份丢失：@楚乐玫 引述说这是19世纪谚语，原语言中构成谐音双关，英语无法重现；译成“译者”同样无法提示这是一句口传押韵谚语，也带不出“近韵即正确”的民间修辞心理。\n\n本条银条的魔法效果是：念出“traduttore”时，听者耳中会同时响起“traditore”的回声，像两枚几乎相同的银币在掌心相击；被命名的译者会短暂感到自己舌上多出一道叛徒的齿痕，所说译文都带上押韵的余震。",
+    "confidence": "high",
+    "id": "cf3ea266-7ff6-4135-9313-7a2489f493fe",
+    "provider": "deepseek-flash",
+    "frontLang": "other",
+    "backLang": "zh",
+    "citations": [
+      {
+        "id": "3970153295450506830",
+        "author": "颜如玉翻硕",
+        "question": "从“翻译即背叛”谈起:什么是信息点?什么是权重? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/45346091?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "excerpt": "一、翻译即背叛\n关于翻译，有一句名言：traduttore traditore。\n这句话是意大利语，翻译成英文就是：Translators, traitors。\n或许翻译成中文，大家更熟悉：翻译即背叛",
+        "keywords": [
+          "traduttore"
+        ],
+        "type": "Article",
+        "votes": 93,
+        "source": "zhihu_search",
+        "voteUpCount": 93
+      },
+      {
+        "id": "6646430432369282139",
+        "author": "Euphrasie",
+        "question": "你同意「翻译即背叛」的说法吗,文学翻译真的无法100%还原原作精髓吗? - 知乎",
+        "url": "https://www.zhihu.com/question/1898754442586711467/answer/2077423223931658747?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "excerpt": "我部分同意，但这篇回答恰恰在一定程度上证明了“翻译即背叛”：在文学中，形式的重要性绝不低于语义本身。\n正如“tradutorre, traditore”这句谚语的翻译，你可以传达“译者既叛徒”的语义，",
+        "keywords": [
+          "traduttore"
+        ],
+        "type": "Answer",
+        "votes": 20,
+        "source": "zhihu_search",
+        "voteUpCount": 20
+      },
+      {
+        "id": "6501397918061550977",
+        "author": "雅珂茉诺",
+        "question": "婚约与背叛:诺伯特·维纳早期控制论在苏联的翻译 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2070554555402736567?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "excerpt": "n J. P. Peters）\n哥伦比亚大学（Columbia University）\n“Traduttore, traditore.”\n（“翻译即背叛”，或“译者即叛徒”。——意大利谚语）\n第二次世",
+        "keywords": [
+          "traduttore"
+        ],
+        "type": "Article",
+        "votes": 2,
+        "source": "zhihu_search",
+        "voteUpCount": 2
+      },
+      {
+        "id": "2802988042296196394",
+        "author": "沧桑首陀罗",
+        "question": "你同意「翻译即背叛」的说法吗,文学翻译真的无法100%还原原作精髓吗? - 知乎",
+        "url": "https://www.zhihu.com/question/1898754442586711467/answer/1899393522416738942?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "excerpt": "觉得自己有本钱点评两句。这里就不展开说了。\n只说「翻译即背叛」这句谚语。\n它来自意大利语「Traduttore, traditore」（意为「译者即叛徒」）。即使不懂意大利语，单看字母构成也不难发现，",
+        "keywords": [
+          "traduttore"
+        ],
+        "type": "Answer",
+        "votes": 15,
+        "source": "zhihu_search",
+        "voteUpCount": 15
+      },
+      {
+        "id": "5631592286883056897",
+        "author": "楚乐玫",
+        "question": "本地化地狱中的真实故事:三位资深游戏翻译者详述他们最悲惨的项目(上) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/21969422?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "excerpt": "翻译者的采访，从不同的角度揭示了这个行业的另一面。\n ----------------\n“Traduttore，traditore。”这句19世纪的谚语意为“翻译者即背叛者”，它意味着针对将一部作品从",
+        "keywords": [
+          "traduttore"
+        ],
+        "type": "Article",
+        "votes": 105,
+        "source": "zhihu_search",
+        "voteUpCount": 105
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-18T03:50:44.920Z"
   }
 ]
