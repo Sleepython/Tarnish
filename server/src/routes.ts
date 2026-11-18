@@ -5,9 +5,11 @@ import { forgeInput } from './generation.js'
 import { displayCitation } from './retrievers/types.js'
 import { BrowserVoteError, DuplicateVoteError } from './stores/types.js'
 import type { SilverBar, Store } from './stores/types.js'
-import { DailyLimitError } from './daily-limit.js'
+import { DailyLimitError, AskDailyLimitError } from './daily-limit.js'
 import { DemoCacheMiss } from './demo.js'
 import { liveMode, deviceId, DeviceError, DeviceLimitError } from './live-mode.js'
+import { AskService, AskError, askInput } from './ask-service.js'
+import { ZhihuError } from './zhihu/client.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
@@ -18,6 +20,7 @@ const voteInput = z.object({ type: z.enum(['endorse', 'challenge']), note: z.str
 export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   const routes = Router()
   const service = new BarService(store)
+  const ask = new AskService(store)
   routes.use(json({ limit: '8kb' }))
   routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
   routes.get('/config', (_req, res) => { res.json({ store: store.mode, loginEnabled: false, liveMode: liveMode() }) })
@@ -33,6 +36,28 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
     const input = forgeInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '词须为 1–20 字，源语言与目标语言须有效且不同' })
     return res.json(await service.forge(input.data, deviceId(req.get('X-Silver-Device'))))
+  })
+  routes.post('/ask', async (req, res) => {
+    const input = askInput.safeParse(req.body)
+    if (!input.success) return res.status(400).json({ error: '请选择银条，并输入 1–200 字的问题。' })
+    const device = deviceId(req.get('X-Silver-Device'))
+    const bar = await store.getBar(input.data.barId) ?? seeds.find(row => row.id === input.data.barId)
+    if (!bar) return res.status(404).json({ error: '银库中没有这根银条' })
+    res.set({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform',
+      'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' })
+    res.flushHeaders()
+    const send = (event: string, data: unknown) => {
+      if (!res.destroyed && !res.writableEnded) res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+    }
+    const heartbeat = setInterval(() => { if (!res.destroyed) res.write(': keep-alive\n\n') }, 10_000)
+    res.once('close', () => clearInterval(heartbeat))
+    try {
+      await ask.stream(bar, input.data.question, device, ({ event, data }) => send(event, data))
+      send('done', { ok: true })
+    } catch (error) {
+      send('error', { error: error instanceof AskError || error instanceof ZhihuError || error instanceof AskDailyLimitError || error instanceof DeviceLimitError
+        ? error.message : '追问服务暂不可用，请稍后再试。' })
+    } finally { clearInterval(heartbeat); res.end() }
   })
   routes.get('/bars', async (_req, res) => {
     const stored = await store.list()

@@ -84,7 +84,7 @@ file 模式通过缓存保留当天计数，按当前单进程部署使用；bro
 
 演示缓存使用 compare 中的 DeepSeek 缘分、捱、居場所，SilverBar.provider 记录实际模型名 deepseek-flash。serendipity 原样放入 vault-cache.json，只作银库条目。服务启动时将两份种子加入银库，投票仍经 Store 保存；browser 模式的投票仍只在本地。历史版本保留在生成缓存，不覆盖其原始记录。
 
-已完成两根新银条、里程碑 8 演示保障与里程碑 9 CloudBase 现场模式；traduttore 按确认采用 B 版进入演示缓存。接下来是问问刘看山（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答），OAuth 留到 11/20 之后。每步完成分别提交 Git。
+已完成两根新银条、里程碑 8 演示保障、里程碑 9 CloudBase 现场模式和问问刘看山；traduttore 按确认采用 B 版进入演示缓存。OAuth 留到 11/20 之后。每步完成分别提交 Git。
 
 ## 里程碑 8：演示保障
 
@@ -105,3 +105,11 @@ npm run demo:cache -- 词 源语言 目标语言 --from 结果.json
 ## CloudBase 与现场模式
 
 部署步骤、后端变量和回滚方式见 [docs/deploy.md](docs/deploy.md)。云托管固定单实例。现场刻银每设备每分钟 6 根、FORGE_DAILY_LIMIT 默认 300；追问每设备每分钟 3 次、ASK_DAILY_LIMIT 默认 80，独立计数。缓存不占额度。
+
+线上体验：[失译之银](https://silver-349758-11-1533880294.sh.run.tcloudbase.com)。首次进入有腾讯云测试域名提示，等待约 3 秒并点击“确定访问”。
+
+## 问问刘看山
+
+刻银结果与银库详情共用 AskZhihu：三个预设问题或自填 1–200 字问题，逐字显示回答，标注“由知乎直答回答”。同条同问题缓存回放，不再消耗额度；部分回答报错时明确提示，不能误认为完整答案。SSE 只返回正文，不返回模型推理内容。不会自动发布任何内容。
+
+验收可打开“缘分”并点击“这个词在什么场合用？”，看到“已读取缓存回答”。本问题已完成一次真实直答验收，后续始终复用云缓存。完整报告见 [verification/ask-zhihu.md](verification/ask-zhihu.md)。

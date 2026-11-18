@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import type { CacheStore } from '../stores/types.js'
+import { sseFrames } from '../sse.js'
 
 export class ZhihuError extends Error {
   constructor(message: string, readonly limited = false) { super(message) }
@@ -12,6 +13,37 @@ export class ZhihuClient {
   async chat(model: string, messages: { role: 'system' | 'user'; content: string }[]) {
     const res = await this.postOrGet('/v1/chat/completions', { model, messages, stream: false }, 30_000)
     return this.readResponse(res)
+  }
+
+  async *streamChat(messages: { role: 'user'; content: string }[]) {
+    const response = await this.postOrGet('/v1/chat/completions', { model: 'zhida-fast-1p5', messages, stream: true }, 90_000)
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/event-stream')) {
+      await this.readResponse(response)
+      throw new ZhihuError('知乎直答未返回流式回答')
+    }
+    if (!response.body) throw new ZhihuError('知乎直答返回空响应')
+    let stopped = false, content = false
+    for await (const frame of sseFrames(response.body)) {
+      if (frame.data === '[DONE]') {
+        if (!stopped || !content) throw new ZhihuError('知乎直答回答不完整，请稍后再试')
+        return
+      }
+      let chunk
+      try { chunk = JSON.parse(frame.data) } catch { throw new ZhihuError('知乎直答流式数据格式异常') }
+      if (Number(chunk?.Code) === 30001 || Number(chunk?.error?.code) === 30001)
+        throw new ZhihuError('知乎直答额度或频率受限，请稍后再试', true)
+      const choice = chunk?.choices?.[0]
+      if (frame.event === 'error' || chunk?.error || (chunk?.Code != null && Number(chunk.Code) !== 0) || choice?.finish_reason === 'error')
+        throw new ZhihuError('知乎直答中途报错，回答未完成')
+      if (choice?.finish_reason && choice.finish_reason !== 'stop') throw new ZhihuError('知乎直答回答被中断，未保存为完整回答')
+      if (choice?.finish_reason === 'stop') stopped = true
+      // 明确只读取 delta.content，绝不转发 reasoning_content。
+      if (typeof choice?.delta?.content === 'string' && choice.delta.content) {
+        content = true
+        yield choice.delta.content
+      }
+    }
+    throw new ZhihuError('知乎直答连接中断，回答未完成')
   }
 
   search(query: string) {

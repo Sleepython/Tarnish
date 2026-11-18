@@ -88,6 +88,17 @@ textarea { width: 100%; padding: .65rem; font: inherit; color: inherit; border: 
 .citation-type { margin-right: .55rem; }
 summary { width: fit-content; padding-block: .35rem; }
 .answer-text { white-space: pre-line; }
+.ask-kanshan { margin-top: 2.5rem; padding: 1.5rem; border: 1px solid #424852; border-radius: 12px; background: #191d24; }
+.ask-kanshan header { display: flex; align-items: center; gap: .8rem; }
+.ask-kanshan header h2 { margin: 0; }
+.ask-kanshan header p { margin: .35rem 0 0; color: #b9bec8; }
+.ask-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+.ask-presets button { font-size: .9rem; }
+.ask-kanshan form { display: grid; gap: .75rem; }
+.ask-kanshan form button { justify-self: start; }
+.ask-response { margin-top: 1.5rem; border-top: 1px solid #424852; }
+.ask-attribution, .ask-status { color: #b9bec8; font-size: .85rem; }
+.ask-answer { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
 .error, .notice { color: #f3c79b; }
 .standalone { margin-top: 2rem; color: #bec2cb; }
 .standalone form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
