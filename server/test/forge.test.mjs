@@ -68,3 +68,15 @@ test('answer 原文与定稿均以 800 字为上限，501–800 只告警一次'
   }
   assert.equal(check('字'.repeat(800)).valid, false) // 追加固定结尾后超限
 })
+
+test('answer 200 字下限：199 失败，200–299 警告通过，300 不警告', t => {
+  const warn = t.mock.method(console, 'warn', () => {})
+  for (const n of [199, 200, 299, 300]) {
+    const before = warn.mock.callCount()
+    const result = validateContent(JSON.stringify({ ...bar, answer: ' 字\n'.repeat(n) }), word, citations)
+    assert.equal(result.valid, n >= 200)
+    assert.equal(warn.mock.callCount() - before, Number(n >= 200 && n < 300))
+  }
+  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '🌿'.repeat(199) }), word, citations).valid, false)
+  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '🌿'.repeat(200) }), word, citations).valid, true)
+})

@@ -12,8 +12,8 @@ export const generationSchema = z.object({
   magic: nonempty, cost: nonempty,
   answer: nonempty.refine(text => {
     const length = answerLength(text)
-    return length >= 300 && length <= 800
-  }, 'answer 必须为 300–800 个非空白字符'),
+    return length >= 200 && length <= 800
+  }, 'answer 必须为 200–800 个非空白字符'),
   confidence: z.enum(['high', 'mid', 'low']),
 })
 
@@ -32,8 +32,10 @@ export function validateContent(content: string, word: string, citations: Citati
   const confidence = lost.some(layer => !layer.cite.length) ? 'low' as const : parsed.data.confidence
   const answer = finishAnswer(parsed.data.answer, parsed.data.magic)
   if (!generationSchema.shape.answer.safeParse(answer).success)
-    return { valid: false as const, issues: ['answer 加上固定魔法结尾后须为 300–800 个非空白字符'] }
+    return { valid: false as const, issues: ['answer 加上固定魔法结尾后须为 200–800 个非空白字符'] }
   const rawLength = answerLength(parsed.data.answer), finalLength = answerLength(answer)
+  if (Math.min(rawLength, finalLength) < 300)
+    console.warn(`answer 低于建议的 300 字（原文 ${rawLength}，定稿 ${finalLength}），已达 200 字下限，校验通过`)
   if (Math.max(rawLength, finalLength) > 500)
     console.warn(`answer 超过建议的 500 字（原文 ${rawLength}，定稿 ${finalLength}），校验通过`)
   return { valid: true as const, citeCount: ids.length, unknownIds, result: { ...parsed.data, answer, confidence, lost } }
