@@ -3,49 +3,94 @@ import assert from 'node:assert/strict'
 import { analysisSchema, magicSchema, twoRound, validateAnalysis } from '../src/two-round.ts'
 import { generationSchema } from '../src/llm.ts'
 
-const analysis = { front: '测试词', back: 'test', chosen_lost: 1, confidence: 'low', answer: '只有词义分析。'.repeat(45),
-  lost: [{ meaning: '不选的抽象关系', cite: [], tangibility: 'low' }, { meaning: '两物之间的缝隙', cite: [], tangibility: 'high' }] }
+const analysis = { front: '测试词', back: 'test', chosen_lost: [1], confidence: 'low', answer: '只有词义分析。'.repeat(45),
+  lost: [{ meaning: '不选的共同意义', cite: [], tangibility: 'high', exclusive_to_front: false, absence_reason: '译词也具备' },
+    { meaning: '两物之间的缝隙', cite: [], tangibility: 'high', exclusive_to_front: true, absence_reason: '译词不含缝隙义' }] }
 const effect = { magic: '能让拥挤书架腾出一格空隙', cost: '忘记一本书的位置' }
-const magic = { ...effect, selected: 1, candidates: [effect, effect, effect] }
+const magic = { ...effect, selected: 1, selected_lost: 1, candidates: [0,1].map(() => ({...effect, lost_index: 1})) }
 const config = { provider: 'openai_compatible', model: 'fixture', base: 'https://fixture.invalid' }
 
-test('索引范围、高具象优先、未知引用和旧结构兼容', () => {
+test('排除译词共有义，只选合格层中具象程度最高的前两层', () => {
   assert.ok(analysisSchema.safeParse(analysis).success)
-  assert.equal(analysisSchema.safeParse({ ...analysis, chosen_lost: 2 }).success, false)
-  assert.equal(analysisSchema.safeParse({ ...analysis, chosen_lost: 0 }).success, false)
-  assert.throws(() => validateAnalysis(JSON.stringify({ ...analysis, lost: analysis.lost.map(l => ({ ...l, cite: ['missing'] })) }), analysis.front, []))
+  for (const chosen_lost of [[2], [0], [1,1], []]) assert.equal(analysisSchema.safeParse({...analysis,chosen_lost}).success,false)
+  const three = {...analysis, lost: ['low','high','mid'].map(tangibility => ({...analysis.lost[1],tangibility})), chosen_lost:[1,2]}
+  assert.ok(analysisSchema.safeParse(three).success)
+  assert.equal(analysisSchema.safeParse({...three,chosen_lost:[0,1]}).success,false)
+  assert.throws(() => validateAnalysis(JSON.stringify({...analysis,lost:analysis.lost.map(l=>({...l,cite:['unknown']}))}),analysis.front,[]))
+})
+test('旧数据缺失选层字段或使用单索引均可读，新数据保留数组和最终选中层', () => {
   const { chosen_lost, ...old } = analysis
-  assert.ok(generationSchema.safeParse({ ...old, ...effect, lost: old.lost.map(({ tangibility, ...l }) => l) }).success)
+  const oldBar={...old,...effect,lost:old.lost.map(({meaning,cite})=>({meaning,cite}))}
+  assert.ok(generationSchema.safeParse(oldBar).success)
+  assert.ok(generationSchema.safeParse({...oldBar,chosen_lost:1}).success)
+  const parsed=generationSchema.parse({...analysis,...effect,selected_lost:1})
+  assert.deepEqual(parsed.chosen_lost,[1]); assert.equal(parsed.selected_lost,1)
 })
-test('铭文限制按 Unicode 计数；长度、禁用词、三候选及一致性', () => {
+test('confidence 缺失按引用推断，有未知引用仍拒绝', () => {
+  const {confidence,...raw}=analysis
+  assert.equal(validateAnalysis(JSON.stringify(raw),raw.front,[]).confidence,'low')
+  const cited={...raw,lost:raw.lost.map(l=>({...l,cite:['known']}))}
+  assert.equal(validateAnalysis(JSON.stringify(cited),raw.front,[{id:'known'}]).confidence,'mid')
+  assert.throws(()=>validateAnalysis(JSON.stringify(cited),raw.front,[]),/未知引用/)
+})
+test('铭文长度、禁用词、实际代价及选中候选一致性', () => {
   assert.ok(magicSchema.safeParse(magic).success)
-  for (const patch of [{magic: '字'.repeat(31)}, {cost: '字'.repeat(21)}, {magic:'掌心浮现一道光'}, {magic:'先发光。然后消失。'}]) {
-    const e = {...effect, ...patch}; assert.equal(magicSchema.safeParse({...magic,...e,candidates:[e,e,e]}).success,false)
+  for(const patch of [{magic:'字'.repeat(31)},{cost:'字'.repeat(21)},{magic:'掌心浮现一道光'},
+    {magic:'先发光。然后消失。'},{cost:'每次持续一刻钟'},{cost:'离开即失效'},{cost:'每次只能一件'}]) {
+    const e={...effect,...patch};assert.equal(magicSchema.safeParse({...magic,...e,candidates:[0,1].map(()=>({...e,lost_index:1}))}).success,false)
   }
+  assert.ok(magicSchema.safeParse({...magic,cost:'头痛持续一天',candidates:magic.candidates.map(c=>({...c,cost:'头痛持续一天'}))}).success)
   assert.equal(magicSchema.safeParse({...magic,magic:'不一致'}).success,false)
-  assert.equal(magicSchema.safeParse({...magic,candidates:[effect,effect]}).success,false)
+  assert.equal(magicSchema.safeParse({...magic,selected_lost:0}).success,false)
 })
-test('两次调用、第二轮只见选中层与标签，分析中旧魔法被移除，固定尾句只一次', async t => {
-  const previous = process.env.LLM_API_KEY; process.env.LLM_API_KEY='fixture'
-  const calls=[]
+
+async function fixture(t, responses, run) {
+  const env=process.env.LLM_API_KEY;process.env.LLM_API_KEY='fixture';const calls=[]
   t.mock.method(globalThis,'fetch',async(_url,init)=>{
-    const body=JSON.parse(init.body);calls.push(body)
-    return Response.json({choices:[{message:{content:'```json\n'+JSON.stringify(calls.length===1?{...analysis,answer:analysis.answer+'魔法效果是旧效果。'}:magic)+'\n```'}}]})
+    calls.push(JSON.parse(init.body));const value=responses[calls.length-1]
+    if(value instanceof Error)throw value
+    assert.notEqual(value,undefined,'不得进行额外调用')
+    return Response.json({choices:[{message:{content:typeof value==='string'?value:JSON.stringify(value)}}]})
   })
-  try {
-    const output=await twoRound(config,analysis.front,'zh','en',[],null)
-    assert.equal(calls.length,2)
-    assert.deepEqual(JSON.parse(calls[1].messages[1].content),{front:'测试词',back:'test',chosen_lost:'两物之间的缝隙'})
-    assert.doesNotMatch(calls[1].messages[1].content,/不选的抽象关系|answer|citations/)
+  try {await run(calls)} finally {if(env===undefined)delete process.env.LLM_API_KEY;else process.env.LLM_API_KEY=env}
+}
+const run=()=>twoRound(config,analysis.front,'zh','en',[],null)
+test('第二轮只见选中层与标签，旧魔法移除、固定尾句一次', async t => {
+  await fixture(t,[{...analysis,answer:analysis.answer+'魔法效果是旧效果。'},magic],async calls=>{
+    const output=await run();assert.equal(calls.length,2)
+    assert.deepEqual(JSON.parse(calls[1].messages[1].content),{front:'测试词',back:'test',chosen_lost:[{index:1,meaning:'两物之间的缝隙'}]})
+    assert.doesNotMatch(calls[1].messages[1].content,/不选的共同意义|answer|citations|absence_reason/)
     assert.doesNotMatch(output.result.answer,/旧效果/)
     assert.equal(output.result.answer.split('本条银条的魔法效果是：').length,2)
-    assert.ok(output.result.answer.endsWith(effect.magic))
-    assert.equal(output.result.chosen_lost,1)
-  } finally { if(previous===undefined)delete process.env.LLM_API_KEY;else process.env.LLM_API_KEY=previous }
+    assert.ok(output.result.answer.endsWith(effect.magic));assert.equal(output.result.selected_lost,1)
+  })
 })
-test('首轮校验失败立即停止，不消耗第二轮或重试', async t => {
-  const previous=process.env.LLM_API_KEY;process.env.LLM_API_KEY='fixture';let calls=0
-  t.mock.method(globalThis,'fetch',async()=>{calls++;return Response.json({choices:[{message:{content:'{}'}}]})})
-  try {await assert.rejects(twoRound(config,analysis.front,'zh','en',[],null));assert.equal(calls,1)}
-  finally {if(previous===undefined)delete process.env.LLM_API_KEY;else process.env.LLM_API_KEY=previous}
+for(const [name,first] of [['JSON 解析失败','{'],['缺失必填字段',{}]]) {
+  test(name+'首轮只重试一次且修复后进入第二轮',async t=>fixture(t,[first,analysis,magic],async calls=>{
+    await run();assert.equal(calls.length,3);assert.match(calls[1].messages.at(-1).content,/唯一一次格式重试/)
+  }))
+}
+test('连续格式失败两次停止，不进入第二轮',async t=>fixture(t,['{','{'],async calls=>{
+  await assert.rejects(run());assert.equal(calls.length,2)
+}))
+test('缺 confidence 不重试',async t=>{
+  const {confidence,...raw}=analysis
+  await fixture(t,[raw,magic],async calls=>{const out=await run();assert.equal(calls.length,2);assert.equal(out.result.confidence,'low')})
 })
+test('语义校验失败不做格式重试',async t=>fixture(t,[{...analysis,chosen_lost:[0]}],async calls=>{
+  await assert.rejects(run());assert.equal(calls.length,1)
+}))
+test('传输失败不做格式重试',async t=>fixture(t,[new Error('network')],async calls=>{
+  await assert.rejects(run());assert.equal(calls.length,1)
+}))
+test('无合格层停止，无第二轮调用',async t=>fixture(t,[{...analysis,chosen_lost:[],lost:analysis.lost.map(l=>({...l,exclusive_to_front:false}))}],async calls=>{
+  await assert.rejects(run(),/没有译词完全不具备/);assert.equal(calls.length,1)
+}))
+test('两层各两个候选，记录最终来源层',async t=>{
+  const first={...analysis,chosen_lost:[0,1],lost:analysis.lost.map(l=>({...l,exclusive_to_front:true}))}
+  const second={...magic,candidates:[0,0,1,1].map(lost_index=>({...effect,lost_index})),selected:2}
+  await fixture(t,[first,second],async calls=>{const out=await run();assert.equal(out.result.selected_lost,1);assert.equal(calls.length,2)})
+})
+test('第二轮不允许漏掉一层或混入未选层，不重试',async t=>fixture(t,[analysis,{...magic,candidates:[...magic.candidates,...magic.candidates]}],async calls=>{
+  await assert.rejects(run(),/每个 chosen_lost/);assert.equal(calls.length,2)
+}))

@@ -79,10 +79,10 @@ for (const mode of ['file', 'browser']) {
       const { messages } = JSON.parse(req.body)
       const word = messages[1].content.includes('"word":"测试词"') ? '测试词' : '测试'
       const content = JSON.parse(messages[1].content).word ? {
-        front: word, back: 'affinity', confidence: 'low', chosen_lost: 0,
-        lost: [{ meaning: '语气', cite: [], tangibility: 'high' }, { meaning: '场景', cite: [], tangibility: 'mid' }], answer: '测试正文。'.repeat(70),
-      } : { magic: '相遇。', cost: '遗忘。', selected: 0,
-        candidates: Array.from({length: 3}, () => ({ magic: '相遇。', cost: '遗忘。' })) }
+        front: word, back: 'affinity', confidence: 'low', chosen_lost: [0,1],
+        lost: [{ meaning: '语气', cite: [], tangibility: 'high' }, { meaning: '场景', cite: [], tangibility: 'mid' }].map(l=>({...l,exclusive_to_front:true,absence_reason:'测试理由'})), answer: '测试正文。'.repeat(70),
+      } : { magic: '相遇。', cost: '遗忘。', selected: 0, selected_lost: 0,
+        candidates: [0,0,1,1].map(lost_index => ({lost_index, magic: '相遇。', cost: '遗忘。' })) }
       return Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] })
     }
     const store = createStore(undefined, root)

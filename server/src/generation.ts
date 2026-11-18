@@ -38,7 +38,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   const { retriever, client } = retrieval
   const store = storage.forgeCache
   const secret = process.env.ZHIHU_ACCESS_SECRET || ''
-  const normalKey = hash([6, systemPrompt, magicPrompt, config, fallback, word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
+  const normalKey = hash([7, systemPrompt, magicPrompt, config, fallback, word, source, target, process.env.RETRIEVER || 'zhihu', process.env.ZHIHU_KB_ID,
     hash(secret), process.env.LLM_JSON_MODE === 'true'])
   const key = trial ? hash([normalKey, 'trial', trial]) : normalKey
   const cached = await store.get(key)

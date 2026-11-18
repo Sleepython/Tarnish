@@ -33,13 +33,13 @@ test('主模型 HTTP/超时/空响应/Zod 失败均只降级一套两轮流程�
         assert.deepEqual(Object.keys(JSON.parse(init.body)).sort(), ['messages', 'model', 'stream'])
         return response(JSON.stringify(fallback === 1 ? {
           front: valid.front, back: valid.back, confidence: valid.confidence, answer: valid.answer,
-          lost: valid.lost.map(l => ({ ...l, tangibility: 'high' })), chosen_lost: 0,
-        } : { magic: '能让两人相遇', cost: '等待一刻', selected: 0,
-          candidates: Array.from({length: 3}, () => ({magic: '能让两人相遇', cost: '等待一刻'})) }))
+          lost: valid.lost.map(l => ({ ...l, tangibility: 'high', exclusive_to_front: true, absence_reason: '测试理由' })), chosen_lost: [0,1],
+        } : { magic: '能让两人相遇', cost: '遗忘一次相遇', selected: 0, selected_lost: 0,
+          candidates: [0,0,1,1].map(lost_index => ({lost_index, magic: '能让两人相遇', cost: '遗忘一次相遇'})) }))
       })
       const result = await generate({ word: valid.front, sourceLang: 'zh', targetLang: 'en' }, store,
         { client, retriever: { search: async () => [] } })
-      assert.equal(primary, 1)
+      assert.equal(primary, ['zod', 'blank'].includes(failure) ? 2 : 1)
       assert.equal(fallback, 2)
       assert.equal(result.provider, 'zhida')
       assert.ok(result.result)
