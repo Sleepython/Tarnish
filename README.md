@@ -33,7 +33,7 @@ npm run dev
 
 ## 模型验收
 
-在本目录运行 `npm run --silent forge -- 缘分 zh en`。默认使用 `zhida-fast-1p5`。通过后端环境变量 `LLM_MODEL` 选择 thinking 档，或用 `LLM_PROVIDER=openai_compatible` 配置可从国内访问的兼容服务。兼容服务固定使用 JSON 输出模式与 temperature=0.7。
+在本目录运行 `npm run --silent forge -- 缘分 zh en`。默认使用 DeepSeek `deepseek-flash`，失败时降级到 `zhida-fast-1p5`。通过后端环境变量 `LLM_MODEL` 选择 thinking 档，或用 `LLM_PROVIDER=openai_compatible` 配置可从国内访问的兼容服务。兼容服务固定使用 JSON 输出模式与 temperature=0.7。
 
 命令输出 JSON。`result` 是通过校验的银条，包含全部候选引用和各层实际使用的 ID；`attempts` 记录原始正文、校验结果、provider 和耗时。无法生成时返回非零退出码。OpenAI 兼容主模型失败、超时或 Zod 不通过时，配置 FALLBACK_PROVIDER=zhida 可降级一次。直答仅在格式问题时允许原有的同模型重试，遇到 30001 立即停止。成功记录缓存 24 小时，普通失败缓存 1 分钟。
 
@@ -79,3 +79,9 @@ file 模式通过缓存保留当天计数，按当前单进程部署使用；bro
 对比模式没有直答降级。DeepSeek 成功或失败结果均保存在被 Git 忽略的 forge-cache，重复运行相同样本与配置不重复调用。
 旧记录没有 context 时使用其原 excerpt。报告区分历史直答耗时和新模型耗时，语义引用支撑需要人工核对。
 本轮四词核对与三词候选清单见 verification/compare/ 和 verification/easter-candidates.md。
+
+## 已确认的演示选择与后续顺序（2026-11-18）
+
+演示缓存使用 compare 中的 DeepSeek 缘分、捱、居場所，SilverBar.provider 记录实际模型名 deepseek-flash。serendipity 原样放入 vault-cache.json，只作银库条目。服务启动时将两份种子加入银库，投票仍经 Store 保存；browser 模式的投票仍只在本地。历史版本保留在生成缓存，不覆盖其原始记录。
+
+后续依次为：两根新银条 traduttore 与气（各调用 DeepSeek 一次并停下等待确认）；里程碑 8 演示保障；里程碑 9 CloudBase 与现场模式（每日默认 100，云托管固定 1 实例）；问问知乎（11/20 前，SSE、缓存、每日及设备限额，只真实验收一次直答）；OAuth（11/20 之后）。每步完成分别提交 Git。

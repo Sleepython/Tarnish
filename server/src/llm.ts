@@ -51,10 +51,10 @@ export function finishAnswer(answer: string, magic: string) {
 }
 
 export function modelConfig() {
-  const provider = z.enum(['zhida', 'openai_compatible']).parse(process.env.LLM_PROVIDER || 'zhida')
+  const provider = z.enum(['zhida', 'openai_compatible']).parse(process.env.LLM_PROVIDER || 'openai_compatible')
   const zhida = provider === 'zhida'
-  const model = process.env.LLM_MODEL || (zhida ? 'zhida-fast-1p5' : '')
-  const base = (process.env.LLM_BASE_URL || (zhida ? 'https://developer.zhihu.com/v1' : '')).replace(/\/+$/, '')
+  const model = process.env.LLM_MODEL || (zhida ? 'zhida-fast-1p5' : 'deepseek-flash')
+  const base = (process.env.LLM_BASE_URL || (zhida ? 'https://developer.zhihu.com/v1' : 'https://api.deepseek.com')).replace(/\/+$/, '')
   if (!model || !base) throw new Error('请配置 LLM_MODEL 和 LLM_BASE_URL')
   if (zhida && base !== 'https://developer.zhihu.com/v1') throw new Error('直答需要知乎官方 v1 地址')
   const url = new URL(base)
@@ -63,7 +63,7 @@ export function modelConfig() {
 }
 
 export function fallbackConfig() {
-  const provider = process.env.FALLBACK_PROVIDER || ''
+  const provider = process.env.FALLBACK_PROVIDER ?? 'zhida'
   if (provider && provider !== 'zhida') throw new Error('FALLBACK_PROVIDER 目前只支持 zhida')
   return provider ? { provider: 'zhida' as const, model: 'zhida-fast-1p5', base: 'https://developer.zhihu.com/v1' } : undefined
 }

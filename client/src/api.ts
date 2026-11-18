@@ -19,10 +19,16 @@ export async function forgeBar(input: ForgeInput) {
   return { ...saveLocalBar(contents), fromCache }
 }
 export async function listBars() {
-  return (await getConfig()).store === 'browser' ? listLocalBars() : request<SilverBar[]>('/bars')
+  if ((await getConfig()).store !== 'browser') return request<SilverBar[]>('/bars')
+  const seeds = await request<SilverBar[]>('/bars')
+  seeds.forEach(saveLocalBar)
+  const local = listLocalBars()
+  return local.filter(bar => !seeds.some(seed => seed.id !== bar.id && seed.front === bar.front
+    && seed.frontLang === bar.frontLang && seed.backLang === bar.backLang))
 }
 export async function getBar(id: string) {
-  return (await getConfig()).store === 'browser' ? readLocalBar(id) : request<SilverBar>('/bars/' + encodeURIComponent(id))
+  if ((await getConfig()).store !== 'browser') return request<SilverBar>('/bars/' + encodeURIComponent(id))
+  return readLocalBar(id) ?? saveLocalBar(await request<SilverBar>('/bars/' + encodeURIComponent(id)))
 }
 export async function voteBar(id: string, vote: Vote) {
   return (await getConfig()).store === 'browser' ? voteLocal(id, vote)

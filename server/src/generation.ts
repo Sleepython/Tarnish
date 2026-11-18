@@ -37,7 +37,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
     return { ...cached.data as GenerationRecord, fromCache: true }
   }
   const demo = await findDemo(input)
-  if (demo) return { provider: 'unknown', model: 'historical-demo', word, source, target, trial,
+  if (demo) return { provider: demo.provider?.startsWith('deepseek') ? 'openai_compatible' : 'unknown', model: demo.provider || 'historical-demo', word, source, target, trial,
     elapsedMs: 0, citations: demo.citations, attempts: [], result: demo, limited: false, timedOut: false, fromCache: true }
   await reserveForge(store)
   const start = performance.now()
@@ -71,7 +71,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
       attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs, received: true, zodPassed: true, citeCount: validation.citeCount, unknownIds: validation.unknownIds, content })
       limited = false
       timedOut = false
-      result = { ...validation.result, frontLang: source, backLang: target, citations: citations.map(displayCitation),
+      result = { ...validation.result, provider: candidate.model, frontLang: source, backLang: target, citations: citations.map(displayCitation),
         id: randomUUID(), endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() }
       break
     }

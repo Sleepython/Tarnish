@@ -1,6 +1,7 @@
 import { configureRetrieval } from './retrievers/configured.js'
 import { generate } from './generation.js'
 import { ZhihuError } from './zhihu/client.js'
+import { findDemo } from './demo.js'
 import type { ForgeInput, SilverBar, Store } from './stores/types.js'
 
 export class GenerationError extends Error {}
@@ -20,6 +21,8 @@ export class BarService {
     try { return await pending } finally { this.pending.delete(key) }
   }
   private async create(input: ForgeInput): Promise<ForgeResponse> {
+    const demo = await findDemo(input)
+    if (demo) return { ...await this.store.save(demo), fromCache: true }
     const previous = await this.store.findLatest(input)
     if (previous && Date.parse(previous.createdAt) > Date.now() - 86_400_000)
       return { ...previous, fromCache: true }

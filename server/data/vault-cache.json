@@ -1,0 +1,107 @@
+[
+  {
+    "front": "serendipity",
+    "back": "不期而遇的美好",
+    "lost": [
+      {
+        "meaning": "丢失了“意外发现”的机缘性：原词核心是“在寻找别的东西时，偶然碰上并发现有价值之物”的运气与巧遇，译为“美好”只留下结果的价值判断，丢掉了“偶然撞见”的过程。",
+        "cite": [
+          "-2516832653288267815"
+        ]
+      },
+      {
+        "meaning": "丢失了“敏锐的发现能力”这一层：造词本义包含主体对偶然线索的察觉与珍视，译词只剩客体之美，主动发现的一面被抹去。",
+        "cite": []
+      },
+      {
+        "meaning": "丢失了“可遇不可求”的宿命感与不可复制性：原词暗示事件无法计划、无法复现，译成“美好”后容易被当作普通形容词，失掉稀有性与偶发性。",
+        "cite": [
+          "-8811209287312158113"
+        ]
+      }
+    ],
+    "magic": "用后当次搜索必然在寻找目标之外，额外撞见一条原本找不到的高价值信息，并自动标记其价值。",
+    "cost": "你无法指定这条意外收获的内容与领域，且当次找目标的效率会略微下降。",
+    "answer": "@风吹半部春秋 提到，“serendipity”是自己偶然读到、随即查朗文英英词典的生词，说明它本身就是一个“靠偶然遇到才认识”的词，这个词的日常使用场景也多半是偶然撞见某物、某事。@核桃英语WalnutEnglish 提到，有些单词“只是看着，都能引发人们心中特殊的情感共鸣”，小众英文词的美感常不在字面，而在它带出的情境。以此译作“不期而遇的美好”，好处是中文读者一眼能懂，四字结构也贴合它的文艺气质；代价是原文最要紧的“机缘”被削平了：词根层面的“意外发现珍贵之物”是过程性的，而“美好”是结果性的，读者只看到收获，看不到那份碰巧。再者，原词还含着发现者的敏锐与惊喜，译成一个偏静态的名词短语后，主动性消失，只剩一个被形容的对象。此外，这个词不可计划、不可复制的稀有意味也一并淡去，容易被误当成泛指“美好的事物”。因此，这个译法适合标题、文案和口语转述，若要保留词义层次，宜补上“偶遇”“机缘”“意外发现”等限定说明。\n\n本条银条的魔法效果是：用后当次搜索必然在寻找目标之外，额外撞见一条原本找不到的高价值信息，并自动标记其价值。",
+    "confidence": "low",
+    "frontLang": "en",
+    "backLang": "zh",
+    "citations": [
+      {
+        "id": "-2516832653288267815",
+        "author": "风吹半部春秋",
+        "question": "说出一个你最喜欢的英文单词? - 知乎",
+        "url": "https://www.zhihu.com/question/292429378/answer/1955068485009932325?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 161,
+        "excerpt": "一次偶然的机会，在某一篇文章里读到“serendipity”这个不认识的单词，立刻请教了朗文英英词典（LDOCE），词典老师给出了这个单词的英文释义，引用原文如下：\nWhen interesting ",
+        "voteUpCount": 161,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7505408532225399312",
+        "author": "英语猫",
+        "question": "文艺优美的英文词汇有哪些? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2098009358420522694?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 24,
+        "excerpt": "97个：\n1. Velleity\n原义：A mere wish or inclination that lacks the motivation or intention to act on it. ",
+        "voteUpCount": 24,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-8811209287312158113",
+        "author": "核桃英语WalnutEnglish",
+        "question": "意境绝美的小众英文单词,第五个你绝对没听过! - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/515253524?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 54,
+        "excerpt": "有一些单词，只是看着，都能引发人们心中特殊的情感共鸣。\n一个单词不仅仅是几个字母的随机排列：它们能构成句子、形成段落、被编撰成书和故事，成为人类的精神寄托。\n今天，核桃就给大家介绍一些意境绝美的英文单",
+        "voteUpCount": 54,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1980505618019549366",
+        "author": "英语主播皮卡丘",
+        "question": "盘点10个世界上最美的英语单词,你认识几个? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/103895910?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 604,
+        "excerpt": "无论是汉字还是英文，只要是美丽的语言都会让人着迷。今天皮卡丘就来跟大家分享一下世界上最美的10个单词，而且大部分都是很冷门的。\n01、Ethereal[i'θiəriəl]\nEthereal翻译为极其",
+        "voteUpCount": 604,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "3030884432828635337",
+        "author": "学英语那点事",
+        "question": "一本英语书+一个词典网站,拉开你和大部分人的英语水平差距 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/423920247?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 116,
+        "excerpt": "据说，1770年，英国航海家 James Cook 第一次在澳洲昆士兰看到了一种肚子上有大袋子的动物，双脚跳跃着从近前的树丛中穿过。\n他激动地向当地土著比划着询问这种神奇动物的名字，土著回答道：\nKa",
+        "voteUpCount": 116,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "id": "b4a99874-ee05-4900-b33d-0805d745d906",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-17T05:02:19.486Z"
+  }
+]

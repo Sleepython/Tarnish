@@ -5,12 +5,13 @@ import express from 'express'
 import { z } from 'zod'
 import { createRoutes } from './routes.js'
 import { createStore } from './stores/index.js'
+import { readVaultSeeds } from './demo.js'
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) })
 const port = z.coerce.number().int().min(1).max(65535).parse(process.env.PORT ?? 8787)
 const app = express()
 
-app.use('/api', createRoutes(createStore()))
+app.use('/api', createRoutes(createStore(), await readVaultSeeds()))
 const production = process.env.NODE_ENV === 'production'
 if (production) {
   const clientDist = new URL('../../client/dist/', import.meta.url)

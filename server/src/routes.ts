@@ -4,7 +4,7 @@ import { BarService, GenerationError } from './bar-service.js'
 import { forgeInput } from './generation.js'
 import { displayCitation } from './retrievers/types.js'
 import { BrowserVoteError } from './stores/types.js'
-import type { Store } from './stores/types.js'
+import type { SilverBar, Store } from './stores/types.js'
 import { DailyLimitError } from './daily-limit.js'
 
 const searchInput = z.object({
@@ -13,7 +13,7 @@ const searchInput = z.object({
 })
 const voteInput = z.object({ type: z.enum(['endorse', 'challenge']), note: z.string().trim().optional() })
 
-export function createRoutes(store: Store) {
+export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   const routes = Router()
   const service = new BarService(store)
   routes.use(json({ limit: '8kb' }))
@@ -30,14 +30,21 @@ export function createRoutes(store: Store) {
     if (!input.success) return res.status(400).json({ error: '词须为 1–20 字，源语言与目标语言须有效且不同' })
     return res.json(await service.forge(input.data))
   })
-  routes.get('/bars', async (_req, res) => { res.json(await store.list()) })
+  routes.get('/bars', async (_req, res) => {
+    const stored = await store.list()
+    const rows = [...seeds.map(seed => stored.find(bar => bar.id === seed.id) ?? seed),
+      ...stored.filter(bar => !seeds.some(seed => seed.front === bar.front && seed.frontLang === bar.frontLang && seed.backLang === bar.backLang))]
+    res.json(rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+  })
   routes.get('/bars/:id', async (req, res) => {
-    const bar = await store.getBar(req.params.id)
+    const bar = await store.getBar(req.params.id) ?? seeds.find(bar => bar.id === req.params.id)
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
   })
   routes.post('/bars/:id/vote', async (req, res) => {
     const input = voteInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择认可或质疑，说明须为文字' })
+    const seed = seeds.find(bar => bar.id === req.params.id)
+    if (seed) await store.save(seed)
     const bar = await store.vote(req.params.id, input.data)
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
   })

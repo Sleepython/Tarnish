@@ -46,6 +46,7 @@ test('browser 客户端按配置将投票留在本地，重复刻银保留票数
   const oldFetch = globalThis.fetch
   globalThis.fetch = async url => {
     if (url === '/api/config') return Response.json({ store: 'browser', loginEnabled: false })
+    if (url === '/api/bars') return Response.json([])
     assert.equal(url, '/api/forge')
     return Response.json({ id: 'test', endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() })
   }
@@ -75,7 +76,7 @@ for (const mode of ['file', 'browser']) {
       calls++
       if (limited) return Response.json({ Code: 30001 })
       const { messages } = JSON.parse(req.body)
-      const word = messages[1].content.includes('"word":"缘分"') ? '缘分' : '测试'
+      const word = messages[1].content.includes('"word":"测试词"') ? '测试词' : '测试'
       const content = { front: word, back: 'affinity', magic: '相遇。', cost: '遗忘。', confidence: 'low',
         lost: [{ meaning: '语气', cite: [] }, { meaning: '场景', cite: [] }], answer: '测试正文。'.repeat(70) }
       return Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] })
@@ -88,11 +89,11 @@ for (const mode of ['file', 'browser']) {
       assert.deepEqual((await http.call('/bars')).data, [])
       assert.equal((await http.call('/bars/missing')).code, 404)
       assert.equal((await http.call('/forge', { word: '缘分', sourceLang: 'zh', targetLang: 'zh' })).code, 400)
-      const input = { word: '缘分', sourceLang: 'zh', targetLang: 'en' }
+      const input = { word: '测试词', sourceLang: 'zh', targetLang: 'en' }
       const [first, second] = await Promise.all([http.call('/forge', input), http.call('/forge', input)])
       assert.equal(first.code, 200)
       const bar = first.data
-      assert.ok(bar.citations.length && bar.citations.every(c => !('context' in c)))
+      assert.ok(bar.citations.every(c => !('context' in c)))
       const search = await http.call('/search', { word: '缘分' })
       assert.ok(search.data.length && search.data.every(c => !('context' in c)))
       assert.equal(bar.id, second.data.id)

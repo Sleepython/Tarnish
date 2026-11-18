@@ -5,13 +5,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { resolve, sep } from 'node:path'
 import { createStore } from '../dist/stores/index.js'
 import { createRoutes } from '../dist/routes.js'
+import { readVaultSeeds } from '../dist/demo.js'
 
 const cache = new URL('../data/forge-cache/', import.meta.url)
-const bars = []
+const seeds = await readVaultSeeds()
+const bars = [...seeds]
 for (const file of await readdir(cache)) {
   if (!file.endsWith('.json')) continue
   const { data } = JSON.parse(await readFile(new URL(file, cache), 'utf8'))
-  if (data?.result) bars.push(data.result)
+  if (data?.result && !seeds.some(seed => seed.front === data.result.front && seed.frontLang === data.result.frontLang && seed.backLang === data.result.backLang)) bars.push(data.result)
 }
 bars.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 const root = process.env.PREVIEW_DATA_DIR
@@ -37,7 +39,7 @@ app.post('/api/forge', async (req, res) => {
 app.use('/api', (req, res, next) => {
   if (/^\/(?:config|health|bars(?:\/[^/]+(?:\/vote)?)?)$/.test(req.path)) return next()
   return res.status(404).json({ error: '离线预览没有此接口。' })
-}, createRoutes(store))
+}, createRoutes(store, seeds))
 app.use('/api', (_req, res) => res.status(404).json({ error: '离线预览仅支持读取缓存银条。' }))
 app.use(express.static(fileURLToPath(new URL('../../client/dist/', import.meta.url))))
 const server = app.listen(Number(process.env.PREVIEW_PORT ?? 4176), '127.0.0.1', () =>
