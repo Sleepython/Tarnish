@@ -12,3 +12,8 @@ export async function readVaultSeeds(): Promise<SilverBar[]> {
     JSON.parse(await readFile(new URL('../data/' + file, import.meta.url), 'utf8')) as SilverBar[]))
   return rows.flat()
 }
+
+export async function findVaultBar(input: ForgeInput): Promise<SilverBar | undefined> {
+  return (await readVaultSeeds()).find(bar => bar.front === input.word
+    && bar.frontLang === input.sourceLang && bar.backLang === input.targetLang)
+}

@@ -17,7 +17,7 @@ test('选定演示版本无网络返回，serendipity 只在银库种子中', as
   t.mock.method(globalThis, 'fetch', () => { throw Error('离线验证不得访问网络') })
   const seeds = await readVaultSeeds()
   const service = new BarService(new BrowserStore())
-  for (const word of ['缘分', '捱', '居場所']) {
+  for (const word of ['缘分', '捱', '居場所', 'traduttore', '气']) {
     const bar = seeds.find(row => row.front === word)
     const result = await service.forge({ word, sourceLang: bar.frontLang, targetLang: bar.backLang })
     assert.equal(result.id, bar.id)

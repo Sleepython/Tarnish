@@ -8,7 +8,7 @@ import { ZhihuClient, ZhihuError } from './zhihu/client.js'
 import { buildMessages, systemPrompt } from './prompt.js'
 import { complete, fallbackConfig, modelConfig, validateContent } from './llm.js'
 import { reserveForge } from './daily-limit.js'
-import { findDemo } from './demo.js'
+import { findVaultBar } from './demo.js'
 
 const lang = z.enum(['zh','en','yue','other'])
 export const forgeInput = z.object({
@@ -36,7 +36,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   if (cached) {
     return { ...cached.data as GenerationRecord, fromCache: true }
   }
-  const demo = await findDemo(input)
+  const demo = await findVaultBar(input)
   if (demo) return { provider: demo.provider?.startsWith('deepseek') ? 'openai_compatible' : 'unknown', model: demo.provider || 'historical-demo', word, source, target, trial,
     elapsedMs: 0, citations: demo.citations, attempts: [], result: demo, limited: false, timedOut: false, fromCache: true }
   await reserveForge(store)

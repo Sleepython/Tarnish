@@ -103,5 +103,224 @@
     "challenge": 0,
     "notes": [],
     "createdAt": "2026-11-17T05:02:19.486Z"
+  },
+  {
+    "front": "traduttore",
+    "back": "译者",
+    "lost": [
+      {
+        "meaning": "丢失了原词与 traditore（叛徒）构成的近音押韵与文字游戏，那种“听起来几乎一样”的声音迷惑性在译成“译者”后彻底泯灭。",
+        "cite": [
+          "6646430432369282139",
+          "2802988042296196394"
+        ]
+      },
+      {
+        "meaning": "丢失了谚语整体“翻译即背叛”的警句语气与道德重量，单独译作“译者”只是一个中性职业称谓，不再带“叛徒”的指控色彩。",
+        "cite": [
+          "3970153295450506830",
+          "6501397918061550977"
+        ]
+      },
+      {
+        "meaning": "丢失了意大利语中两个词同源近形所暗示的“译者天然含背叛性”的语义联想，译成“译者”后这种词形层面的关联无从体现。",
+        "cite": [
+          "2802988042296196394",
+          "5631592286883056897"
+        ]
+      }
+    ],
+    "magic": "念出此词，听者耳中会同时响起 traditore 的回声，仿佛每个译者的名字里都藏着一个叛徒的尾音。",
+    "cost": "每念一次，说话者自身对母语的信任便裂开一道细缝，久用者再难把任何译文当作原意。",
+    "answer": "traduttore 在中文里最常用的对应是“译者”。但这一译法只取职业身份，把原词最锋利的部分磨平了。首先丢的是声音：@Euphrasie 提到，“tradutorre, traditore”原文两个词听起来几乎一样，那种声音上的迷惑性甚至魔力在翻译后彻底泯灭；@沧桑首陀罗 也指出这两个词近似、押韵，俗语的形式才是第一位。译成“译者”，读者听不到那记回响。其次丢的是语气：@颜如玉翻硕 提到这句谚语译成中文更熟悉的是“翻译即背叛”，《婚约与背叛》一文也给出“译者即叛徒”的译法；单独一个“译者”是中性的，不再带“叛徒”的指控重量。第三丢的是词形联想：@沧桑首陀罗 说单看字母构成也不难发现两词近似，而“译者”与“背叛”在字形上毫无瓜葛，那种“译者天然含背叛性”的暗示随之消失。于是这根银条把一句押韵的警句压成了一个职称，意义仍在，锋芒已钝。\n\n本条银条的魔法效果是：念出此词，听者耳中会同时响起 traditore 的回声，仿佛每个译者的名字里都藏着一个叛徒的尾音。",
+    "confidence": "high",
+    "provider": "deepseek-flash",
+    "frontLang": "other",
+    "backLang": "zh",
+    "citations": [
+      {
+        "id": "3970153295450506830",
+        "author": "颜如玉翻硕",
+        "question": "从“翻译即背叛”谈起:什么是信息点?什么是权重? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/45346091?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 93,
+        "excerpt": "一、翻译即背叛\n关于翻译，有一句名言：traduttore traditore。\n这句话是意大利语，翻译成英文就是：Translators, traitors。\n或许翻译成中文，大家更熟悉：翻译即背叛",
+        "voteUpCount": 93,
+        "keywords": [
+          "traduttore"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6646430432369282139",
+        "author": "Euphrasie",
+        "question": "你同意「翻译即背叛」的说法吗,文学翻译真的无法100%还原原作精髓吗? - 知乎",
+        "url": "https://www.zhihu.com/question/1898754442586711467/answer/2077423223931658747?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 20,
+        "excerpt": "我部分同意，但这篇回答恰恰在一定程度上证明了“翻译即背叛”：在文学中，形式的重要性绝不低于语义本身。\n正如“tradutorre, traditore”这句谚语的翻译，你可以传达“译者既叛徒”的语义，",
+        "voteUpCount": 20,
+        "keywords": [
+          "traduttore"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6501397918061550977",
+        "author": "雅珂茉诺",
+        "question": "婚约与背叛:诺伯特·维纳早期控制论在苏联的翻译 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2070554555402736567?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "n J. P. Peters）\n哥伦比亚大学（Columbia University）\n“Traduttore, traditore.”\n（“翻译即背叛”，或“译者即叛徒”。——意大利谚语）\n第二次世",
+        "voteUpCount": 2,
+        "keywords": [
+          "traduttore"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "2802988042296196394",
+        "author": "沧桑首陀罗",
+        "question": "你同意「翻译即背叛」的说法吗,文学翻译真的无法100%还原原作精髓吗? - 知乎",
+        "url": "https://www.zhihu.com/question/1898754442586711467/answer/1899393522416738942?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 15,
+        "excerpt": "觉得自己有本钱点评两句。这里就不展开说了。\n只说「翻译即背叛」这句谚语。\n它来自意大利语「Traduttore, traditore」（意为「译者即叛徒」）。即使不懂意大利语，单看字母构成也不难发现，",
+        "voteUpCount": 15,
+        "keywords": [
+          "traduttore"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "5631592286883056897",
+        "author": "楚乐玫",
+        "question": "本地化地狱中的真实故事:三位资深游戏翻译者详述他们最悲惨的项目(上) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/21969422?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 105,
+        "excerpt": "翻译者的采访，从不同的角度揭示了这个行业的另一面。\n ----------------\n“Traduttore，traditore。”这句19世纪的谚语意为“翻译者即背叛者”，它意味着针对将一部作品从",
+        "voteUpCount": 105,
+        "keywords": [
+          "traduttore"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "id": "c9d2d7be-efc6-4ea7-9f08-3ed7d42ab3e4",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-18T03:41:07.340Z"
+  },
+  {
+    "front": "气",
+    "back": "qi",
+    "lost": [
+      {
+        "meaning": "翻译成 qi 后，原词作为“世界本源、万物由之产生又复归”的哲学范畴义被抽空，只剩一个音译标签，读者无法从词形本身读出气论宇宙观。",
+        "cite": [
+          "-4925009544865992093"
+        ]
+      },
+      {
+        "meaning": "翻译成 qi 后，气与阴阳、天气地气相连的动态关系结构丢失，音译词无法提示“气”在节气与阴阳体系中的运转位置。",
+        "cite": [
+          "8379792167510183358"
+        ]
+      },
+      {
+        "meaning": "翻译成 qi 后，中文单字简洁多义、可随语境伸缩的术语弹性丢失，读者须依赖额外释义才能接近原词。",
+        "cite": [
+          "2053402781668989962"
+        ]
+      }
+    ],
+    "magic": "念出“qi”时，听者掌心浮起一团无色暖雾，能感到万物生灭的呼吸，却看不见它的来路与归处。",
+    "cost": "施术者每用一次，便失去一段关于“气”如何与阴阳、节气相连的记忆，需靠旁人补注才能复原。",
+    "answer": "把“气”译成最常用的 qi，是音译保留术语身份的选择，但代价是意义被剥离成空壳。@爱做九个梦的生熺 提到，“气”可被理解为“精神状态、能量、万物的本源与归宿”，译成 qi 后，这层世界本源的哲学范畴义不再由词本身承载，只剩一个需要注释的标签。@夏东燊3944 提到，“气”与“阴阳”同属中国哲学宇宙观最基本概念，是“根源性的、物质性的元素”；译成 qi 后，气与阴阳、天气地气之间的动态关系结构也随之隐去，读者难以从词形读出它在节气体系中的运转位置。《网文和短剧翻译 | “风神”、“兴观群怨”、“浩然之气”怎么翻译?》一文提到，术语多义常需音译辅以释义，甚至加上意译“Vital Force”；译成 qi 后，中文单字简洁多义、随语境伸缩的术语弹性丢失，必须靠额外文字补足。于是银条封存的不是词，而是一团被抽走经络的暖雾。\n\n本条银条的魔法效果是：念出“qi”时，听者掌心浮起一团无色暖雾，能感到万物生灭的呼吸，却看不见它的来路与归处。",
+    "confidence": "high",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "-4925009544865992093",
+        "author": "爱做九个梦的生熺",
+        "question": "中西哲学中“气”的不同理解 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/654756511?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "在中国哲学史和西方哲学史中，都提出了“气”的概念。同样是“气”，在英文中的翻译完全是不一样的。一个是“Chi”，一个是“Air”。这说明中国人和西方人所理解的“气”是不一样的，我们有必要来探究一下。\n",
+        "voteUpCount": 0,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "290355864842927733",
+        "author": "鱼得筌",
+        "question": "如何用英文翻译剑宗与气宗? - 知乎",
+        "url": "https://www.zhihu.com/question/452060687/answer/1825639546?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 5,
+        "excerpt": "就翻译成Jian Zong和Chi Zong。\n基于中国文化背景的东西，为了让老外更好理解，非要往外文的壳子里套，最终的结果是中国的东西没有很好地表现出来，老外也没法理解到位。整个一四不像。\n之前听人",
+        "voteUpCount": 5,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "8379792167510183358",
+        "author": "夏东燊3944",
+        "question": "怎样理解中国传统哲学中的“气”和“阴阳” - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/354824765?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 11,
+        "excerpt": "二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”，“阴气、阳气”，中国传统哲学中的“气”和“阴阳”该怎么理解？\n气与阴阳\n记者：二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”",
+        "voteUpCount": 11,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6524448063798627960",
+        "author": "ETEC",
+        "question": "有哪些中文非常难以表述的英文单词? - 知乎",
+        "url": "https://www.zhihu.com/question/453893305/answer/2093180914784385010?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 5,
+        "excerpt": "te / destiny / luck 都只能覆盖局部。fate偏宿命（负面被动），luck只是运气，缺少那种“偶然相遇、自有来由”的微妙感。\n2. 江湖：脱离官方秩序的民间社会场域，包含人情、道义、",
+        "voteUpCount": 5,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "2053402781668989962",
+        "author": "昆仲科技 CCJK",
+        "question": "网文和短剧翻译 | “风神”、 “兴观群怨”、“浩然之气”怎么翻译? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/695452502?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "采用音译并辅以释义，必要时也会进行意译，以尽可能准确地传达原文的内涵和意义。艾恺举例说明：“比如‘气’字的音译为‘Qi’，除了释义外，还加上了意译‘Vital Force（生命的力量）’。”\n翻译中的",
+        "voteUpCount": 1,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "id": "227eff68-ae3e-41de-8dc4-ad7dfc717987",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-18T03:41:30.866Z"
   }
 ]
