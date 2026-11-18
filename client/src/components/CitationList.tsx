@@ -13,8 +13,8 @@ export function CitationRows({ rows }: { rows: Citation[] }) {
 export default function CitationList({ rows, used }: { rows: Citation[]; used: Set<string> }) {
   const cited = rows.filter(row => used.has(row.id))
   const others = rows.filter(row => !used.has(row.id))
-  return <section className="sources"><h2>引用出处</h2>
+  return <details className="sources"><summary>引用出处 <span className="source-count">{cited.length} 条引用</span></summary>
     {cited.length ? <CitationRows rows={cited} /> : <p className="muted">本次释义没有引用知乎摘录。</p>}
     {others.length > 0 && <details><summary>更多相关讨论 <small>（{others.length}）</small></summary><CitationRows rows={others} /></details>}
-  </section>
+  </details>
 }

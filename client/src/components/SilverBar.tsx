@@ -11,7 +11,7 @@ function Face({ term, lang, reverse = false, hidden = false, cracked = false }: 
       <strong className={Array.from(term).length > 18 ? 'long-term' : undefined}>{term}</strong>
       {!reverse && <span className="sheen" />}
       <span className="angle-glint" aria-hidden="true" />
-    </> : <i className="blank-mark" />}
+    </> : <span className="blank-mark"><span aria-hidden="true">缘分</span><span className="idle-glint" /></span>}
     {cracked && <svg className="fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
       <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
       <polyline points="320,35 308,34 303,39 294,38" />

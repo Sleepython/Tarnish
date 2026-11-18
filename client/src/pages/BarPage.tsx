@@ -35,13 +35,12 @@ export default function BarPage({ id }: { id: string }) {
       window.removeEventListener('storage', refresh)
     }
   }, [id, attempt])
-  return <main><header className="masthead"><h1>{bar?.front || '银条详情'}</h1><a href="#/vault">返回银库</a></header>
+  return <main className="detail-page"><header className="breadcrumbs"><a href="#/vault">银库</a><span aria-hidden="true">/</span><h1>{bar?.front || '银条详情'}</h1></header>
     {busy && <p role="status">正在读取银条……</p>}
     {error && <div role="alert"><p className="error">{error}</p><button onClick={() => setAttempt(attempt + 1)}>重新读取</button></div>}
     {bar && !error && <>
       <div className="detail-bar"><SilverBar key={bar.id} bar={bar} cracked={isCracked(bar)} /></div>
-      <Community bar={bar} onChange={setBar} />
-      <ResultCard bar={bar} />
+      <ResultCard bar={bar} community={<Community bar={bar} onChange={setBar} />} />
     </>}
   </main>
 }

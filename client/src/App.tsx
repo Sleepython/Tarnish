@@ -20,10 +20,10 @@ export default function App() {
   }, [])
   const detail = route.match(/^#\/bars\/([a-zA-Z0-9-]+)$/)
   return <KanshanPropsContext.Provider value={propsEnabled}>
-    <nav className="site-nav" aria-label="主导航">
+    <nav className="site-nav" aria-label="主导航"><a className="wordmark" href="#/">失译之银<span aria-hidden="true"> · </span></a><div className="nav-pages">
       <a href="#/" aria-current={route === '#/' ? 'page' : undefined}>刻银台</a>
-      <a href="#/vault" aria-current={route === '#/vault' ? 'page' : undefined}>银库</a>
-    </nav>
+      <a href="#/vault" aria-current={(route === '#/vault' || !!detail) ? 'page' : undefined}>银库</a>
+    </div></nav>
     {route === '#/' ? <ForgePage /> : route === '#/vault' ? <VaultPage />
       : detail ? <BarPage key={detail[1]} id={detail[1]} /> : <main><h1>页面不存在</h1><a href="#/">返回刻银台</a></main>}
   </KanshanPropsContext.Provider>
