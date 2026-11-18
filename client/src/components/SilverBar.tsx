@@ -1,0 +1,33 @@
+import { useState } from 'react'
+import type { SilverBar as Bar } from '../types'
+import { languages } from './LanguagePicker'
+
+function Face({ term, lang, reverse = false, hidden = false, cracked = false }: {
+  term?: string; lang?: string; reverse?: boolean; hidden?: boolean; cracked?: boolean
+}) {
+  return <span className={'metal-face' + (reverse ? ' reverse' : '')} aria-hidden={hidden}>
+    {term ? <>
+      <small>{lang?.toUpperCase()} · {reverse ? '背面' : '正面'}</small>
+      <strong className={Array.from(term).length > 18 ? 'long-term' : undefined}>{term}</strong>
+      {!reverse && <span className="sheen" />}
+    </> : <i className="blank-mark" />}
+    {cracked && <svg className="fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
+      <polyline points="320,35 308,34 303,39 294,38" />
+    </svg>}
+  </span>
+}
+
+export default function SilverBar({ bar, cracked = false }: { bar?: Bar; cracked?: boolean }) {
+  const [back, setBack] = useState(false)
+  return <div className="bar-stage">
+    {bar ? <button type="button" className="ingot" aria-pressed={back}
+      aria-label={back ? bar.back + '，翻回正面' : bar.front + '，翻看译词'} onClick={() => setBack(!back)}>
+      <span className={'ingot-body' + (cracked ? ' cracked' : '')}><span className="rotor">
+        <Face term={bar.front} lang={bar.frontLang} hidden={back} cracked={cracked} />
+        <Face term={bar.back} lang={bar.backLang} reverse hidden={!back} cracked={cracked} />
+      </span></span>
+    </button> : <div className="ingot" aria-hidden="true"><Face /></div>}
+    <span>{bar ? languages[bar.frontLang] + ' → ' + languages[bar.backLang] + ' · 点击银条翻面' : '等待刻入词语'}</span>
+  </div>
+}

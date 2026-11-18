@@ -1,0 +1,21 @@
+{
+  "name": "lost-in-translation-silver",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build --workspaces",
+    "start": "node server/start.mjs",
+    "search": "tsx server/src/search.ts",
+    "forge": "tsx server/src/forge.ts",
+    "zhihu": "node server/scripts/zhihu-cli.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "~5.8.3",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,52 @@
+import { Router, json, type ErrorRequestHandler } from 'express'
+import { z } from 'zod'
+import { BarService, GenerationError } from './bar-service.js'
+import { forgeInput } from './generation.js'
+import { displayCitation } from './retrievers/types.js'
+import { BrowserVoteError } from './stores/types.js'
+import type { Store } from './stores/types.js'
+
+const searchInput = z.object({
+  word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
+  targetLang: z.enum(['zh', 'en', 'yue', 'other']).default('en'),
+})
+const voteInput = z.object({ type: z.enum(['endorse', 'challenge']), note: z.string().trim().optional() })
+
+export function createRoutes(store: Store) {
+  const routes = Router()
+  const service = new BarService(store)
+  routes.use(json({ limit: '8kb' }))
+  routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
+  routes.get('/config', (_req, res) => { res.json({ store: store.mode, loginEnabled: false }) })
+  routes.post('/search', async (req, res) => {
+    const input = searchInput.safeParse(req.body)
+    if (!input.success) return res.status(400).json({ error: '请填写 1–20 字的词并选择目标语言' })
+    try { return res.json((await service.retrieval.retriever.search(input.data.word, 'zh', input.data.targetLang)).map(displayCitation)) }
+    catch { return res.status(503).json({ error: '暂时无法检索引用' }) }
+  })
+  routes.post('/forge', async (req, res) => {
+    const input = forgeInput.safeParse(req.body)
+    if (!input.success) return res.status(400).json({ error: '词须为 1–20 字，源语言与目标语言须有效且不同' })
+    return res.json(await service.forge(input.data))
+  })
+  routes.get('/bars', async (_req, res) => { res.json(await store.list()) })
+  routes.get('/bars/:id', async (req, res) => {
+    const bar = await store.getBar(req.params.id)
+    return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
+  })
+  routes.post('/bars/:id/vote', async (req, res) => {
+    const input = voteInput.safeParse(req.body)
+    if (!input.success) return res.status(400).json({ error: '请选择认可或质疑，说明须为文字' })
+    const bar = await store.vote(req.params.id, input.data)
+    return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
+  })
+  const errors: ErrorRequestHandler = (error, _req, res, _next) => {
+    if (error instanceof BrowserVoteError) res.status(409).json({ error: error.message })
+    else if (error instanceof GenerationError) res.status(502).json({ error: error.message })
+    else if (error.type === 'entity.parse.failed') res.status(400).json({ error: '请求体不是有效 JSON' })
+    else if (error.type === 'entity.too.large') res.status(413).json({ error: '请求体过大' })
+    else res.status(500).json({ error: '服务暂时无法完成请求' })
+  }
+  routes.use(errors)
+  return routes
+}

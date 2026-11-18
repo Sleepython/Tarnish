@@ -1,0 +1,28 @@
+import { fileURLToPath } from 'node:url'
+import { accessSync } from 'node:fs'
+import dotenv from 'dotenv'
+import express from 'express'
+import { z } from 'zod'
+import { createRoutes } from './routes.js'
+import { createStore } from './stores/index.js'
+
+dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) })
+const port = z.coerce.number().int().min(1).max(65535).parse(process.env.PORT ?? 8787)
+const app = express()
+
+app.use('/api', createRoutes(createStore()))
+const production = process.env.NODE_ENV === 'production'
+if (production) {
+  const clientDist = new URL('../../client/dist/', import.meta.url)
+  accessSync(new URL('index.html', clientDist))
+  app.use(express.static(fileURLToPath(clientDist)))
+}
+
+const host = production ? '0.0.0.0' : '127.0.0.1'
+app.listen(port, host, (error) => {
+  if (error) {
+    console.error(error.message)
+    process.exit(1)
+  }
+  console.log(`Silver listening at http://${host}:${port}`)
+})
