@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { analysisSchema, magicSchema, twoRound, validateAnalysis } from '../src/two-round.ts'
+import { analysisSchema, magicSchema, twoRound, validateAnalysis, filterMagic } from '../src/two-round.ts'
 import { generationSchema } from '../src/llm.ts'
 
 const analysis = { front: '测试词', back: 'test', chosen_lost: [1], confidence: 'low', answer: '只有词义分析。'.repeat(45),
@@ -91,6 +91,25 @@ test('两层各两个候选，记录最终来源层',async t=>{
   const second={...magic,candidates:[0,0,1,1].map(lost_index=>({...effect,lost_index})),selected:2}
   await fixture(t,[first,second],async calls=>{const out=await run();assert.equal(out.result.selected_lost,1);assert.equal(calls.length,2)})
 })
-test('第二轮不允许漏掉一层或混入未选层，不重试',async t=>fixture(t,[analysis,{...magic,candidates:[...magic.candidates,...magic.candidates]}],async calls=>{
-  await assert.rejects(run(),/每个 chosen_lost/);assert.equal(calls.length,2)
-}))
+test('逐个过滤，模型选中项有效则保留，不因其他候选违规失败', () => {
+  const raw={...magic,candidates:[{...magic.candidates[0],magic:'掌心浮现光'},magic.candidates[1]]}
+  const out=filterMagic(raw,[1]);assert.equal(out.magic.candidates.length,1)
+  assert.equal(out.filtering.selectedOriginalIndex,1);assert.equal(out.filtering.rejected.length,1)
+})
+test('选中项违规时取首个合格项，记录原始索引，不追加模型调用',async t=>{
+  const raw={...magic,selected:0,candidates:[{...magic.candidates[0],cost:'离开即失效'},magic.candidates[1]]}
+  await fixture(t,[analysis,raw],async calls=>{const out=await run();assert.equal(calls.length,2);assert.equal(out.filtering.selectedOriginalIndex,1)})
+})
+test('未选层、空字段、超长与禁词候选分别过滤；全无合格项才失败', () => {
+  for(const bad of [{...magic.candidates[0],lost_index:0},{...magic.candidates[0],magic:''},{...magic.candidates[0],cost:'字'.repeat(21)}]){
+    const out=filterMagic({...magic,candidates:[bad,magic.candidates[1]]},[1]);assert.equal(out.magic.candidates.length,1)
+  }
+  assert.throws(()=>filterMagic({...magic,candidates:magic.candidates.map(c=>({...c,magic:'指尖发光'}))},[1]),/所有魔法候选/)
+})
+
+test('第二轮只给 candidates、漏 selected 时仍保留首个合格候选', () => {
+  const out=filterMagic({candidates:[{...magic.candidates[0],magic:'掌心发光'},magic.candidates[1]]},[1])
+  assert.equal(out.filtering.originalSelected,null)
+  assert.equal(out.filtering.selectedOriginalIndex,1)
+  assert.equal(out.magic.magic,effect.magic)
+})

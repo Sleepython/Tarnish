@@ -28,10 +28,29 @@ const inscription = (max: number) => z.string().trim().min(1)
 const cost = inscription(20).refine(v => !/^(?:每次持续|效果持续|离开.*(?:失效|消失)|每次只能|只能对|仅对|只对|每[天周月年日].*(?:可用|使用)\d*次)/u.test(v), 'cost 不能只是使用条件或效果限制')
 const effect = z.object({ magic: inscription(30), cost }).strict()
 const candidate = effect.extend({ lost_index: z.number().int().min(0).max(2) })
-export const magicSchema = effect.extend({ candidates: z.array(candidate).min(2).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(2) })
+export const magicSchema = effect.extend({ candidates: z.array(candidate).min(1).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(2) })
   .strict().refine(v => v.magic === v.candidates[v.selected]?.magic && v.cost === v.candidates[v.selected]?.cost
     && v.selected_lost === v.candidates[v.selected]?.lost_index,
     'magic/cost 必须逐字复制同一个选定候选')
+
+export function filterMagic(raw: unknown, chosen: number[]) {
+  const envelope = z.object({ candidates: z.array(z.unknown()).min(1).max(4), selected: z.unknown().optional() }).parse(raw)
+  const originalSelected = typeof envelope.selected === 'number' && Number.isInteger(envelope.selected) ? envelope.selected : null
+  const rejected: { index: number; issues: string[] }[] = []
+  const valid: { index: number; data: z.infer<typeof candidate> }[] = []
+  envelope.candidates.forEach((value, index) => {
+    const parsed = candidate.safeParse(value)
+    if (!parsed.success) rejected.push({ index, issues: parsed.error.issues.map(i => i.path.join('.') + ': ' + i.message) })
+    else if (!chosen.includes(parsed.data.lost_index)) rejected.push({ index, issues: ['不是选定的来源层'] })
+    else valid.push({ index, data: parsed.data })
+  })
+  if (!valid.length) throw Error('所有魔法候选均不合格：' + JSON.stringify(rejected))
+  const selected = Math.max(0, valid.findIndex(c => c.index === originalSelected))
+  const picked = valid[selected]
+  return { magic: magicSchema.parse({ candidates: valid.map(c => c.data), selected,
+    selected_lost: picked.data.lost_index, magic: picked.data.magic, cost: picked.data.cost }),
+    filtering: { rejected, originalSelected, selectedOriginalIndex: picked.index } }
+}
 
 function json(content: string) { return JSON.parse(content.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')) }
 class AnalysisFormatError extends Error {}
@@ -62,11 +81,11 @@ export function validateAnalysis(content: string, word: string, citations: Retri
 
 export interface Round { stage: 'analysis' | 'magic'; attempt: number; messages: ReturnType<typeof buildMessages>; content?: string; elapsedMs: number; error?: string }
 export async function twoRound(config: ReturnType<typeof modelConfig>, word: string, source: Lang, target: Lang,
-  citations: RetrievedCitation[], client: ZhihuClient, record: (round: Round) => void | Promise<void> = () => {}) {
+  citations: RetrievedCitation[], client: ZhihuClient, record: (round: Round) => void | Promise<void> = () => {}, request = complete) {
   async function call(stage: Round['stage'], messages: Round['messages'], attempt = 1) {
     const started = performance.now()
     let content: string
-    try { content = await complete(config, messages, client) }
+    try { content = await request(config, messages, client) }
     catch (error) {
       await record({ stage, attempt, messages, elapsedMs: Math.round(performance.now() - started), error: error instanceof Error ? error.message : '调用失败' })
       throw error
@@ -84,12 +103,9 @@ export async function twoRound(config: ReturnType<typeof modelConfig>, word: str
   }
   if (!analysis.chosen_lost.length) throw Error('没有译词完全不具备的合格来源层，停止魔法生成')
   const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning }))
-  const magic = magicSchema.parse(json(await call('magic', buildMagicMessages(word, analysis.back, layers))))
-  if (magic.candidates.length !== layers.length * 2 || magic.candidates.some(c => !analysis.chosen_lost.includes(c.lost_index))
-    || layers.some(l => magic.candidates.filter(c => c.lost_index === l.index).length !== 2))
-    throw Error('每个 chosen_lost 必须恰好有两个候选，且不能使用其他层')
+  const { magic, filtering } = filterMagic(json(await call('magic', buildMagicMessages(word, analysis.back, layers))), analysis.chosen_lost)
   const result = validateContent(JSON.stringify({ ...analysis, magic: magic.magic, cost: magic.cost, selected_lost: magic.selected_lost }), word, citations)
   if (!result.valid) throw Error(result.issues.join('；'))
   if (result.unknownIds.length) throw Error('出现未知引用 ID')
-  return { result: result.result, analysis, magic }
+  return { result: result.result, analysis, magic, filtering }
 }
