@@ -1,11 +1,12 @@
 import cloudbase from '@cloudbase/node-sdk'
 import { digest } from '../live-mode.js'
+import { normalizeBar, sourceAliases } from '../bar-normalize.js'
 import { DuplicateVoteError, type CacheEntry, type CacheStore, type ForgeInput, type SilverBar, type Store, type Vote } from './types.js'
 
 // SDK 普通 get 返回数组，事务内 doc.get 返回单个对象；不将数据库元数据返回前端。
 function publicBar(row: SilverBar & { _id?: string; _openid?: string }): SilverBar {
   const { _id, _openid, ...bar } = row
-  return bar
+  return normalizeBar(bar)
 }
 function connect() {
   const env = process.env.TCB_ENV_ID
@@ -63,18 +64,21 @@ export class CloudBaseStore implements Store {
     const data = await getDocument(this.db.collection('bars').doc(id))
     return data?.[0] && publicBar(data[0])
   }
-  async findLatest({ word, sourceLang, targetLang }: ForgeInput): Promise<SilverBar | undefined> {
-    const { data } = await this.db.collection('bars').where({ front: word, frontLang: sourceLang, backLang: targetLang })
-      .orderBy('createdAt', 'desc').limit(1).get()
-    return data[0] && publicBar(data[0])
+  async findLatest(input: ForgeInput): Promise<SilverBar | undefined> {
+    const results = await Promise.all(sourceAliases(input).map(async lang => {
+      const { data } = await this.db.collection('bars').where({ front: input.word, frontLang: lang, backLang: input.targetLang })
+        .orderBy('createdAt', 'desc').limit(1).get()
+      return data[0] && publicBar(data[0])
+    }))
+    return results.filter((bar): bar is SilverBar => !!bar).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
   }
   async save(bar: SilverBar): Promise<SilverBar> {
     return this.db.runTransaction(async (transaction: Database) => {
       const doc = transaction.collection('bars').doc(bar.id)
       const data = await getDocument(doc)
       if (data) return publicBar(data)
-      await doc.create(JSON.parse(JSON.stringify(bar)))
-      return bar
+      await doc.create(JSON.parse(JSON.stringify(normalizeBar(bar))))
+      return normalizeBar(bar)
     }).catch(async (error: unknown) => {
       // 同时首次保存同一演示银条时，唯一 ID 插入只能成功一次。
       const existing = await this.getBar(bar.id)

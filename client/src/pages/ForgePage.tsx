@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useReducer, useState, type FormEvent } from 'react'
 import { forgeBar } from '../api'
-import LanguagePicker, { type Lang } from '../components/LanguagePicker'
+import LanguagePicker from '../components/LanguagePicker'
+import { initialLanguage, languageReducer } from '../lib/language'
 import WordInput from '../components/WordInput'
 import ForgingLoader from '../components/ForgingLoader'
 import SilverBar from '../components/SilverBar'
@@ -17,9 +18,7 @@ const cacheNotice: Record<string, string> = {
 }
 
 export default function ForgePage() {
-  const [word, setWord] = useState('')
-  const [source, setSource] = useState<Lang>('zh')
-  const [target, setTarget] = useState<Lang>('en')
+  const [{ word, source, target, automatic }, language] = useReducer(languageReducer, initialLanguage)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [bar, setBar] = useState<Awaited<ReturnType<typeof forgeBar>>>()
@@ -44,18 +43,22 @@ export default function ForgePage() {
   </header>
   <section className="workbench" aria-label="刻银台"><form onSubmit={forge}>
     <fieldset disabled={busy}><legend>刻银台</legend>
-      <WordInput value={word} change={setWord} />
-      <div className="language-pair"><LanguagePicker label="原语言" value={source} change={setSource} />
-        <button type="button" className="swap" aria-label="互换语言" onClick={() => { setSource(target); setTarget(source) }}>⇄</button>
-        <LanguagePicker label="目标语言" value={target} change={setTarget} /></div>
+      <WordInput value={word} change={value => language({ type: 'input', value })} />
+      <div className="language-pair"><LanguagePicker label="原语言" value={source} automatic={automatic}
+        change={value => language({ type: 'manual', field: 'source', value })} />
+        <button type="button" className="swap" aria-label="互换语言" onClick={() => language({ type: 'swap' })}>⇄</button>
+        <LanguagePicker label="目标语言" value={target} automatic={automatic}
+          change={value => language({ type: 'manual', field: 'target', value })} /></div>
       <button className="primary">{busy ? '刻银中…' : '刻银'}</button>
     </fieldset>
-    {busy && <ForgingLoader />}{error && <p role="alert" className="error">{error}</p>}
     {bar && <p role="status" className="status">{bar.fromCache ? cacheNotice[bar.cacheReason || ''] || '已读取缓存银条' : '银条已刻好'}</p>}
-  </form><SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} /></section>
+  </form><div className="workbench-display">
+    <SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} />
+    <ForgingLoader busy={busy} error={error} result={bar} />
+  </div></section>
   {bar && <Community bar={bar} onChange={updated => setBar(previous => ({ ...previous, ...updated }))} />}
   {bar && <ResultCard key={bar.id} bar={bar} />}
-  <details className="standalone"><summary>单独检索引用</summary><CitationSearch /></details>
+  {import.meta.env.DEV && <details className="standalone"><summary>单独检索引用</summary><CitationSearch /></details>}
   </main>
 }
 

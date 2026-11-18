@@ -13,7 +13,7 @@ import { ZhihuError } from './zhihu/client.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
-  targetLang: z.enum(['zh', 'en', 'yue', 'other']).default('en'),
+  targetLang: z.enum(['zh', 'en', 'yue', 'ja', 'it', 'other']).default('en'),
 })
 const voteInput = z.object({ type: z.enum(['endorse', 'challenge']), note: z.string().trim().optional() })
 

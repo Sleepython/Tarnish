@@ -1,11 +1,13 @@
 import type { SilverBar, Vote } from '../types'
+import { normalizeBar } from '../../../server/src/bar-normalize'
 
 const prefix = 'silver:bar:'
 export function readLocalBar(id: string): SilverBar | undefined {
   const text = localStorage.getItem(prefix + id)
-  return text === null ? undefined : JSON.parse(text)
+  return text === null ? undefined : normalizeBar(JSON.parse(text))
 }
 export function saveLocalBar(bar: SilverBar) {
+  bar = normalizeBar(bar)
   const existing = readLocalBar(bar.id)
   if (existing) return existing
   localStorage.setItem(prefix + bar.id, JSON.stringify(bar))

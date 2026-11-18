@@ -19,7 +19,7 @@ export class CombinedRetriever implements Retriever {
       const hits: Awaited<ReturnType<typeof search.query>> = []
       let limited = false
       try {
-        const language = { zh: '中文', en: '英语', yue: '粤语', other: '' }[targetLang]
+        const language = { zh: '中文', en: '英语', yue: '粤语', ja: '日语', it: '意大利语', other: '' }[targetLang]
         const suffixes = ['翻译', language, '无法翻译', '什么意思'].filter(Boolean)
         for (const suffix of suffixes.slice(0, 3)) {
           hits.push(...await search.query(word, suffix))

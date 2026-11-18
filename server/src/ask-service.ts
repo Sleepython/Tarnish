@@ -50,7 +50,7 @@ export class AskService {
     await reserveAsk(cache)
     flight.fromCache = false
     broadcast({ event: 'meta', data: { fromCache: false } })
-    const lang = { zh: '中文', en: '英语', yue: '粤语', other: '其他语言' }
+    const lang = { zh: '中文', en: '英语', yue: '粤语', ja: '日语', it: '意大利语', other: '其他语言' }
     const content = `「${bar.front}」（${lang[bar.frontLang]}）常被译成「${bar.back}」（${lang[bar.backLang]}）。${question}`
     try {
       for await (const chunk of this.client.streamChat([{ role: 'user', content }])) {

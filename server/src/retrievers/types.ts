@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { keywordWindows } from './keyword-window.js'
 
-export type Lang = 'zh' | 'en' | 'yue' | 'other'
+export type Lang = 'zh' | 'en' | 'yue' | 'ja' | 'it' | 'other'
 export const authorSchema = z.string().nullish().transform(name => {
   const author = name?.trim()
   return !author || ['接口未提供作者名', '接口未提供答主名'].includes(author) ? '知乎用户' : author

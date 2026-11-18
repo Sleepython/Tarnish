@@ -48,7 +48,8 @@ test('browser 客户端按配置将投票留在本地，重复刻银保留票数
     if (url === '/api/config') return Response.json({ store: 'browser', loginEnabled: false })
     if (url === '/api/bars') return Response.json([])
     assert.equal(url, '/api/forge')
-    return Response.json({ id: 'test', endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() })
+    return Response.json({ id: 'test', front: '缘分', back: 'fate', frontLang: 'zh', backLang: 'en',
+      answer: '本地缓存回答。', citations: [], endorse: 0, challenge: 0, notes: [], createdAt: new Date().toISOString() })
   }
   try {
     const input = { word: '缘分', sourceLang: 'zh', targetLang: 'en' }

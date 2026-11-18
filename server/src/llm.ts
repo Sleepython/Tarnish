@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { ZhihuClient } from './zhihu/client.js'
 import type { Message } from './prompt.js'
 import type { Citation } from './retrievers/types.js'
+import { cleanAnswer } from './bar-normalize.js'
 
 const nonempty = z.string().trim().min(1)
 const answerLength = (text: string) => Array.from(text.replace(/\s/g, '')).length
@@ -20,6 +21,8 @@ export function validateContent(content: string, word: string, citations: Citati
   const text = content.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')
   let json: unknown
   try { json = JSON.parse(text) } catch { return { valid: false as const, issues: ['无效 JSON'] } }
+  if (json && typeof json === 'object' && 'answer' in json && typeof json.answer === 'string')
+    json.answer = cleanAnswer(json.answer)
   const parsed = generationSchema.extend({ front: z.literal(word) }).safeParse(json)
   if (!parsed.success) return { valid: false as const, issues: parsed.error.issues.map(i => i.path.join('.') + ': ' + i.message) }
   const known = new Set(citations.map(row => row.id))
@@ -38,7 +41,7 @@ export function validateContent(content: string, word: string, citations: Citati
 
 export function finishAnswer(answer: string, magic: string) {
   // 老样本偶尔在魔法句之后附一条署名说明，保留说明并将魔法句移到最后。
-  let body = answer.trim()
+  let body = cleanAnswer(answer)
   const note = body.match(/（作者信息[：:][^（）]*）$/u)?.[0] ?? ''
   body = body.slice(0, body.length - note.length).trimEnd()
   const label = /(?:^|(?<=[。！？.!?\n]))\s*(?:(?:本条|这根|这条|本根|该)银条的)?魔法效果(?:是|为)?\s*[：:]?\s*[^。！？\n]+[。！？]?$/u

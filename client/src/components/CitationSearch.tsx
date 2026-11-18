@@ -30,7 +30,7 @@ export default function CitationSearch() {
       <input aria-label="检索词" name="word" required maxLength={20} defaultValue="缘分" />
       <select aria-label="目标语言" name="targetLang" defaultValue="en">
         <option value="en">英语</option><option value="zh">中文</option>
-        <option value="yue">粤语</option><option value="other">其他方言</option>
+        <option value="yue">粤语</option><option value="ja">日语</option><option value="it">意大利语</option><option value="other">其他语言</option>
       </select>
       <button disabled={busy}>检索引用</button>
     </form>

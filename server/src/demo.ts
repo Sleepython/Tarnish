@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import type { ForgeInput, SilverBar } from './stores/types.js'
+import { matchesInput, normalizeBar } from './bar-normalize.js'
 
 export const demoMode = () => process.env.DEMO_MODE === 'true'
 export class DemoCacheMiss extends Error {
@@ -8,7 +9,7 @@ export class DemoCacheMiss extends Error {
 
 export async function findDemo(input: ForgeInput): Promise<SilverBar | undefined> {
   const rows: SilverBar[] = JSON.parse(await readFile(new URL('../data/demo-cache.json', import.meta.url), 'utf8'))
-  return rows.find(bar => bar.front === input.word && bar.frontLang === input.sourceLang && bar.backLang === input.targetLang)
+  return rows.map(normalizeBar).find(bar => matchesInput(bar, input))
 }
 
 export async function readVaultSeeds(): Promise<SilverBar[]> {
@@ -16,7 +17,7 @@ export async function readVaultSeeds(): Promise<SilverBar[]> {
   const rows = await Promise.all(files.map(async file =>
     JSON.parse(await readFile(new URL('../data/' + file, import.meta.url), 'utf8')) as SilverBar[]))
   const unique = new Map<string, SilverBar>()
-  for (const bar of rows.flat()) {
+  for (const bar of rows.flat().map(normalizeBar)) {
     const key = JSON.stringify([bar.front, bar.frontLang, bar.backLang])
     if (!unique.has(key)) unique.set(key, bar)
   }
@@ -24,6 +25,5 @@ export async function readVaultSeeds(): Promise<SilverBar[]> {
 }
 
 export async function findVaultBar(input: ForgeInput): Promise<SilverBar | undefined> {
-  return (await readVaultSeeds()).find(bar => bar.front === input.word
-    && bar.frontLang === input.sourceLang && bar.backLang === input.targetLang)
+  return (await readVaultSeeds()).find(bar => matchesInput(bar, input))
 }

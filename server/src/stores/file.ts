@@ -2,9 +2,10 @@ import { mkdir, readFile, rename, writeFile, readdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import type { CacheEntry, CacheStore, ForgeInput, SilverBar, Store, Vote } from './types.js'
 import { DuplicateVoteError } from './types.js'
+import { normalizeBar, matchesInput } from '../bar-normalize.js'
 
 type StoredBar = SilverBar & { _voters?: string[] }
-function publicBar({ _voters, ...bar }: StoredBar): SilverBar { return bar }
+function publicBar({ _voters, ...bar }: StoredBar): SilverBar { return normalizeBar(bar) }
 
 export class FileCache implements CacheStore {
   constructor(private directory = new URL('../../data/search-cache/', import.meta.url)) {}
@@ -63,7 +64,7 @@ export class FileStore implements Store {
     return bars.filter((b): b is SilverBar => !!b).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
   }
   async findLatest(input: ForgeInput) {
-    return (await this.list()).find(b => b.front === input.word && b.frontLang === input.sourceLang && b.backLang === input.targetLang)
+    return (await this.list()).find(b => matchesInput(b, input))
   }
   private serialize<T>(edit: () => Promise<T>) {
     const next = this.writes.then(edit)

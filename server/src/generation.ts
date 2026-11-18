@@ -10,12 +10,14 @@ import { complete, fallbackConfig, modelConfig, validateContent } from './llm.js
 import { reserveForge } from './daily-limit.js'
 import { reserveDevice } from './live-mode.js'
 import { DemoCacheMiss, demoMode, findVaultBar } from './demo.js'
+import { normalizeBar, sourceLanguage } from './bar-normalize.js'
 
-const lang = z.enum(['zh','en','yue','other'])
+const lang = z.enum(['zh','en','yue','ja','it','other'])
 export const forgeInput = z.object({
   word: z.string().trim().min(1).refine(w => Array.from(w).length <= 20),
   sourceLang: lang, targetLang: lang,
-}).refine(input => input.sourceLang !== input.targetLang)
+}).transform(input => ({ ...input, sourceLang: sourceLanguage(input.word, input.sourceLang) }))
+  .refine(input => input.sourceLang !== input.targetLang)
 interface GenerationRecord {
   provider: string; model: string; word: string; source: string; target: string; trial?: string
   elapsedMs: number; citations: SilverBar['citations']; attempts: unknown[]
@@ -40,7 +42,8 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
   const key = trial ? hash([normalKey, 'trial', trial]) : normalKey
   const cached = await store.get(key)
   if (cached) {
-    return { ...cached.data as GenerationRecord, fromCache: true }
+    const record = cached.data as GenerationRecord
+    return { ...record, result: record.result ? normalizeBar(record.result) : null, fromCache: true }
   }
   await reserveDevice(store, device)
   await reserveForge(store)

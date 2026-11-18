@@ -10,7 +10,7 @@ import { readVaultSeeds } from './demo.js'
 import { createStore } from './stores/index.js'
 import type { ForgeInput } from './stores/types.js'
 
-const lang = z.enum(['zh', 'en', 'yue', 'other'])
+const lang = z.enum(['zh', 'en', 'yue', 'ja', 'it', 'other'])
 export const savedBarSchema = generationSchema.extend({
   id: z.uuid(), provider: z.string().min(1).optional(), frontLang: lang, backLang: lang,
   citations: z.array(excerptSchema.extend({

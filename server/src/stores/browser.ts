@@ -1,5 +1,6 @@
 import type { CacheEntry, CacheStore, SilverBar, Store } from './types.js'
 import { BrowserVoteError } from './types.js'
+import { normalizeBar } from '../bar-normalize.js'
 
 export class MemoryCache implements CacheStore {
   private entries = new Map<string, CacheEntry>()
@@ -20,7 +21,7 @@ export class BrowserStore implements Store {
   async list() { return [] }
   async findLatest() { return undefined }
   async getBar() { return undefined }
-  async save(bar: SilverBar) { return bar }
+  async save(bar: SilverBar) { return normalizeBar(bar) }
   async vote(): Promise<undefined> { throw new BrowserVoteError() }
 }
 
