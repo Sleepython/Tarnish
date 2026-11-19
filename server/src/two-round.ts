@@ -14,7 +14,7 @@ const layer = z.object({ meaning: z.string().trim().min(1), cite: z.array(z.stri
       ctx.addIssue({ code: 'custom', path: ['gap'], message: '完全保留时 gap 须为空，其余须非空' })
   })
 const rank = { high: 3, mid: 2, low: 1 }
-export const analysisSchema = generationSchema.omit({ magic: true, cost: true, lost: true, chosen_lost: true, selected_lost: true }).extend({
+export const analysisSchema = generationSchema.omit({ magic: true, cost: true, usageScenario: true, lost: true, chosen_lost: true, selected_lost: true }).extend({
   lost: z.array(layer).min(2).max(4), chosen_lost: z.array(z.number().int().min(0).max(3)).max(2),
 }).strict().superRefine((value, ctx) => {
   const eligible = value.lost.map((l, index) => ({ ...l, index })).filter(l => l.retained !== '完全保留')
@@ -133,7 +133,8 @@ export async function twoRound(config: ModelConfig, word: string, source: Lang, 
   const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning, gap: analysis.lost[index].gap }))
   const second = await stage('magic', buildMagicMessages(word, analysis.back, layers), text => filterMagic(json(text), analysis.chosen_lost))
   const { magic, filtering } = second.value
-  const result = validateContent(JSON.stringify({ ...analysis, magic: magic.magic, selected_lost: magic.selected_lost }), word, citations)
+  const result = validateContent(JSON.stringify({ ...analysis, magic: magic.magic, selected_lost: magic.selected_lost,
+    usageScenario: magic.candidates[magic.selected].who_needs_it }), word, citations)
   if (!result.valid) throw Error(result.issues.join('；'))
   if (result.unknownIds.length) throw Error('出现未知引用 ID')
   return { result: result.result, analysis, magic, filtering,

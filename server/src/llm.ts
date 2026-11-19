@@ -12,6 +12,7 @@ export const generationSchema = z.object({
   chosen_lost: z.union([z.number().int().min(0).max(3), z.array(z.number().int().min(0).max(3)).max(2)]).optional(),
   selected_lost: z.number().int().min(0).max(3).optional(),
   magic: nonempty, cost: z.string().optional(),
+  usageScenario: nonempty.optional(),
   answer: nonempty.refine(text => {
     const length = answerLength(text)
     return length >= 200 && length <= 800

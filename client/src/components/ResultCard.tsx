@@ -16,6 +16,7 @@ export default function ResultCard({ bar, community }: { bar: SilverBar; communi
     <div className="spell-card reveal">
       <div className="spell-copy"><p className="eyebrow">翻译失去的，银条留下</p>
         <section className="magic"><h2>魔法效果</h2><p>{bar.magic}</p></section>
+        {bar.usageScenario?.trim() && <section className="usage-scenario"><h3>使用场景</h3><p>{bar.usageScenario}</p></section>}
       </div><KanshanPortrait variant="magic" />
     </div>
     <section className="reveal meanings"><div className="section-heading"><h2>丢失的意义</h2><span>翻译之间的余韵</span></div>

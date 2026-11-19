@@ -30,7 +30,7 @@ test('retained/gap 一致、可选部分保留，四层及索引 3 有效', () =
   assert.equal(analysisSchema.safeParse({...four,lost:[...four.lost,analysis.lost[0]]}).success,false)
 })
 
-test('候选新增字段必填、逐个过滤，内部结果保留但前端结果不含',async t=>{
+test('候选场景必填、逐个过滤，只把选中场景传给前端',async t=>{
   for(const key of ['who_needs_it']) {
     const { [key]: omitted,...missing }=magic.candidates[0]
     for(const bad of [missing,{...magic.candidates[0],[key]:' '}])
@@ -39,9 +39,22 @@ test('候选新增字段必填、逐个过滤，内部结果保留但前端结�
   await fixture(t,[analysis,magic],async()=>{
     const output=await run()
     assert.equal(output.magic.candidates[output.magic.selected].who_needs_it,details.who_needs_it)
+    assert.equal(output.result.usageScenario,details.who_needs_it)
     assert.doesNotMatch(JSON.stringify(output.result),/who_needs_it|mirror|cost/)
     assert.ok(!('mirror' in output.magic.candidates[output.magic.selected]))
   })
+})
+test('使用场景跟随过滤后的最终候选，旧数据可缺省且不补造',async t=>{
+  const valid = {...magic.candidates[1],who_needs_it:'例如，整理书架时给新书腾出空位'}
+  const choices = {...magic,selected:0,candidates:[{...magic.candidates[0],magic:'掌心浮现光'},valid]}
+  await fixture(t,[analysis,choices],async()=>{
+    const output=await run()
+    assert.equal(output.filtering.selectedOriginalIndex,1)
+    assert.equal(output.result.usageScenario,valid.who_needs_it)
+    assert.equal(output.result.magic,valid.magic)
+  })
+  assert.ok(!('usageScenario' in generationSchema.parse({...analysis,...effect})))
+  assert.equal(analysisSchema.safeParse({...analysis,usageScenario:'不属于第一轮'}).success,false)
 })
 test('旧数据缺失选层字段或使用单索引均可读，新数据保留数组和最终选中层', () => {
   const { chosen_lost, ...old } = analysis

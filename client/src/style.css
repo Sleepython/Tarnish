@@ -222,6 +222,9 @@ option { background: #24272e; color: #eeece7; }
 .spell-card h2 { font-size: .86rem; font-family: system-ui,sans-serif; font-weight: 500; color: #d9c299; margin-bottom: .5rem; }
 .spell-card .magic > p { font: 500 clamp(1.15rem,2vw,1.5rem)/1.8 "Noto Serif SC",serif; color: #f0d7a5; margin-bottom: 1rem; }
 .spell-card h3 { font: 500 .75rem/1.5 system-ui,sans-serif; color: #b3bac7; margin: 0; white-space: nowrap; }
+.usage-scenario { margin-top: .8rem; padding-top: .9rem; border-top: 1px solid #b3bac730; }
+.spell-card .usage-scenario h3 { font-size: .88rem; }
+.usage-scenario p { margin: .35rem 0 0; color: #c8cdd6; font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
 .spell-card .kanshan-magic, .spell-card .kanshan-magic[data-props="true"] { float: none; width: 144px; height: 144px; margin: 0; }
 .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
 h2 { font-size: 1.45rem; font-weight: 500; }
