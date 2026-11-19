@@ -1,218 +1,5 @@
 [
   {
-    "front": "serendipity",
-    "back": "不期而遇的美好",
-    "lost": [
-      {
-        "meaning": "丢失了“意外发现”的机缘性：原词核心是“在寻找别的东西时，偶然碰上并发现有价值之物”的运气与巧遇，译为“美好”只留下结果的价值判断，丢掉了“偶然撞见”的过程。",
-        "cite": [
-          "-2516832653288267815"
-        ]
-      },
-      {
-        "meaning": "丢失了“敏锐的发现能力”这一层：造词本义包含主体对偶然线索的察觉与珍视，译词只剩客体之美，主动发现的一面被抹去。",
-        "cite": []
-      },
-      {
-        "meaning": "丢失了“可遇不可求”的宿命感与不可复制性：原词暗示事件无法计划、无法复现，译成“美好”后容易被当作普通形容词，失掉稀有性与偶发性。",
-        "cite": [
-          "-8811209287312158113"
-        ]
-      }
-    ],
-    "magic": "用后当次搜索必然在寻找目标之外，额外撞见一条原本找不到的高价值信息，并自动标记其价值。",
-    "cost": "你无法指定这条意外收获的内容与领域，且当次找目标的效率会略微下降。",
-    "answer": "@风吹半部春秋 提到，“serendipity”是自己偶然读到、随即查朗文英英词典的生词，说明它本身就是一个“靠偶然遇到才认识”的词，这个词的日常使用场景也多半是偶然撞见某物、某事。@核桃英语WalnutEnglish 提到，有些单词“只是看着，都能引发人们心中特殊的情感共鸣”，小众英文词的美感常不在字面，而在它带出的情境。以此译作“不期而遇的美好”，好处是中文读者一眼能懂，四字结构也贴合它的文艺气质；代价是原文最要紧的“机缘”被削平了：词根层面的“意外发现珍贵之物”是过程性的，而“美好”是结果性的，读者只看到收获，看不到那份碰巧。再者，原词还含着发现者的敏锐与惊喜，译成一个偏静态的名词短语后，主动性消失，只剩一个被形容的对象。此外，这个词不可计划、不可复制的稀有意味也一并淡去，容易被误当成泛指“美好的事物”。因此，这个译法适合标题、文案和口语转述，若要保留词义层次，宜补上“偶遇”“机缘”“意外发现”等限定说明。\n\n本条银条的魔法效果是：用后当次搜索必然在寻找目标之外，额外撞见一条原本找不到的高价值信息，并自动标记其价值。",
-    "confidence": "low",
-    "frontLang": "en",
-    "backLang": "zh",
-    "citations": [
-      {
-        "id": "-2516832653288267815",
-        "author": "风吹半部春秋",
-        "question": "说出一个你最喜欢的英文单词? - 知乎",
-        "url": "https://www.zhihu.com/question/292429378/answer/1955068485009932325?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Answer",
-        "votes": 161,
-        "excerpt": "一次偶然的机会，在某一篇文章里读到“serendipity”这个不认识的单词，立刻请教了朗文英英词典（LDOCE），词典老师给出了这个单词的英文释义，引用原文如下：\nWhen interesting ",
-        "voteUpCount": 161,
-        "keywords": [
-          "serendipity"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "-7505408532225399312",
-        "author": "英语猫",
-        "question": "文艺优美的英文词汇有哪些? - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/2098009358420522694?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 24,
-        "excerpt": "97个：\n1. Velleity\n原义：A mere wish or inclination that lacks the motivation or intention to act on it. ",
-        "voteUpCount": 24,
-        "keywords": [
-          "serendipity"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "-8811209287312158113",
-        "author": "核桃英语WalnutEnglish",
-        "question": "意境绝美的小众英文单词,第五个你绝对没听过! - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/515253524?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 54,
-        "excerpt": "有一些单词，只是看着，都能引发人们心中特殊的情感共鸣。\n一个单词不仅仅是几个字母的随机排列：它们能构成句子、形成段落、被编撰成书和故事，成为人类的精神寄托。\n今天，核桃就给大家介绍一些意境绝美的英文单",
-        "voteUpCount": 54,
-        "keywords": [
-          "serendipity"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "1980505618019549366",
-        "author": "英语主播皮卡丘",
-        "question": "盘点10个世界上最美的英语单词,你认识几个? - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/103895910?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 604,
-        "excerpt": "无论是汉字还是英文，只要是美丽的语言都会让人着迷。今天皮卡丘就来跟大家分享一下世界上最美的10个单词，而且大部分都是很冷门的。\n01、Ethereal[i'θiəriəl]\nEthereal翻译为极其",
-        "voteUpCount": 604,
-        "keywords": [
-          "serendipity"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "3030884432828635337",
-        "author": "学英语那点事",
-        "question": "一本英语书+一个词典网站,拉开你和大部分人的英语水平差距 - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/423920247?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 116,
-        "excerpt": "据说，1770年，英国航海家 James Cook 第一次在澳洲昆士兰看到了一种肚子上有大袋子的动物，双脚跳跃着从近前的树丛中穿过。\n他激动地向当地土著比划着询问这种神奇动物的名字，土著回答道：\nKa",
-        "voteUpCount": 116,
-        "keywords": [
-          "serendipity"
-        ],
-        "source": "zhihu_search"
-      }
-    ],
-    "id": "b4a99874-ee05-4900-b33d-0805d745d906",
-    "endorse": 0,
-    "challenge": 0,
-    "notes": [],
-    "createdAt": "2026-11-17T05:02:19.486Z"
-  },
-  {
-    "front": "气",
-    "back": "qi",
-    "lost": [
-      {
-        "meaning": "翻译成 qi 后，原词作为“世界本源、万物由之产生又复归”的哲学范畴义被抽空，只剩一个音译标签，读者无法从词形本身读出气论宇宙观。",
-        "cite": [
-          "-4925009544865992093"
-        ]
-      },
-      {
-        "meaning": "翻译成 qi 后，气与阴阳、天气地气相连的动态关系结构丢失，音译词无法提示“气”在节气与阴阳体系中的运转位置。",
-        "cite": [
-          "8379792167510183358"
-        ]
-      },
-      {
-        "meaning": "翻译成 qi 后，中文单字简洁多义、可随语境伸缩的术语弹性丢失，读者须依赖额外释义才能接近原词。",
-        "cite": [
-          "2053402781668989962"
-        ]
-      }
-    ],
-    "magic": "念出“qi”时，听者掌心浮起一团无色暖雾，能感到万物生灭的呼吸，却看不见它的来路与归处。",
-    "cost": "施术者每用一次，便失去一段关于“气”如何与阴阳、节气相连的记忆，需靠旁人补注才能复原。",
-    "answer": "把“气”译成最常用的 qi，是音译保留术语身份的选择，但代价是意义被剥离成空壳。@爱做九个梦的生熺 提到，“气”可被理解为“精神状态、能量、万物的本源与归宿”，译成 qi 后，这层世界本源的哲学范畴义不再由词本身承载，只剩一个需要注释的标签。@夏东燊3944 提到，“气”与“阴阳”同属中国哲学宇宙观最基本概念，是“根源性的、物质性的元素”；译成 qi 后，气与阴阳、天气地气之间的动态关系结构也随之隐去，读者难以从词形读出它在节气体系中的运转位置。《网文和短剧翻译 | “风神”、“兴观群怨”、“浩然之气”怎么翻译?》一文提到，术语多义常需音译辅以释义，甚至加上意译“Vital Force”；译成 qi 后，中文单字简洁多义、随语境伸缩的术语弹性丢失，必须靠额外文字补足。于是银条封存的不是词，而是一团被抽走经络的暖雾。\n\n本条银条的魔法效果是：念出“qi”时，听者掌心浮起一团无色暖雾，能感到万物生灭的呼吸，却看不见它的来路与归处。",
-    "confidence": "high",
-    "provider": "deepseek-flash",
-    "frontLang": "zh",
-    "backLang": "en",
-    "citations": [
-      {
-        "id": "-4925009544865992093",
-        "author": "爱做九个梦的生熺",
-        "question": "中西哲学中“气”的不同理解 - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/654756511?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 0,
-        "excerpt": "在中国哲学史和西方哲学史中，都提出了“气”的概念。同样是“气”，在英文中的翻译完全是不一样的。一个是“Chi”，一个是“Air”。这说明中国人和西方人所理解的“气”是不一样的，我们有必要来探究一下。\n",
-        "voteUpCount": 0,
-        "keywords": [
-          "气"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "290355864842927733",
-        "author": "鱼得筌",
-        "question": "如何用英文翻译剑宗与气宗? - 知乎",
-        "url": "https://www.zhihu.com/question/452060687/answer/1825639546?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Answer",
-        "votes": 5,
-        "excerpt": "就翻译成Jian Zong和Chi Zong。\n基于中国文化背景的东西，为了让老外更好理解，非要往外文的壳子里套，最终的结果是中国的东西没有很好地表现出来，老外也没法理解到位。整个一四不像。\n之前听人",
-        "voteUpCount": 5,
-        "keywords": [
-          "气"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "8379792167510183358",
-        "author": "夏东燊3944",
-        "question": "怎样理解中国传统哲学中的“气”和“阴阳” - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/354824765?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 11,
-        "excerpt": "二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”，“阴气、阳气”，中国传统哲学中的“气”和“阴阳”该怎么理解？\n气与阴阳\n记者：二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”",
-        "voteUpCount": 11,
-        "keywords": [
-          "气"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "6524448063798627960",
-        "author": "ETEC",
-        "question": "有哪些中文非常难以表述的英文单词? - 知乎",
-        "url": "https://www.zhihu.com/question/453893305/answer/2093180914784385010?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Answer",
-        "votes": 5,
-        "excerpt": "te / destiny / luck 都只能覆盖局部。fate偏宿命（负面被动），luck只是运气，缺少那种“偶然相遇、自有来由”的微妙感。\n2. 江湖：脱离官方秩序的民间社会场域，包含人情、道义、",
-        "voteUpCount": 5,
-        "keywords": [
-          "气"
-        ],
-        "source": "zhihu_search"
-      },
-      {
-        "id": "2053402781668989962",
-        "author": "昆仲科技 CCJK",
-        "question": "网文和短剧翻译 | “风神”、 “兴观群怨”、“浩然之气”怎么翻译? - 知乎",
-        "url": "https://zhuanlan.zhihu.com/p/695452502?utm_medium=openapi_platform&utm_source=b38f6831b176",
-        "type": "Article",
-        "votes": 1,
-        "excerpt": "采用音译并辅以释义，必要时也会进行意译，以尽可能准确地传达原文的内涵和意义。艾恺举例说明：“比如‘气’字的音译为‘Qi’，除了释义外，还加上了意译‘Vital Force（生命的力量）’。”\n翻译中的",
-        "voteUpCount": 1,
-        "keywords": [
-          "气"
-        ],
-        "source": "zhihu_search"
-      }
-    ],
-    "id": "227eff68-ae3e-41de-8dc4-ad7dfc717987",
-    "endorse": 0,
-    "challenge": 0,
-    "notes": [],
-    "createdAt": "2026-11-18T03:41:30.866Z"
-  },
-  {
     "front": "追溯",
     "back": "trace back to",
     "lost": [
@@ -536,5 +323,1348 @@
     "endorse": 0,
     "challenge": 0,
     "notes": []
+  },
+  {
+    "front": "囫囵吞枣",
+    "back": "to swallow dates whole",
+    "lost": [
+      {
+        "meaning": "译成 to swallow dates whole 后，丢失了「囫囵」所带的「完整、整个儿、不加分解」这一层对物体形态的强调：英文的 whole 只说明没切开，却不再有原词那种把枣当作一个不可拆的整体、连皮带核囫囵咽下的具体画面。",
+        "cite": [
+          "-1701236857525591109"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "译成 to swallow dates whole 后，丢失了典故里「只吞不嚼以避损齿」的笨拙算计：原词背后有一个呆弟子为兼顾益脾与护齿而想出的荒唐办法，译文只剩下吞枣的动作，读不出这层自作聪明的滑稽。",
+        "cite": [
+          "-4746804646154576051",
+          "2376488611994794889"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "译成 to swallow dates whole 后，丢失了原词由具体吃枣动作引申为「读书做事不加辨析、笼统含混」的比喻义：译文更像描述一种吃法，读者不易直接联想到对学问或事务囫囵处理、不求甚解的批评。",
+        "cite": [
+          "-1701236857525591109"
+        ],
+        "tangibility": "mid"
+      }
+    ],
+    "chosen_lost": 0,
+    "magic": "贴在喉咙上，吞药丸不必咬碎",
+    "cost": "吞后三天尝不出味道",
+    "answer": "「囫囵吞枣」字面是把枣整个吞下去，不咀嚼、不分辨滋味；《1000个常见成语(951~955) - 知乎》一文提到释义为「把枣整个吞下去，不加咀嚼，不分辨滋味」，并说明「囫囵」意为「完整的、整个的」。@佩辰的麦芒 提到《湛渊静语》的寓言：客人说梨益齿而损脾、枣益脾而损齿，呆弟子便想「食枣则吞而不嚼，不能伤我之齿」，旁人笑他「囫囵吞却一个枣也」。@平平静静哒 提到同一故事里「吃枣的时候只管整个儿吞下去，而不咀嚼」，众人因此绝倒。译成 to swallow dates whole，动作和对象都还在，但「囫囵」对完整形态的强调被 whole 弱化，呆弟子那套只吞不嚼的笨拙算计也读不出来，原词由吃枣引申为读书做事不求甚解的比喻义同样变得隐晦。\n\n本条银条的魔法效果是：贴在喉咙上，吞药丸不必咬碎",
+    "confidence": "mid",
+    "id": "4309dca1-9fc6-44c0-a5af-aeb58bf4afa1",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "-1701236857525591109",
+        "author": "西瓜",
+        "question": "1000个常见成语(951~955) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/719137923?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "效颦，现在反而越来越尴尬。\n「东施效颦」强调模仿别人要量力而行，盲目效仿只会弄巧成拙。\n953.囫囵吞枣\n释义：把枣整个吞下去，不加咀嚼，不分辨滋味。\n比喻做事不加思考，笼统含混。\n「囫囵」意为「完整",
+        "voteUpCount": 0,
+        "keywords": [
+          "囫囵吞枣"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-4746804646154576051",
+        "author": "佩辰的麦芒",
+        "question": "古代寓言(17) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/404514121?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "囫囵吞枣《湛渊静语》\n客有曰：“梨益齿而损脾，枣益脾而损齿。”\n一呆弟子思久之，曰：“我食梨则嚼而不咽,不能伤我之脾；我食枣则吞而不嚼，不能伤我之齿。”\n狎者曰：“你真是囫囵吞却一个枣也。”遂绝倒。\n",
+        "voteUpCount": 2,
+        "keywords": [
+          "囫囵吞枣"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "2376488611994794889",
+        "author": "平平静静哒",
+        "question": "囫囵吞枣 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/140145809?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "囫囵吞枣\n 元.白珽《湛渊静语》\n【原文】\n客有曰：\"梨益齿而损脾，枣益脾而损齿。\"\n一呆弟子思久之，曰：\"我食梨则嚼而不咽，不能伤我之脾；我食枣则吞而不嚼,不能伤我之齿。”\n狎者曰：“你真是混沦（囫",
+        "voteUpCount": 0,
+        "keywords": [
+          "囫囵吞枣"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1966652528051426036",
+        "author": "平平静静哒",
+        "question": "囫囵吞枣 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/140141769?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "我如果吃梨子，就只嚼不咽，那就不会伤害我的脾脏了；我如果吃枣子，就把枣整个儿吞咽下去，不咀嚼它（囫囵吞枣）那就不会伤害我的牙齿，这样就既不伤牙，也不伤脾了。”\n一个喜欢开玩笑的人打趣地说：“吃梨只嚼不",
+        "voteUpCount": 0,
+        "keywords": [
+          "囫囵吞枣"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1390260727643062071",
+        "author": "毛绒绒",
+        "question": "如果有人一直吃饭然后吐掉,只享受味道会怎么样? - 知乎",
+        "url": "https://www.zhihu.com/question/439789300/answer/1688942071?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "这让我想到了成语囫囵吞枣的典故：\n元・白珽《湛渊静语》：“客有曰：“梨益齿而损脾，枣益脾而损齿。一呆弟子思久之，曰：“我食梨则嚼而不咽，不能伤我之脾我食枣则吞而不嚼，不能伤我之齿。”狎者曰：“你真是囫",
+        "voteUpCount": 0,
+        "keywords": [
+          "囫囵吞枣"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-18T09:45:09.958Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "撒娇",
+    "back": "act cute",
+    "lost": [
+      {
+        "meaning": "译成 act cute 后，丢掉了“撒娇”里“有所依恃而故意使小性子、求对方迁就”的关系性：它默认听者会宠着、让着，不是单纯展示可爱。",
+        "cite": [
+          "2435006510394257756"
+        ]
+      },
+      {
+        "meaning": "译成 act cute 后，丢掉了原词字面“撒”所带的主动放出、铺展开来的动作感，以及“娇”所指的柔媚娇气，只剩一个笼统的“表现得可爱”。",
+        "cite": [
+          "2091779655745205638"
+        ]
+      },
+      {
+        "meaning": "译成 act cute 后，丢掉了中文里这个词在亲近关系中半真半假的讨要意味，旁观者看来甚至可能觉得做作，而不只是可爱。",
+        "cite": [
+          "2435006510394257756"
+        ]
+      }
+    ],
+    "magic": "念动银条，听者会不自觉放软声调，像被亲近的人轻轻扯住衣袖般让步。",
+    "cost": "每次生效，施术者会短暂失去对谁都可以撒娇的分寸感。",
+    "answer": "“撒娇”译成 act cute，最贴近日常英语里对这类举动的概括，但它把中文词里的关系与动作都磨平了。@夸克圣代 提到，英语里撒娇可归入 flirt，旁观者视角常用 be cute，撒娇者视角则说 I want to be spoiled；这说明英语表达总要先选定一个立场，而“撒娇”本身同时含着“我故意使小性子”和“你得宠我”这两面。译成 act cute 后，这层“有所依恃、求对方迁就”的关系性就丢了。\n\n其次，原词字面有“撒”的放出、铺展和“娇”的柔媚娇气，是一个带动作感的复合词；act cute 只留下“表现得可爱”这个结果，动作的主动性与娇态的质地都不见了。@飛行艇 提到，机器常把“小猫在地上撒娇”译成 acting coquettishly，并认为应是 cute and adorable，可见“可爱”只是外壳，真正难译的是那种半真半假的讨要。\n\n再者，中文里这个词在亲近关系中常带做作、赖着对方的意味，旁观者甚至会觉得肉麻；act cute 却把它收束为一种可被旁观的中性评价。银条便从丢失的“撒”字取象：让听者像被扯住衣袖一样放软声调、不自觉让步。代价是施术者一时失去对谁都能撒娇的分寸感。\n\n本条银条的魔法效果是：念动银条，听者会不自觉放软声调，像被亲近的人轻轻扯住衣袖般让步。",
+    "confidence": "mid",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "2091779655745205638",
+        "author": "飛行艇",
+        "question": "当你需要用AI翻译大量资料,怎么选一个靠谱的模型? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2081332144476107209?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "。\n测试用例2：文化表达\n中文里有很多文化特定表达，AI经常翻译偏。\n比如这句话：\n “小猫在地上撒娇。”\n“撒娇”是什么意思？是”可爱”还是”调情”？\nAI翻译成”The kitten is act",
+        "voteUpCount": 0,
+        "keywords": [
+          "撒娇"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "2435006510394257756",
+        "author": "夸克圣代",
+        "question": "为什么东亚语言体系中会有“撒娇”这个词?而在其他语言中难找到同义? - 知乎",
+        "url": "https://www.zhihu.com/question/423115205/answer/1503114819?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 203,
+        "excerpt": "在英语里，撒娇属于一种flirt。\n英语更倾向于用do/have/take这种万能动词+名词，或者be+形容词表示动作。大多数撒娇的情况，站在旁观者视角可以用be cute来表达，站在撒娇的人的视角可",
+        "voteUpCount": 203,
+        "keywords": [
+          "撒娇"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "8938057105663252925",
+        "author": "英语主播皮卡丘",
+        "question": "“撒娇”用英语怎么说? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/406540763?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 17,
+        "excerpt": "01、“撒娇”英语怎么说？\n正确表达：pout prettily /paʊt/\n“撒娇”的一个常见表现是边撅嘴巴边说话，pout就是“撅嘴”的意思，后面用prettily“可爱地”修饰，就可以引申为“",
+        "voteUpCount": 17,
+        "keywords": [
+          "撒娇"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7679665075423110740",
+        "author": "英语主播皮卡丘",
+        "question": "“撒娇”有没有对应的英文翻译? - 知乎",
+        "url": "https://www.zhihu.com/question/57242539/answer/249720444?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 7,
+        "excerpt": "厉害了我的姐，撒娇对应的单词我不会，但是我想到可以代替的英文短语或者句子。希望大家知道，不同的表达用语不同的撒娇场合，千万不要乱用，否则会出\"大事滴\"!下面这些给你参考吧：\n1、act like a ",
+        "voteUpCount": 7,
+        "keywords": [
+          "撒娇"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-4364718419895842042",
+        "author": "CSOFT华也国际",
+        "question": "不同语言都有哪些该语言独有概念的词汇? - 知乎",
+        "url": "https://www.zhihu.com/question/39271198/answer/972550351?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 8,
+        "excerpt": "Estrenar – To wear or use something for the first time.第一次穿或使用东西。\nFriolero – A person who is especia",
+        "voteUpCount": 8,
+        "keywords": [
+          "撒娇"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "id": "4bb44fc9-024c-4fc0-be3f-1be19b2aef22",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-18T08:21:05.422Z"
+  },
+  {
+    "front": "雾霭",
+    "back": "mist",
+    "lost": [
+      {
+        "meaning": "译成 mist 后，丢掉了“霭”字所带的“云气聚集、天色将暮”的时间与氛围层次；mist 只指水汽造成的薄雾，不再暗示黄昏或烟气弥漫的昏蒙感。",
+        "cite": [
+          "4408557108859622276"
+        ]
+      },
+      {
+        "meaning": "译成 mist 后，丢掉了中文“雾霭”常与暮色、 twilight 相连的文学联想；mist 本身不携带“日夜交辉之际”的光线意味。",
+        "cite": [
+          "-2924502235402190541"
+        ]
+      },
+      {
+        "meaning": "译成 mist 后，丢掉了“霭”从雨部、与云气相关的字形意象，mist 只保留视觉上的模糊，不再有“云气低垂”的具体画面。",
+        "cite": []
+      }
+    ],
+    "magic": "在掌心凝出一团低垂不散的凉云气，贴近额头能让人立刻感到黄昏将至。",
+    "cost": "云气散尽时，使用者会短暂失去对时间早晚的判断。",
+    "answer": "把“雾霭”译成 mist，最直接的损失是“霭”字自带的时间与氛围。mist 在英语里就是水汽造成的薄雾，干净、中性；而“雾霭”在中文里常与暮色、烟气、昏蒙的光线连在一起。@格林 在讨论梁宗岱译 twilight 时提到“雾霭是哪里来的啊喂，不是twilight吗”，这正说明“雾霭”在汉语读者心里并不只是气象词，它带着“天色将晚、光气混茫”的联想。另有一位答主为梁译辩护，提到 twilight 可涉及“full night and sunrise”之间的光，而“暮靄”能承接这种昏蒙感。可见“雾霭”一旦落到 mist，就丢掉了那层“暮”的时间指向。再者，“霭”从雨部，字形里有云气低垂的画面，mist 只留下“看不清”的视觉结果，不再有云气聚拢的具体意象。银条要刻下的，正是这团低垂的凉云气：它不制造雾，只让人在掌心感到黄昏将至的湿凉。\n\n本条银条的魔法效果是：在掌心凝出一团低垂不散的凉云气，贴近额头能让人立刻感到黄昏将至。",
+    "confidence": "low",
+    "provider": "deepseek-flash",
+    "frontLang": "zh",
+    "backLang": "en",
+    "citations": [
+      {
+        "id": "4408557108859622276",
+        "author": "格林",
+        "question": "有哪些让人忍俊不禁的翻译错误? - 知乎",
+        "url": "https://www.zhihu.com/question/27717361/answer/2681935183?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 51,
+        "excerpt": "such day\n我译：在我的身上，你可见那日夜交辉。\n梁译：在我身上你或许会看见暮霭，\n啊？啊？雾霭是哪里来的啊喂，不是twilight吗！？\ntwilight，twi-(‘two’) + ligh",
+        "voteUpCount": 51,
+        "keywords": [
+          "雾霭"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-2924502235402190541",
+        "author": "知乎用户MZHVqY",
+        "question": "莎士比亞十四行詩第七十三 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/574457386?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "一個「或許」，確實可以商榷。但「twilight」譯成「暮靄」是沒有太大問題的。格林說：\n啊？啊？雾霭是哪里来的啊喂，不是twilight吗！？\ntwilight，twi-(‘two’) + ligh",
+        "voteUpCount": 1,
+        "keywords": [
+          "雾霭"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "5461676620234956030",
+        "author": "品妙趣",
+        "question": "飞鸟集破案大揭秘,第94首新译:雾遮太阳 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/713946436?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "esire. \nIt hides the sun for whom she cries. \n译：\n雾霭\n好像大地的欲望。\n它遮挡掩藏大地她呼求的太阳。\n♬ 韵律：like，desire+hides，c",
+        "voteUpCount": 0,
+        "keywords": [
+          "雾霭"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "4039938042215118478",
+        "author": "文尼史东",
+        "question": "2022-03-14 H-U-F - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/480994345?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 24,
+        "excerpt": "er, especially caused by hot weather (尤指热天引起的)薄雾，雾霭\na heat haze\nn. air containing sth. that makes it",
+        "voteUpCount": 24,
+        "keywords": [
+          "雾霭"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7118528626845882768",
+        "author": "格林",
+        "question": "对梁宗岱译Sonnet 73 的批评 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/565518107?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 6,
+        "excerpt": "在一起了，实在让人摸不着头脑，可能是他偏爱再创作吧。\n4、line5的twilight，梁换成了“雾霭”。按理说雾这种东西是常见于冬春的清晨的——「冬春」的「清晨」，这和原文中「秋天」的「黄昏」是一点",
+        "voteUpCount": 6,
+        "keywords": [
+          "雾霭"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "id": "27f27e86-502b-4edd-9197-9cdc64654a71",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-18T08:09:34.060Z"
+  },
+  {
+    "front": "ditto",
+    "back": "同上",
+    "lost": [
+      {
+        "meaning": "从拉丁语 dictus（已经说过）而来的词源痕迹：ditto 是“已经说过的话”的回声，说话者刻意不重复原句，只指向它。译成“同上”只保留了“内容相同”的结论，丢掉了“我听见了你说的那句话，我把它接住、不复述”的动作与关系。",
+        "cite": [
+          "8684782544835278846"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "《人鬼情未了》中以 ditto 回应“我爱你”所带的亲密、含蓄而专属的语气：用一个不直说“爱”字的词来应答爱语，含着不愿把爱说破的温柔与默契。译成“同上”是公文式、冷淡的对照标记，完全无法承载这种恋人之间的语气。",
+        "cite": [
+          "8684782544835278846",
+          "7059581580708066117"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "“我也是”这种非正式、口语化的应答语气，用于快速与他人共享同一观点、感受或经历。译成“同上”是书面、格式化的标记，缺少口语应答的随和感。",
+        "cite": [
+          "8684782544835278846"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": [
+      0,
+      1
+    ],
+    "selected_lost": 1,
+    "magic": "银条压在一封未寄的情书上，收信人读到不署名的温柔回应",
+    "cost": "寄件人咽回一句表白",
+    "answer": "@罗一蝶Inno 提到，ditto 来自拉丁语 dictus，意为“已经说过”，现代英语中常表示“同上”“我也是”“重复”，是非正式的应答方式；《人鬼情未了》里男主角被问“你爱我吗”时总以 Ditto 回应，使之成为经典台词。@知乎用户obj3K1 提到，ditto 原意是同上，引申为“我也是”，在电影中只能用于回答对爱人所述的话表示同意，因而被赋予专属于爱人的美好寓意。《周末外刊精读 | Day22 顶尖收入女性的另类成功法则》一文提到，外刊中“Ditto for the notion that self-doubt holds you back”被译为“同样，自我怀疑会阻碍你的发展”，可见 ditto 也用于承接并认同前文观点。译成“同上”只保留了“内容与上文相同”这一层结论，却丢掉了 ditto 作为“已经说过的话”的回声、对刚说出口之语的应答动作，以及恋人对答中含蓄而专属的语气；“同上”是表格套语，无法承载这些意味。\n\n本条银条的魔法效果是：银条压在一封未寄的情书上，收信人读到不署名的温柔回应",
+    "confidence": "mid",
+    "id": "8d5a08c6-6c22-4a04-aa0b-735024b033a8",
+    "frontLang": "en",
+    "backLang": "zh",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "8684782544835278846",
+        "author": "罗一蝶Inno",
+        "question": "英语口语|Ditto 一个很有意思的词 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/1936449323782091123?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 5,
+        "excerpt": "st）。男主角 Sam （Patrick Swayze 饰）在被问到“你爱我吗？”时，总是用“Ditto”来回应，这个词也因此成了这部电影的经典台词。此外，在《精灵宝可梦》(Pokémon)中，有一只",
+        "voteUpCount": 5,
+        "keywords": [
+          "ditto"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "7059581580708066117",
+        "author": "知乎用户obj3K1",
+        "question": "有哪些让你心里一动的单词? - 知乎",
+        "url": "https://www.zhihu.com/question/266147523/answer/499259089?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 3419,
+        "excerpt": "Ditto\n原意是同上，引申为“我也是”.\n忘了是在哪里看到的了，一个电影的截图，男主对女主说：I love you”，女主回了一句：“Ditto”，ditto只能用于回答对爱人所述的话表示同意。\n当",
+        "voteUpCount": 3419,
+        "keywords": [
+          "ditto"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-177856588483292038",
+        "author": "Coco读书吧",
+        "question": "周末外刊精读 | Day22 顶尖收入女性的另类成功法则 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2044406203057452292?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "ly if you belong to an underrepresented group. Ditto for the notion that self-doubt holds you back.\n",
+        "voteUpCount": 0,
+        "keywords": [
+          "ditto"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-9189853155067354827",
+        "author": "沪江",
+        "question": "和外国人聊天有哪些常用的简化英语?比如 you 写成 u ? - 知乎",
+        "url": "https://www.zhihu.com/question/50670030/answer/132824558?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 11303,
+        "excerpt": "出现在网络聊天时候，它们中很多在正式场合下是不太适用的。\n感谢网友提醒，amigo、ciao、ditto等这些是单词，不是缩写语，只是在网络聊天中经常出现，一起列了出来。\n此外，对同一个缩写可能会有不",
+        "voteUpCount": 11303,
+        "keywords": [
+          "ditto"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-1748420620435463540",
+        "author": "adamlam",
+        "question": "地道英语句典A-Z #271-280 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/37910036?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 4,
+        "excerpt": "*自从新的(总裁)1(上任)2后约翰成为({设计}3a/{实行}3b)去(清除/ditto)4(上一朝代)5(亲信)6的(员工净化行动)7的(受害者)8: After the new CEO1 (ca",
+        "voteUpCount": 4,
+        "keywords": [
+          "ditto"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-19T06:57:56.012Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "行至水穷处",
+    "back": "Walk to where the water ends",
+    "lost": [
+      {
+        "meaning": "“行至”是兴致所至、信步而往的独行，是“兴来每独往”的随兴之行，不是有目的地的走向；译成 walk to 只剩下“走向某处”的普通动作，丢了独往、无期、随兴的意态。",
+        "cite": [
+          "-9100421269918021308",
+          "5539049174449633629"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "“水穷处”是水流穷尽、似乎再无路可走的尽头，是“穷”字所含的尽头意象；译成 where the water ends 只说水在此终止，丢了“穷”字那种山穷水尽、无路可走的困绝感。",
+        "cite": [
+          "-9100421269918021308",
+          "-2230795808862585697"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "“行至水穷处”暗含“不要害怕眼前困难、绝处逢生”的转折预示，是与“坐看云起时”相承的柳暗花明之喻；译成 walk to where the water ends 只是描述性动作，丢了这一层比喻与人生感。",
+        "cite": [
+          "-2230795808862585697"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": [
+      1,
+      0
+    ],
+    "selected_lost": 0,
+    "magic": "持银条随意前行，途中所遇岔路皆不致走错",
+    "cost": "施法者丢掉此行原本的目的",
+    "answer": "“行至水穷处”出自王维《终南别业》，@香瓜仔儿 提到它是“山间信步闲走，不知不觉中，已到了溪水尽头，似乎再无路可走”，并指出“穷：尽头”。译作 walk to where the water ends，首先丢掉了“穷”字所含的困绝意象——水流穷尽、似乎无路可走的尽头感，只剩水在此终止的平淡描述。其次丢掉了“行”的意态：《终南别业》中“兴来每独往”，@邮箱之梦 译作“兴致来了就独自出游”，可见此行是随兴、独往、无期的信步，而非有目的的走向。至于“绝处逢生、柳暗花明”的比喻，@墨彬 提到“比喻不要害怕眼前困难……可能就会发现另一种美好”，但这层寓意由整联语境生发，译文在特定语境下也可引申，故不作独有义。\n\n本条银条的魔法效果是：持银条随意前行，途中所遇岔路皆不致走错",
+    "confidence": "mid",
+    "id": "75f2d058-6753-46dd-83aa-506cd3f17810",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-2230795808862585697",
+        "author": "墨彬",
+        "question": "有哪些一听就很美的中华好诗句? - 知乎",
+        "url": "https://www.zhihu.com/question/631475831/answer/3367564781?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "行到水穷处，\n坐看云起时。\n——唐 · 王维《终南别业》\n译文：\n走到了水的尽头，却看到了上升的云雾。\n比喻不要害怕眼前困难，当你抓住了机遇，可能就会发现另一种美好。\n没有山穷水尽，哪来柳暗花明。\n没",
+        "voteUpCount": 0,
+        "keywords": [
+          "行至水穷处"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "5539049174449633629",
+        "author": "邮箱之梦",
+        "question": "「行到水穷处,坐看云起时」这句诗,如何指导你的生活与选择? - 知乎",
+        "url": "https://www.zhihu.com/question/2065049806804988846/answer/2065220286186776092?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 2,
+        "excerpt": "终南别业\n 唐·王维 \n 中岁颇好道，\n 晚家南山陲。\n 兴来每独往，\n 胜事空自知。\n 行到水穷处，\n 坐看云起时。\n 偶然值林叟，\n 谈笑无还期。\n译文‌：中年后喜好佛道之理，晚年在终南山脚下安家",
+        "voteUpCount": 2,
+        "keywords": [
+          "行至水穷处"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-282012248210791669",
+        "author": "JYL玉林",
+        "question": "在你心中哪段诗句充满了遗憾? - 知乎",
+        "url": "https://www.zhihu.com/question/629406455/answer/3317043830?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 2,
+        "excerpt": "行到水穷处，坐看云起时。——王维《终南别业》\n译文：走到水流穷尽的地方，就坐下来看云彩升腾。",
+        "voteUpCount": 2,
+        "keywords": [
+          "行至水穷处"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-9100421269918021308",
+        "author": "香瓜仔儿",
+        "question": "你怎样看王维的这句“行至水穷处,坐看云起时”呢? - 知乎",
+        "url": "https://www.zhihu.com/question/624231086/answer/3238362945?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "“行到水穷处，坐看云起时”\n表达的情感是心情悠闲到极点。意思是：间或走到水的尽头去寻求源流，间或坐看上升的云雾千变万化。穷：尽头。\n该句出自唐代王维的《终南别业》。山间信步闲走，不知不觉中，已到了溪水",
+        "voteUpCount": 0,
+        "keywords": [
+          "行至水穷处"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-6945619682888109999",
+        "author": "云上一凡",
+        "question": "行到水穷处,坐看云起时。 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/399907143?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "{今日份鉴赏}\n【图：北京随拍】\n【摘读东译西】\n行到水穷处，坐看云起时。\n（间或走到水的尽头去寻求源流，间或坐看上升的云雾千变万化。）\nSometimes I walk to the end of ",
+        "voteUpCount": 0,
+        "keywords": [
+          "行至水穷处"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-19T06:57:56.014Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "气",
+    "back": "vital force",
+    "lost": [
+      {
+        "meaning": "气是宇宙构成与运动的根源性、物质性元素，万物由元气而生、复归于元气，与西方原子论并列的宇宙本源。译为vital force只剩“生命力”，丢失了气作为世界本源与物质元素的宇宙论地位。",
+        "cite": [
+          "-4925009544865992093",
+          "8379792167510183358"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "气与阴阳、天气地气、阳气阴气相配，可具体化为压制、消长等可感意象（如阳气压不住阴气而地震）。译为vital force丢失了这种阴阳配对、天气地气的具体意象与动态关系。",
+        "cite": [
+          "-4925009544865992093",
+          "8379792167510183358"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "气承载道德修养义，如孟子“浩然之气”指无所愧怍、无所畏惧的精神状态。译为vital force丢失了这种道德精神状态的意味。",
+        "cite": [
+          "-4925009544865992093"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": [
+      1,
+      0
+    ],
+    "selected_lost": 1,
+    "magic": "压在病榻上，病人阴气衰而阳气回升",
+    "cost": "使用者手脚发冷一个月",
+    "answer": "“气”在中国哲学中是根源性、物质性的元素，是宇宙构成与运动的基础，万物由元气而生、复归于元气，与西方原子论并列。@爱做九个梦的生熺 提到，气可理解为“精神状态、能量、万物的本源与归宿”，伯阳父以阳气压制不住阴气解释地震，王充以元气表达朴素唯物主义。@夏东燊3944 提到，气论以气为核心讨论宇宙结构构成，是“根源性的、物质性的元素”，英文译为vital material force即“有生命力的物质力量”。译为vital force只保留了“生命力”，丢失了气作为宇宙本源与物质元素的地位，也丢失了与阴阳、天气地气相配的具体意象与动态关系。孟子“浩然之气”的道德精神意味虽也重要，但vital force可泛指精神力量，故不取。\n\n本条银条的魔法效果是：压在病榻上，病人阴气衰而阳气回升",
+    "confidence": "mid",
+    "id": "78d31995-ef15-471e-9987-dbd9e59e8237",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-4925009544865992093",
+        "author": "爱做九个梦的生熺",
+        "question": "中西哲学中“气”的不同理解 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/654756511?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "在中国哲学史和西方哲学史中，都提出了“气”的概念。同样是“气”，在英文中的翻译完全是不一样的。一个是“Chi”，一个是“Air”。这说明中国人和西方人所理解的“气”是不一样的，我们有必要来探究一下。\n",
+        "voteUpCount": 0,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "290355864842927733",
+        "author": "鱼得筌",
+        "question": "如何用英文翻译剑宗与气宗? - 知乎",
+        "url": "https://www.zhihu.com/question/452060687/answer/1825639546?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 5,
+        "excerpt": "就翻译成Jian Zong和Chi Zong。\n基于中国文化背景的东西，为了让老外更好理解，非要往外文的壳子里套，最终的结果是中国的东西没有很好地表现出来，老外也没法理解到位。整个一四不像。\n之前听人",
+        "voteUpCount": 5,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "8379792167510183358",
+        "author": "夏东燊3944",
+        "question": "怎样理解中国传统哲学中的“气”和“阴阳” - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/354824765?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 11,
+        "excerpt": "二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”，“阴气、阳气”，中国传统哲学中的“气”和“阴阳”该怎么理解？\n气与阴阳\n记者：二十四节气七十二候里有两个贯穿始终的哲学概念，“天气、地气”",
+        "voteUpCount": 11,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6524448063798627960",
+        "author": "ETEC",
+        "question": "有哪些中文非常难以表述的英文单词? - 知乎",
+        "url": "https://www.zhihu.com/question/453893305/answer/2093180914784385010?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 5,
+        "excerpt": "te / destiny / luck 都只能覆盖局部。fate偏宿命（负面被动），luck只是运气，缺少那种“偶然相遇、自有来由”的微妙感。\n2. 江湖：脱离官方秩序的民间社会场域，包含人情、道义、",
+        "voteUpCount": 5,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "2053402781668989962",
+        "author": "昆仲科技 CCJK",
+        "question": "网文和短剧翻译 | “风神”、 “兴观群怨”、“浩然之气”怎么翻译? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/695452502?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "采用音译并辅以释义，必要时也会进行意译，以尽可能准确地传达原文的内涵和意义。艾恺举例说明：“比如‘气’字的音译为‘Qi’，除了释义外，还加上了意译‘Vital Force（生命的力量）’。”\n翻译中的",
+        "voteUpCount": 1,
+        "keywords": [
+          "气"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-19T06:57:56.015Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "serendipity",
+    "back": "机缘巧合",
+    "lost": [
+      {
+        "meaning": "原词源自波斯童话《锡兰三王子》（Serendip 为斯里兰卡古称），指主人公凭智慧与敏锐，在意外际遇中辨认并获取意外之财的能力；译成“机缘巧合”后，只剩下偶然相遇的运气，丢失了“主动辨识、发现珍宝”这一能力性、故事性内涵。",
+        "cite": [
+          "-2516832653288267815",
+          "1980505618019549366"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "原词强调“意外发现有趣或有价值之物”这一结果与过程，常带褒义与惊喜感；译成“机缘巧合”后，重心落在“巧合”本身，丢失了“发现有价值之物”的收获义与惊喜语气。",
+        "cite": [
+          "-2516832653288267815",
+          "-8811209287312158113"
+        ],
+        "tangibility": "low"
+      },
+      {
+        "meaning": "原词为不可数名词，指一种运气或机缘的性质；译成“机缘巧合”后更像可数的事件描述，丢失了“运气”作为抽象性质的整体感。",
+        "cite": [
+          "-8811209287312158113"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "chosen_lost": [
+      0,
+      1
+    ],
+    "selected_lost": 0,
+    "magic": "贴在旧物上，显出它被埋没的用处",
+    "cost": "忘掉自己一件旧物的来历",
+    "answer": "“serendipity”最常用的中文译法是“机缘巧合”。@风吹半部春秋 提到，词典释义为“当有趣或有价值的偶然发生时”，例句把它与“luck”并列，说明它指一种带来意外收获的运气。@英语主播皮卡丘 提到，这个词由英国贵族在1700年代中期从波斯童话中创造，原指总是通过机会发现有价值之物的童话人物，并举例王子与灰姑娘的相遇。@核桃英语WalnutEnglish 也给出“意外之喜”的释义，例句强调重要信息在最意想不到时到来。译成“机缘巧合”后，首先丢掉的是童话来源与“主动辨识、发现珍宝”的能力性内涵：它只剩偶然凑巧的相遇，不再有王子凭智慧辨认宝物的故事形象。其次丢掉的是“发现有价值之物”的收获义与惊喜语气：“机缘巧合”可指任何偶然凑巧之事，不必然含有所得与欣喜的评价。原词作不可数名词指一种运气性质，而“机缘巧合”更常像可数事件，但这层与汉语常见用法有重叠，不宜视为独有。\n\n本条银条的魔法效果是：贴在旧物上，显出它被埋没的用处",
+    "confidence": "mid",
+    "id": "852190b5-ff2c-494a-b694-e01e54c8e7d5",
+    "frontLang": "en",
+    "backLang": "zh",
+    "provider": "deepseek-flash",
+    "citations": [
+      {
+        "id": "-2516832653288267815",
+        "author": "风吹半部春秋",
+        "question": "说出一个你最喜欢的英文单词? - 知乎",
+        "url": "https://www.zhihu.com/question/292429378/answer/1955068485009932325?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 161,
+        "excerpt": "一次偶然的机会，在某一篇文章里读到“serendipity”这个不认识的单词，立刻请教了朗文英英词典（LDOCE），词典老师给出了这个单词的英文释义，引用原文如下：\nWhen interesting ",
+        "voteUpCount": 161,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7505408532225399312",
+        "author": "英语猫",
+        "question": "文艺优美的英文词汇有哪些? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2098009358420522694?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 24,
+        "excerpt": "97个：\n1. Velleity\n原义：A mere wish or inclination that lacks the motivation or intention to act on it. ",
+        "voteUpCount": 24,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-8811209287312158113",
+        "author": "核桃英语WalnutEnglish",
+        "question": "意境绝美的小众英文单词,第五个你绝对没听过! - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/515253524?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 54,
+        "excerpt": "有一些单词，只是看着，都能引发人们心中特殊的情感共鸣。\n一个单词不仅仅是几个字母的随机排列：它们能构成句子、形成段落、被编撰成书和故事，成为人类的精神寄托。\n今天，核桃就给大家介绍一些意境绝美的英文单",
+        "voteUpCount": 54,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1980505618019549366",
+        "author": "英语主播皮卡丘",
+        "question": "盘点10个世界上最美的英语单词,你认识几个? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/103895910?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 604,
+        "excerpt": "无论是汉字还是英文，只要是美丽的语言都会让人着迷。今天皮卡丘就来跟大家分享一下世界上最美的10个单词，而且大部分都是很冷门的。\n01、Ethereal[i'θiəriəl]\nEthereal翻译为极其",
+        "voteUpCount": 604,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "3030884432828635337",
+        "author": "学英语那点事",
+        "question": "一本英语书+一个词典网站,拉开你和大部分人的英语水平差距 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/423920247?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 116,
+        "excerpt": "据说，1770年，英国航海家 James Cook 第一次在澳洲昆士兰看到了一种肚子上有大袋子的动物，双脚跳跃着从近前的树丛中穿过。\n他激动地向当地土著比划着询问这种神奇动物的名字，土著回答道：\nKa",
+        "voteUpCount": 116,
+        "keywords": [
+          "serendipity"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "createdAt": "2026-11-19T06:57:56.015Z",
+    "endorse": 0,
+    "challenge": 0,
+    "notes": []
+  },
+  {
+    "front": "时间",
+    "back": "time",
+    "lost": [
+      {
+        "meaning": "中文“时间”由“时”与“间”合成，“间”本义是两扇门中透进日光的缝隙，词本身带着“时段之间有间隔、有空当”的空间意象",
+        "cite": [],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "“时间”在中文里既可指抽象的绵延，也可指具体的“一段时间、工夫”，如“没时间了”“一点时间”，带有一种可计量、可腾挪的量感",
+        "cite": [
+          "1960989945388365685",
+          "-867506753304976983"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "中文“时”单用即含“时辰、时节”之义，与节气、农时、天时相通，时间与自然节律、季节循环紧密相连",
+        "cite": [],
+        "tangibility": "mid"
+      }
+    ],
+    "magic": "银条插进两件事之间，让它们隔开一段时间再发生",
+    "cost": "使用者失去一段刚过去的记忆",
+    "answer": "“时间”译作 time 基本对等，但仍有几处失落。@Matt 的UE探索站 与 @饭团英语 讲英语时间表达时都围绕 past、to、o'clock 等钟点读法展开，可见 time 在英语里高度绑定钟表刻度与点位计算；而中文“时间”字面上是“时”加“间”，“间”本为门中透光的缝隙，词形自带“间隔、空当”的空间意象，译成单音节的 time 后这层构词物象完全消失。其次，“时间”在中文中常作可计量的量块，如“腾出一点时间”“没多少时间了”，@Tony Rong 介绍的“小时+分钟”读法也印证英语侧更习惯把时间拆成刻度点，中文那种把时间当工夫、当可挪用之量的体感在 time 一词中只剩部分残留。此外，“时”与时节、农时相通，时间与自然节律同源，这一文化联想在 time 中完全丢失。\n\n本条银条的魔法效果是：银条插进两件事之间，让它们隔开一段时间再发生",
+    "confidence": "low",
+    "id": "d4c983f3-2ff4-49f9-9b17-feade0eef3d2",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "3881210880026220848",
+        "author": "Matt 的UE探索站",
+        "question": "一看就懂|英语时间表达,再也不搞混 past 和 to✨ - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2068267453591861204?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "很多刚学英语的同学，遇到时间翻译就头疼，分不清什么时候用past，什么时候用to。其实记住钟表逻辑，几分钟就能搞懂。\n一、核心口诀（一定要记牢）\n30 分钟前用 past，分钟排在小时前\n 30 分钟",
+        "voteUpCount": 1,
+        "keywords": [
+          "时间"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6382863427604927415",
+        "author": "英语主播皮卡丘",
+        "question": "关于数字、日期及时间的英文表达方式,都齐全了! - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/104013844?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 94,
+        "excerpt": "；\n周四：Thursday；周五：Friday；周六：Saturday；周日：Sunday\n05、时间的表达方法\n英语中时间的表达方法主要有直接法和借用介词法等。\n（1）直接法。\n上午八点eight ",
+        "voteUpCount": 94,
+        "keywords": [
+          "时间"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1960989945388365685",
+        "author": "饭团英语",
+        "question": "英语中有关时间的正确表达 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/401978676?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1222,
+        "excerpt": "一、所有的时间都可以用“小时 + 分钟”直接读：\n6:10——six ten\n8:30——eight thirty\n2:40——two forty\n二、如果所表述的时间在半小时之内，可以用“分钟 + ",
+        "voteUpCount": 1222,
+        "keywords": [
+          "时间"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-867506753304976983",
+        "author": "Tony Rong",
+        "question": "关于时间的英文表达,这里全啦! - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/38401660?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 207,
+        "excerpt": "一. 时间点的表达\n1. 所有的时间都可以用“小时 + 分钟”直接读：\n6:10 six ten\n8:30 eight thirty\n2:40 two forty\n2. 如果所表述的时间在半小时之内，",
+        "voteUpCount": 207,
+        "keywords": [
+          "时间"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "6162226203681576310",
+        "author": "原上草",
+        "question": "用英语表达日期和时间,你会多少? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/22220823?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 158,
+        "excerpt": "（星期四）、Friday（星期五）、Saturday（星期六）、Sunday（星期天）\n用英语表达时间\n 俗话说“early bird catches the worm”。公鸡会在破晓时啼叫“cock",
+        "voteUpCount": 158,
+        "keywords": [
+          "时间"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-19T06:56:25.229Z"
+  },
+  {
+    "front": "曙光",
+    "back": "dawn",
+    "lost": [
+      {
+        "meaning": "破晓前阳光经高空大气散射形成的微弱亮光，太阳尚未升起时的那层光",
+        "cite": [
+          "-8813458951076088810"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "“已经在望的光明前景”这一比喻义，如“胜利的曙光”",
+        "cite": [
+          "-8813458951076088810"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "中文“曙光”作为独立意象的文学记忆，如唐彦谦《早行遇雪》“曙光射寒色”中驱散寒意的那道光",
+        "cite": [
+          "-8813458951076088810"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "magic": "贴近将熄的灯芯或疲惫者的眼睑，驱散困倦与绝望",
+    "cost": "使用者感到一阵刺骨的寒意",
+    "answer": "“曙光”在中文里有两层常被并用的意思：一是破晓前阳光经高空大气散射形成的微弱亮光，太阳尚未露出地平线时天空那层光；二是比喻已经在望的光明前景，如“胜利的曙光”。@日月乾坤 提到“曙光还有一层意思指的是破晓时的阳光……阳光照射到高层大气，被高空大气分子散射，使天空出现微弱的亮光”，并引唐彦谦《早行遇雪》“曙光射寒色”，可见“曙光”在中文里既是一个具体的光学意象，也承载着古典诗句的文化记忆。译作 dawn 时，破晓、开端的比喻义大体保留，但 dawn 指的是天亮这一时刻本身，并不特指太阳未升起前那层散射微光，也唤不起“射寒色”的诗句联想；“胜利的曙光”那种前景已在望的期待语气，在 dawn 中也只隐含而不凸显。\n\n本条银条的魔法效果是：贴近将熄的灯芯或疲惫者的眼睑，驱散困倦与绝望",
+    "confidence": "mid",
+    "id": "60cb4630-46fc-407d-ac8e-69da0359bdcd",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-215816905130779562",
+        "author": "Aurora曙光",
+        "question": "汉语名字应该怎么翻译为英语名比较合适? - 知乎",
+        "url": "https://www.zhihu.com/question/19798562/answer/486235319?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 160,
+        "excerpt": ")\n能翻译就翻译，比如我的名字刚好具有比较具体的意思所以aurora可以翻译成dawn也可以翻译成曙光也可以翻译成黎明等等\n不能翻译就算了，还是音译好一些。当然也有很多英文名并没什么意义，或者它们历史",
+        "voteUpCount": 160,
+        "keywords": [
+          "曙光"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "8777868343042684210",
+        "author": "春去秋来",
+        "question": "尼采的《曙光》哪个译本? - 知乎",
+        "url": "https://www.zhihu.com/question/426366782/answer/1536060336?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "印象中好像只有田立年译本，但是感觉还不错。",
+        "voteUpCount": 0,
+        "keywords": [
+          "曙光"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-1955874976930398487",
+        "author": "且风敛懿",
+        "question": "有哪些最终被大众认可、并成为主流的错误翻译? - 知乎",
+        "url": "https://www.zhihu.com/question/54530226/answer/178396542?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 3,
+        "excerpt": "スキューション（execution）错误的当成了excuse（原谅，宽恕）的名词词态，将其翻译为“曙光女神的宽恕”，因此这个名词也随着这个错误传遍了整个中国。而TV版中将其翻译为“水瓶电光拳”。\n但是",
+        "voteUpCount": 3,
+        "keywords": [
+          "曙光"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-8813458951076088810",
+        "author": "日月乾坤",
+        "question": "文笔挑战:“生命的第一眼曙光,……”,你会怎么写? - 知乎",
+        "url": "https://www.zhihu.com/question/638478198/answer/3362722007?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 12,
+        "excerpt": "怒吼，又仿佛在为迷失的世界悲伤哭泣，沿着十字架下滴的殷红的鲜血，滴滴点点,浸入沙土，洗涤大地.\n“曙光”意味着已经在望的光明前景或者是美好的前景未来。出自唐彦谦《早行遇雪》：“鸡犬寂无声，曙光射寒色。",
+        "voteUpCount": 12,
+        "keywords": [
+          "曙光"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-433105041889976738",
+        "author": "Wallace",
+        "question": "有哪些让你心里一动的单词? - 知乎",
+        "url": "https://www.zhihu.com/question/266147523/answer/991199142?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 15,
+        "excerpt": "最近在学习英文诗歌，我觉得Neruda著名的Like for you to be still的一句诗可以回答这个问题。\n“I like for you to be still，it is as tho",
+        "voteUpCount": 15,
+        "keywords": [
+          "曙光"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-19T06:56:34.544Z"
+  },
+  {
+    "front": "承认",
+    "back": "acknowledge",
+    "lost": [
+      {
+        "meaning": "中文“承认”可指对国家、政权、新成立实体的正式认可（如“承认一个国家”），acknowledge 只表示确认事实或致谢，不含主权或外交层面的承认",
+        "cite": [],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "中文“承认”可指坦白自己的错误、过失或罪行，带有一种低头认错的语气；acknowledge 仅表示接受某事属实，不含认罪或羞愧的语气",
+        "cite": [
+          "-3554522295695674065",
+          "-7482085827955139819"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "中文“承认”字面是“承”+“认”，有承接、认可对方地位或权威的意味；acknowledge 的构词是 ac+knowledge（使之知晓），指向“告知知道”，不含承接对方的敬意",
+        "cite": [
+          "5786284617165135932"
+        ],
+        "tangibility": "low"
+      }
+    ],
+    "magic": "银条按在推诿者肩上，他会像扛着重担，直到认下过错",
+    "cost": "使用者自己也要扛同样的重量片刻",
+    "answer": "“承认”译为 acknowledge 时，主要保留了“接受某事属实”这一核心义。@珂瑜 列举的 acknowledge 用法集中在承认事实、承认失败、公认等，与中文“承认”的基本义吻合。但中文“承认”还有几层意思在译词中丢失：一是坦白错误、过失乃至罪行时那种低头认错的语气，@Joy雒金凤 指出 acknowledge 一般用于承认事实或公开承认错误，语气偏中性，缺少认罪的沉重感；二是“承认”一个国家、政权的正式外交承认，acknowledge 并无此义；三是字面构词上，“承”有承接、认可对方地位的意味，而 @木子雨 分析 acknowledge 由 ac+knowledge 构成，本义是“使之知晓”，不含承接敬意。\n\n本条银条的魔法效果是：银条按在推诿者肩上，他会像扛着重担，直到认下过错",
+    "confidence": "low",
+    "id": "66d83516-099b-4cd5-8b3c-dcd068e01c70",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-3554522295695674065",
+        "author": "Joy雒金凤",
+        "question": "傻傻分不清?“承认”是Acknowledge还是admit?翻译书籍推荐 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/60638348?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 5,
+        "excerpt": "的同义动词。将它们汇总在一块讲解可以使同义动词更加系统，便于联想和比较，方便读者理解和记忆。\n以“承认”为例。本书中这样讲解汉语“承认”的英译。\nAcknowledge：承认，一般承认一件事的真实性或",
+        "voteUpCount": 5,
+        "keywords": [
+          "承认"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "8404976987803148077",
+        "author": "旗渡法律翻译",
+        "question": "acknowledge在法律文件中译为“承认”还是“告知”? - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/81797664?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "acknowledge在法律文件中有两个常见的含义：\na. 承认，确认，如acknowledgement of resignation辞职确认\nb. 告知收到\n1) 承认\nThe Partners a",
+        "voteUpCount": 0,
+        "keywords": [
+          "承认"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7482085827955139819",
+        "author": "珂瑜",
+        "question": "识用英语(acknowledge) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/594077869?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "cknowledge）\n357, acknowledge  [əkˈnɒlɪdʒ] \nADMIT 承认 \n1.to accept that sth is true 承认（属实） \n[ VN ] \nSh",
+        "voteUpCount": 0,
+        "keywords": [
+          "承认"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "5786284617165135932",
+        "author": "木子雨",
+        "question": "【单词积累】acknowledge 牛津选必修3U3人教选修7U5 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/655678687?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "acknowledge/əkˈnɒlɪdʒ/vt.承认(权威、地位)；承认(属实)；(公开)感谢\n一、单词记忆\n这个单词是由两部分组成的，前面的ac就相当于ad，表示to，“去”的意思，后面的know",
+        "voteUpCount": 1,
+        "keywords": [
+          "承认"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "7020272586081591102",
+        "author": "啥都不懂的小屁孩",
+        "question": "常见翻译表达 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/670036431?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "求\nsatisfy / meet the needs / requirements of\n24. 承认\nconfess to \n25. 利远远大于弊\nthe advantages far outwei",
+        "voteUpCount": 1,
+        "keywords": [
+          "承认"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-19T06:57:54.944Z"
+  },
+  {
+    "front": "嫁娶",
+    "back": "marry",
+    "lost": [
+      {
+        "meaning": "嫁与娶是两个方向相反的动作：女子出嫁、男子迎娶，各自对应女方离家从夫居与男方娶妇入门；marry 是不分性别的中性动词，抹掉了这种方向与角色分工。",
+        "cite": [
+          "1096050786076101367",
+          "7446147817283149110"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "嫁娶带有前现代从夫居、人身依附型婚姻的色彩，女子嫁人意味着离开本家、依附夫家；marry 对译的是西方现代自由婚姻模式，丢失了这层人身依附与家族归属转移的意味。",
+        "cite": [
+          "1096050786076101367"
+        ],
+        "tangibility": "mid"
+      },
+      {
+        "meaning": "嫁娶是并列式合成词，以两个反义语素合称婚配之事，本身即暗示男女双方、两家之间的对举关系；marry 是单一动词，没有这种对举结构。",
+        "cite": [
+          "-2838493777747721188"
+        ],
+        "tangibility": "mid"
+      }
+    ],
+    "magic": "贴在新人身上，两人互换嫁与娶的位置",
+    "cost": "从此再也回不去自己的本家",
+    "answer": "「嫁娶」以两个方向相反的语素合称婚配：女子出嫁、男子迎娶。知乎用户 在讨论性转入赘时指出，嫁娶指前现代从夫居的人身依附型婚姻，与西方现代自由婚姻模式的 marry 并不等同，口语上常混淆两者。《除汉语外,还有哪些语言区分{嫁}和{娶}?》一文也显示，许多语言会站在双方立场分别用字，女方「去嫁」、男方「要女人」，动作方向分明。译作 marry 后，首先丢失的是女子出门、男子迎妇这一方向相反的动作与角色分工，marry 本身不分性别、不指方向；其次丢失的是从夫居、人身依附与家族归属转移的制度记忆，而这正是「嫁」字所承载的。此外，「嫁娶」并列对举的构词物象——两家、两人相对——也在单一动词 marry 中消失。\n\n本条银条的魔法效果是：贴在新人身上，两人互换嫁与娶的位置",
+    "confidence": "mid",
+    "id": "4378467f-974c-451c-aa04-d57d8e00e189",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-2838493777747721188",
+        "author": "知乎用户",
+        "question": "说说结婚相关的英语单词 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/458142810?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 5,
+        "excerpt": "新郎（bridegroom）, \n新娘（bride）, \n伴郎（best man at a wedding）,\n伴娘（bridesmaid/maid of honor at a wedding）,\n ",
+        "voteUpCount": 5,
+        "keywords": [
+          "嫁娶"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "1096050786076101367",
+        "author": "知乎用户",
+        "question": "你怎么看待「性转入赘提问」火出圈这件事? - 知乎",
+        "url": "https://www.zhihu.com/question/1992898052898448365/answer/1993503404916507761?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 2,
+        "excerpt": "这是翻译的现代性问题，嫁娶指前现代从夫居的人身依附型婚姻，用来对译西方现代自由婚姻模式的marry，嫁娶这个词口语上是混淆两者的\n入赘是无法对译的，尽管可以强行去指现代自由婚姻模式下的女方主导，但口语",
+        "voteUpCount": 2,
+        "keywords": [
+          "嫁娶"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-2041317022664497724",
+        "author": "知乎用户",
+        "question": "我娶你英文是什么? - 知乎",
+        "url": "https://www.zhihu.com/question/352775382/answer/873848180?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 1,
+        "excerpt": "I marry you.娶嫁都是marry",
+        "voteUpCount": 1,
+        "keywords": [
+          "嫁娶"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "7446147817283149110",
+        "author": "知乎用户",
+        "question": "除汉语外,还有哪些语言区分{嫁}和{娶}? - 知乎",
+        "url": "https://www.zhihu.com/question/274553424/answer/376537468?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 17,
+        "excerpt": "僮語\n下面以標壯做例子\n嫁：haq，僮字寫作「⿰女五 」\n娶：aeu，僮字寫作「歐」\n「aeu」旳字面意思就昰「要」，跟漢語旳「討老婆」旳「討」一個意思\n在表示「結婚」這個概念時，常常昰站在雙方旳立場",
+        "voteUpCount": 17,
+        "keywords": [
+          "嫁娶"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-3275049132186058904",
+        "author": "知乎用户",
+        "question": "嫁给某人怎么用英语表达? - 知乎",
+        "url": "https://www.zhihu.com/question/317294311/answer/637860408?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 0,
+        "excerpt": "marry sb表示嫁给某人；与……结婚\nbe/get married to sb表示与某人结婚\nmarry sb to sb表示父母把女儿嫁给某人或为儿子娶媳妇",
+        "voteUpCount": 0,
+        "keywords": [
+          "嫁娶"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-19T06:57:01.202Z"
+  },
+  {
+    "front": "回溯",
+    "back": "backtrack",
+    "lost": [
+      {
+        "meaning": "回溯的字面意象是“回”+“溯”：像沿水逆流而上，回到源头，带有时间或历史纵深的寻源感",
+        "cite": [
+          "-889816343315949454"
+        ],
+        "tangibility": "high"
+      },
+      {
+        "meaning": "回溯在中文里可指翻检记忆、历史或翻译记录等往昔内容，语义不限于算法中的试错回退",
+        "cite": [
+          "-2819315142169999636"
+        ],
+        "tangibility": "mid"
+      }
+    ],
+    "magic": "贴在旧照片上，能回到拍照那一刻看一眼",
+    "cost": "回来后忘掉照片里一个人的名字",
+    "answer": "“回溯”字面是“回”加“溯”，“溯”即逆流而上、寻至源头。@秋兰 解释 backtrace 时说“沿轨迹反向行进”，backtrack 保留了沿原路返回的动作，但“溯”所带的逆流寻源、追及时间纵深的意象并不在其中。此外，“回溯”在中文里常指翻检往昔，如 @ZHUhelong 提到的“回溯翻译历史”，即回看历史记录；而 backtrack 的常用义偏向撤回言行或算法中的试错回退，这层回看记忆与记录的用法较弱。\n\n本条银条的魔法效果是：贴在旧照片上，能回到拍照那一刻看一眼",
+    "confidence": "mid",
+    "id": "c2ceb66b-673e-49cc-8cdc-255f8a4d01e6",
+    "frontLang": "zh",
+    "backLang": "en",
+    "provider": "mimo-v2.6-pro",
+    "citations": [
+      {
+        "id": "-2819315142169999636",
+        "author": "ZHUhelong",
+        "question": "推荐一款翻译小软件(特别适用于程序员) - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/262517118?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 43,
+        "excerpt": "文读音\n在主界面输入框没有内容的情况下，按下 Enter 键播放当前显示在主界面中的译文的读音。\n回溯翻译历史\n在主界面输入框没有内容的情况下，按 ↑ 键和 ↓ 键分别回溯翻译历史的前一个和后一个。\n",
+        "voteUpCount": 43,
+        "keywords": [
+          "回溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-889816343315949454",
+        "author": "秋兰",
+        "question": "什么是回溯(backtracking)? - 知乎",
+        "url": "https://www.zhihu.com/question/30940411/answer/70259592?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Answer",
+        "votes": 4,
+        "excerpt": "我们来看一下英文backtrace的字面意思\nback反向\ntrace轨迹\n沿轨迹反向行进\n就是从哪来的回哪去",
+        "voteUpCount": 4,
+        "keywords": [
+          "回溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-2819234157685221843",
+        "author": "鹦鹉丛中笑",
+        "question": "[arxiv-cs.AI] 汇总-2026.07.15-人工智能论文 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2060849160576930959?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 2,
+        "excerpt": "tinual Fake Speech Detection EUSIPCO 2026\n ・中文翻译：回溯翻译器应对持续虚假语音检测中的遗忘问题\n・Scaling Point-in-Time Langua",
+        "voteUpCount": 2,
+        "keywords": [
+          "回溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "7565408970838124408",
+        "author": "树洞",
+        "question": "第 16 篇:自动寻路的史蒂夫:一格一格把每条路都试一遍 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2086009539908978006?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 1,
+        "excerpt": "两个相邻格子之间死循环,又叫出 RecursionError——上一课的那个报错今天又见面了。\n・回溯(backtrack)——翻译成人话:「走进死路就沿原路退一格,再换个方向」。上一课递归的「先进后",
+        "voteUpCount": 1,
+        "keywords": [
+          "回溯"
+        ],
+        "source": "zhihu_search"
+      },
+      {
+        "id": "-7257045770900743719",
+        "author": "鹦鹉丛中笑",
+        "question": "[arxiv-cs.CV] 汇总-2026.07.15-计算机视觉论文 - 知乎",
+        "url": "https://zhuanlan.zhihu.com/p/2060849017995767950?utm_medium=openapi_platform&utm_source=b38f6831b176",
+        "type": "Article",
+        "votes": 0,
+        "excerpt": "tinual Fake Speech Detection EUSIPCO 2026\n ・中文翻译：回溯翻译器应对持续假语音检测中的遗忘问题\n图像处理与增强\n・Color Pass-Through vi",
+        "voteUpCount": 0,
+        "keywords": [
+          "回溯"
+        ],
+        "source": "zhihu_search"
+      }
+    ],
+    "endorse": 0,
+    "challenge": 0,
+    "notes": [],
+    "createdAt": "2026-11-19T06:57:54.954Z"
   }
 ]

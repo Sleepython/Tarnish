@@ -22,6 +22,9 @@ const settings={LLM_PROVIDER:'openai_compatible',LLM_BASE_URL:'https://api.xiaom
   FALLBACK_PROVIDER:'zhida',RETRIEVER:'local',DEMO_MODE:'false',LIVE_MODE:'false',FORGE_DAILY_LIMIT:'300'}
 
 test('载体只能银条，船/婚书/镜等可作对象；不新增 carrier 字段',()=>{
+  for(const text of ['银条浸入水中','盖在被窝里','搁在手腕上','系在腰间','银条夹于信内','银条握于手中'])assert.ok(usesSilverBar(text),text)
+  for(const verb of ['贴在','贴近','贴上','放在','放进','按在','按住','夹在','夹进','插在','插进','埋在','埋进','握着','握住','缠在','缠住','敲在','敲击','刻在','刻入','塞在','塞进','搭在','盖在','搁在','压在','压住','系在','垫在','裹在','围在','持','挂在','绑在'])
+    assert.ok(usesSilverBar('银条'+verb+'物件上，使字迹清晰'),verb)
   for(const text of ['银条搭在抄写员的笔上，抄写略去重复的段落','银条埋入沙中，掘出者所得皆是宝物','银条交给独行者，其踏出的足迹短时不消','掷入死水中，水气复元重归活流'])assert.ok(usesSilverBar(text),text)
   for(const text of ['银条贴在船头，船逆流前行','放在婚书上，使字迹清晰','银条按在镜上，让倒影清晰','持银条使门框恢复方正','把银条插进泥中，使幼苗生根'])assert.ok(usesSilverBar(text),text)
   for(const text of ['徽章贴在船头，使船前行','用绳缠住手腕，能感到温暖','镜子照向门框，裂缝闭合','银条贴在门上，持符纸施法','银条变成印章，盖下便生效'])assert.equal(usesSilverBar(text),false,text)
