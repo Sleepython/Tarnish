@@ -69,7 +69,7 @@ export async function generate(input: ForgeInput, storage: Store, retrieval: Ret
         { fallbacks: !trial && candidate.provider !== 'zhida' && secondary ? [secondary] : [], onStage })
       actual = { ...candidate, ...generated.models.magic }
       attempts.push({ provider: candidate.provider, model: candidate.model, elapsedMs: Math.round(performance.now() - began),
-        received: true, zodPassed: true, rounds, models: generated.models })
+        received: true, zodPassed: true, rounds, models: generated.models, analysis: generated.analysis, magic: generated.magic })
       limited = false
       timedOut = false
       result = { ...generated.result, provider: [...new Set(Object.values(generated.models).map(m => m.model))].join(' + '), frontLang: source, backLang: target, citations: citations.map(displayCitation),

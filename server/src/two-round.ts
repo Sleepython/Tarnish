@@ -8,15 +8,19 @@ import type { ZhihuClient } from './zhihu/client.js'
 
 const count = (value: string) => Array.from(value.replace(/\s/g, '')).length
 const layer = z.object({ meaning: z.string().trim().min(1), cite: z.array(z.string().min(1)), tangibility: z.enum(['high', 'mid', 'low']),
-  exclusive_to_front: z.boolean(), absence_reason: z.string().trim().min(1) })
+  retained: z.enum(['完全保留', '部分保留', '完全丢失']), gap: z.string().trim() })
+  .superRefine((value, ctx) => {
+    if ((value.retained === '完全保留') !== (value.gap.length === 0))
+      ctx.addIssue({ code: 'custom', path: ['gap'], message: '完全保留时 gap 须为空，其余须非空' })
+  })
 const rank = { high: 3, mid: 2, low: 1 }
 export const analysisSchema = generationSchema.omit({ magic: true, cost: true, lost: true, chosen_lost: true, selected_lost: true }).extend({
-  lost: z.array(layer).min(2).max(3), chosen_lost: z.array(z.number().int().min(0).max(2)).max(2),
+  lost: z.array(layer).min(2).max(4), chosen_lost: z.array(z.number().int().min(0).max(3)).max(2),
 }).strict().superRefine((value, ctx) => {
-  const eligible = value.lost.map((l, index) => ({ ...l, index })).filter(l => l.exclusive_to_front)
+  const eligible = value.lost.map((l, index) => ({ ...l, index })).filter(l => l.retained !== '完全保留')
   const chosen = value.chosen_lost.map(i => value.lost[i])
-  if (new Set(value.chosen_lost).size !== value.chosen_lost.length || chosen.some(l => !l?.exclusive_to_front))
-    ctx.addIssue({ code: 'custom', path: ['chosen_lost'], message: '必须选不重复、译词完全不具备的有效层' })
+  if (new Set(value.chosen_lost).size !== value.chosen_lost.length || chosen.some(l => !l || l.retained === '完全保留'))
+    ctx.addIssue({ code: 'custom', path: ['chosen_lost'], message: '必须选不重复、尚有意义丢失的有效层' })
   else if (chosen.length !== Math.min(2, eligible.length)
     || eligible.some(l => !value.chosen_lost.includes(l.index) && chosen.some(c => rank[c.tangibility] < rank[l.tangibility])))
     ctx.addIssue({ code: 'custom', path: ['chosen_lost'], message: '须选合格层中 tangibility 最高的前两层' })
@@ -35,8 +39,8 @@ export function usesSilverBar(text: string) {
     && !/银条(?:化为|变成|变为|制成)/u.test(text)
 }
 const effect = z.object({ magic: inscription(30).refine(usesSilverBar, '须以银条操作起句，不得另用其他器物施法'), cost }).strict()
-const candidate = effect.extend({ lost_index: z.number().int().min(0).max(2) })
-export const magicSchema = effect.extend({ candidates: z.array(candidate).min(1).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(2) })
+const candidate = effect.extend({ lost_index: z.number().int().min(0).max(3), who_needs_it: z.string().trim().min(1), mirror: z.string().trim().min(1) })
+export const magicSchema = effect.extend({ candidates: z.array(candidate).min(1).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(3) })
   .strict().refine(v => v.magic === v.candidates[v.selected]?.magic && v.cost === v.candidates[v.selected]?.cost
     && v.selected_lost === v.candidates[v.selected]?.lost_index,
     'magic/cost 必须逐字复制同一个选定候选')
@@ -126,8 +130,8 @@ export async function twoRound(config: ModelConfig, word: string, source: Lang, 
   }
   const first = await stage('analysis', buildMessages(word, source, target, citations), text => validateAnalysis(text, word, citations))
   const analysis = first.value
-  if (!analysis.chosen_lost.length) throw Error('没有译词完全不具备的合格来源层，停止魔法生成')
-  const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning }))
+  if (!analysis.chosen_lost.length) throw Error('没有尚有意义丢失的合格来源层，停止魔法生成')
+  const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning, gap: analysis.lost[index].gap }))
   const second = await stage('magic', buildMagicMessages(word, analysis.back, layers), text => filterMagic(json(text), analysis.chosen_lost))
   const { magic, filtering } = second.value
   const result = validateContent(JSON.stringify({ ...analysis, magic: magic.magic, cost: magic.cost, selected_lost: magic.selected_lost }), word, citations)

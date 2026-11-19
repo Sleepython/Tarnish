@@ -80,9 +80,9 @@ for (const mode of ['file', 'browser']) {
       const word = messages[1].content.includes('"word":"测试词"') ? '测试词' : '测试'
       const content = JSON.parse(messages[1].content).word ? {
         front: word, back: 'affinity', confidence: 'low', chosen_lost: [0,1],
-        lost: [{ meaning: '语气', cite: [], tangibility: 'high' }, { meaning: '场景', cite: [], tangibility: 'mid' }].map(l=>({...l,exclusive_to_front:true,absence_reason:'测试理由'})), answer: '测试正文。'.repeat(70),
+        lost: [{ meaning: '语气', cite: [], tangibility: 'high' }, { meaning: '场景', cite: [], tangibility: 'mid' }].map(l=>({...l,retained:'完全丢失',gap:'测试理由'})), answer: '测试正文。'.repeat(70),
       } : { magic: '持银条让两人相遇。', cost: '遗忘。', selected: 0, selected_lost: 0,
-        candidates: [0,0,1,1].map(lost_index => ({lost_index, magic: '持银条让两人相遇。', cost: '遗忘。' })) }
+        candidates: [0,0,1,1].map(lost_index => ({lost_index, who_needs_it: '思念亲人的旅者', mirror: '相遇换走记忆', magic: '持银条让两人相遇。', cost: '遗忘。' })) }
       return Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] })
     }
     const store = createStore(undefined, root)
@@ -102,6 +102,7 @@ for (const mode of ['file', 'browser']) {
       const [first, second] = await Promise.all([http.call('/forge', input), http.call('/forge', input)])
       assert.equal(first.code, 200)
       const bar = first.data
+      assert.doesNotMatch(JSON.stringify(bar),/who_needs_it|mirror/)
       assert.ok(bar.citations.every(c => !('context' in c)))
       const search = await http.call('/search', { word: '缘分' })
       assert.ok(search.data.length && search.data.every(c => !('context' in c)))
