@@ -14,6 +14,7 @@
 !server/data/corpus.json
 !server/data/demo-cache.json
 !server/data/vault-cache.json
+!server/data/vault-archive.json
 !server/data/opencc/
 !server/data/opencc/**
 **/node_modules

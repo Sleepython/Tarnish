@@ -19,7 +19,7 @@ RUN npm ci --omit=dev --registry=https://registry.npmmirror.com && npm cache cle
 COPY --from=build /app/client/dist/ client/dist/
 COPY --from=build /app/server/dist/ server/dist/
 COPY server/start.mjs server/start.mjs
-COPY server/data/corpus.json server/data/demo-cache.json server/data/vault-cache.json server/data/
+COPY server/data/corpus.json server/data/demo-cache.json server/data/vault-cache.json server/data/vault-archive.json server/data/
 COPY server/data/opencc/ server/data/opencc/
 RUN chown -R node:node /app/server/data
 USER node

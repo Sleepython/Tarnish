@@ -1,5 +1,45 @@
 # CloudBase 云托管
 
+## silver-009 待发布状态（2026-11-19）
+
+本次仅完成本地准备，**没有部署、上传源码或修改控制台配置**。ui-polish 已合并到 main；prompt-opus v2、模型、采样、SSE 和 fallback 保持原样。
+
+内置银库为 15 根普通银条及 4 根原有演示银条，共 19 根。13 个被替换的旧版本保存在 vault-archive.json，旧 ID 可读取、不列入银库、不迁移问答缓存。Dockerfile 已补齐该存档文件，源码白名单同时带上 demo-cache.json、vault-cache.json 和 vault-archive.json。此数量是本地发行数据数量，不是当前云数据库记录总数。
+
+五根手选银条各执行一次 MiMo 分析，使用已缓存摘录，再附上用户指定魔法、代价与固定 answer 结尾；没有第二轮、搜索或直答调用。四根演示银条与既有问答缓存不改动，不运行预热脚本。
+
+**云端阻塞：** Store 的真实单条读取返回 EXCEED_REQUEST_LIMIT，具体原因是 `Resource has expired. Please renewal fee`；用户已确认资源用光。已停止重试，未产生云端写入。代码和本地测试可验证，但不能声称 STORE 的云端读写目前可用；待资源恢复再先做只读验证。实例最小值和最大值仍固定为 1。
+
+390px 本地生产构建检查：首页、19 张银库卡片、长译词详情的正反面、魔法/代价、展开回答及引用均可换行，无横向溢出；没有额外布局修复。截图和验收记录见 verification/silver-009/。QQ、微信真机内核未在本次实测。
+
+下表是 CloudBase 控制台完整核对清单，只列变量名和用途；值从已验证的本地后端配置安全填写，不在报告中复制。
+
+| 变量名 | 说明 |
+| --- | --- |
+| STORE | 生产存储实现选择 |
+| TCB_ENV_ID | CloudBase 完整环境标识 |
+| CLOUDBASE_APIKEY | 服务端访问云数据库的专用凭据 |
+| TCB_SECRET_ID、TCB_SECRET_KEY | 与专用 API Key 二选一的服务端凭据对；现有部署脚本仍要求专用 API Key |
+| LLM_PROVIDER | 主模型接口类型 |
+| LLM_BASE_URL、LLM_MODEL | 主模型接口地址与模型标识 |
+| LLM_API_KEY、LLM_AUTH_HEADER | 主模型密钥与鉴权头类型 |
+| ROUND1_TEMPERATURE | 第一轮分析采样温度 |
+| ROUND2_TEMPERATURE、ROUND2_TOP_P | 第二轮魔法采样参数 |
+| FALLBACK_LLM_BASE_URL、FALLBACK_LLM_MODEL | 当前轮备用兼容模型地址与标识 |
+| FALLBACK_LLM_API_KEY、FALLBACK_LLM_AUTH_HEADER | 备用兼容模型密钥与鉴权头类型 |
+| FALLBACK_PROVIDER | 兼容模型仍失败后的最终备用服务 |
+| RETRIEVER | 检索实现选择 |
+| ZHIHU_ACCESS_SECRET | 知乎检索、直答降级及追问使用的服务端密钥 |
+| ZHIHU_KB_ID | 可选；补充检索知识库标识 |
+| LIVE_MODE、DEMO_MODE | 现场限流与仅缓存演示模式开关 |
+| FORGE_DAILY_LIMIT、ASK_DAILY_LIMIT | 刻银和追问各自的每日限额 |
+| KANSHAN_PROPS | 官方素材旁的独立道具显示开关 |
+| PORT | 容器监听端口，须与云托管端口一致 |
+
+NODE_ENV 已由 Dockerfile 设置。OAuth 的四个预留变量暂不需要；MIMO_API_KEY 为历史脚本变量，运行时使用 LLM_API_KEY；LLM_JSON_MODE 仅残留在缓存键中，不控制当前 JSON 输出模式，无需设置。CLOUDBASE_CLI_PATH 仅供本地部署工具定位，不是云端运行变量。
+
+后续须等用户明确允许部署，恢复资源并验证后，再使用已检查的源码包发布。应用回滚使用上一已部署镜像，保留云端票数、问答缓存和凭据，不删除数据库记录。
+
 使用国内上海环境 `immediate-tiger-d2fjiga1ecfdc2aa`，容器服务 `silver`。一个 Docker 镜像由 Express 同时提供页面与 `/api/*`，端口 8787（读取 `PORT`），启动命令 `npm start`。本地待发布配置已切到 MiMo pro；失败的当前轮先回退 DeepSeek flash，仍失败时沿用直答回退。此次未部署，线上配置保持原状。
 
 ## 环境变量
@@ -54,9 +94,9 @@ CloudRun 不依赖本地 CLI 的登录态访问数据库。`silver-server` 专�
 ## 发布
 
 1. 登录国内站：`tcb login --intl false --flow device`。通过 `tcb env list` 核对完整环境 ID。
-2. 首次部署先开通云托管 Trial 资源并等状态 normal；本项目已开通。新版接口要求 `EnvType=baas`。不要调用旧版小租户接口。
+2. 先确认环境资源可用。2026-11-19 只读实测返回资源到期错误，用户确认资源用光；恢复资源前不能发布验收。新版接口要求 `EnvType=baas`。不要调用旧版小租户接口。
 3. `npm ci`、`npm run build`，运行 `node --import tsx --test server/test/*.test.mjs`。
-4. 云数据库验证：`node --import tsx server/scripts/verify-cloudbase.mjs`。只创建本次随机 ID 的临时记录，验证后清理，不调用模型。
+4. 资源恢复后先执行只读验证：`node --import tsx server/scripts/silver-009-cloud-read.mjs --single`。完整读写验证脚本 `node --import tsx server/scripts/verify-cloudbase.mjs` 会创建并清理随机 ID 临时数据，须在授权发布验收时执行；本次准备没有执行。
 5. `node server/scripts/deploy-cloudbase.mjs --prepare-only` 检查上传包；确认后去掉 `--prepare-only` 部署。脚本只复制代码、精选官方网页素材、语料和公开缓存；不上传 `.env`、原始素材、Git、node_modules 或验收日志。
 6. 脚本使用 `tcb cloudrun deploy --source <白名单目录> --port 8787 --min-num 1 --max-num 1 --open-access-types PUBLIC --force --yes --wait`，由腾讯云构建 Docker 镜像，本机不必安装 Docker。环境变量从本地读取后与线上变量合并，仅交给平台后端配置，日志会遮蔽密钥。跨平台运行时可用 `CLOUDBASE_CLI_PATH` 指定全局 CLI 的 `bin/tcb` 路径。
 7. 检查默认 HTTPS 域名 `/api/health`、`/api/config` 和 `/api/bars`；用两台设备查看同一条投票并刷新另一台；重启服务后再次验证。正式验收不调用模型，使用缓存和专用临时测试条。
