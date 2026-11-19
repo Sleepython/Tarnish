@@ -34,8 +34,8 @@ test('主模型 HTTP/超时/空响应/Zod 失败均只降级一套两轮流程�
         return response(JSON.stringify(fallback === 1 ? {
           front: valid.front, back: valid.back, confidence: valid.confidence, answer: valid.answer,
           lost: valid.lost.map(l => ({ ...l, tangibility: 'high', retained: '完全丢失', gap: '测试理由' })), chosen_lost: [0,1],
-        } : { magic: '持银条让两人相遇', cost: '遗忘一次相遇', selected: 0, selected_lost: 0,
-          candidates: [0,0,1,1].map(lost_index => ({lost_index, who_needs_it: '想见亲人的旅者', mirror: '给出相遇拿走相遇记忆', magic: '持银条让两人相遇', cost: '遗忘一次相遇'})) }))
+        } : { magic: '持银条让两人相遇', selected: 0, selected_lost: 0,
+          candidates: [0,0,1,1].map(lost_index => ({lost_index, who_needs_it: '想见亲人的旅者', magic: '持银条让两人相遇'})) }))
       })
       const result = await generate({ word: valid.front, sourceLang: 'zh', targetLang: 'en' }, store,
         { client, retriever: { search: async () => [] } })

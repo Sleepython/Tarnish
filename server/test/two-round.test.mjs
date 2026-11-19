@@ -6,8 +6,8 @@ import { generationSchema } from '../src/llm.ts'
 const analysis = { front: '测试词', back: 'test', chosen_lost: [1], confidence: 'low', answer: '只有词义分析。'.repeat(45),
   lost: [{ meaning: '不选的共同意义', cite: [], tangibility: 'high', retained: '完全保留', gap: '' },
     { meaning: '两物之间的缝隙', cite: [], tangibility: 'high', retained: '完全丢失', gap: '译词不含缝隙义' }] }
-const effect = { magic: '银条贴在书架上，腾出一格空隙', cost: '忘记一本书的位置' }
-const details = {who_needs_it:'书太多放不下的读者',mirror:'给出空间，拿走空间的记忆'}
+const effect = { magic: '银条贴在书架上，腾出一格空隙' }
+const details = {who_needs_it:'书太多放不下的读者'}
 const magic = { ...effect, selected: 1, selected_lost: 1, candidates: [0,1].map(() => ({...effect, ...details, lost_index: 1})) }
 const config = { provider: 'openai_compatible', model: 'fixture', base: 'https://fixture.invalid' }
 
@@ -31,7 +31,7 @@ test('retained/gap 一致、可选部分保留，四层及索引 3 有效', () =
 })
 
 test('候选新增字段必填、逐个过滤，内部结果保留但前端结果不含',async t=>{
-  for(const key of ['who_needs_it','mirror']) {
+  for(const key of ['who_needs_it']) {
     const { [key]: omitted,...missing }=magic.candidates[0]
     for(const bad of [missing,{...magic.candidates[0],[key]:' '}])
       assert.equal(filterMagic({candidates:[bad,magic.candidates[1]]},[1]).filtering.selectedOriginalIndex,1)
@@ -39,8 +39,8 @@ test('候选新增字段必填、逐个过滤，内部结果保留但前端结�
   await fixture(t,[analysis,magic],async()=>{
     const output=await run()
     assert.equal(output.magic.candidates[output.magic.selected].who_needs_it,details.who_needs_it)
-    assert.equal(output.magic.candidates[output.magic.selected].mirror,details.mirror)
-    assert.doesNotMatch(JSON.stringify(output.result),/who_needs_it|mirror/)
+    assert.doesNotMatch(JSON.stringify(output.result),/who_needs_it|mirror|cost/)
+    assert.ok(!('mirror' in output.magic.candidates[output.magic.selected]))
   })
 })
 test('旧数据缺失选层字段或使用单索引均可读，新数据保留数组和最终选中层', () => {
@@ -58,15 +58,19 @@ test('confidence 缺失按引用推断，有未知引用仍拒绝', () => {
   assert.equal(validateAnalysis(JSON.stringify(cited),raw.front,[{id:'known'}]).confidence,'mid')
   assert.throws(()=>validateAnalysis(JSON.stringify(cited),raw.front,[]),/未知引用/)
 })
-test('铭文长度、禁用词、实际代价及选中候选一致性', () => {
+test('铭文长度、禁用词及选中候选一致性', () => {
   assert.ok(magicSchema.safeParse(magic).success)
-  for(const patch of [{magic:'字'.repeat(31)},{cost:'字'.repeat(21)},{magic:'掌心浮现一道光'},
-    {magic:'先发光。然后消失。'},{cost:'每次持续一刻钟'},{cost:'离开即失效'},{cost:'每次只能一件'}]) {
+  for(const patch of [{magic:'字'.repeat(31)},{magic:'掌心浮现一道光'}, {magic:'先发光。然后消失。'}]) {
     const e={...effect,...patch};assert.equal(magicSchema.safeParse({...magic,...e,candidates:[0,1].map(()=>({...e,...details,lost_index:1}))}).success,false)
   }
-  assert.ok(magicSchema.safeParse({...magic,cost:'头痛持续一天',candidates:magic.candidates.map(c=>({...c,cost:'头痛持续一天'}))}).success)
   assert.equal(magicSchema.safeParse({...magic,magic:'不一致'}).success,false)
   assert.equal(magicSchema.safeParse({...magic,selected_lost:0}).success,false)
+})
+
+test('cost 可省略，旧 cost 原文保留且不再检查长度或禁词', () => {
+  assert.ok(!('cost' in generationSchema.parse({...analysis,...effect})))
+  for (const cost of ['', '掌心'.repeat(30), '离开即失效'])
+    assert.equal(generationSchema.parse({...analysis,...effect,cost}).cost,cost)
 })
 
 async function fixture(t, responses, run) {
@@ -122,11 +126,11 @@ test('逐个过滤，模型选中项有效则保留，不因其他候选违规�
   assert.equal(out.filtering.selectedOriginalIndex,1);assert.equal(out.filtering.rejected.length,1)
 })
 test('选中项违规时取首个合格项，记录原始索引，不追加模型调用',async t=>{
-  const raw={...magic,selected:0,candidates:[{...magic.candidates[0],cost:'离开即失效'},magic.candidates[1]]}
+  const raw={...magic,selected:0,candidates:[{...magic.candidates[0],magic:'掌心发光'},magic.candidates[1]]}
   await fixture(t,[analysis,raw],async calls=>{const out=await run();assert.equal(calls.length,2);assert.equal(out.filtering.selectedOriginalIndex,1)})
 })
 test('未选层、空字段、超长与禁词候选分别过滤；全无合格项才失败', () => {
-  for(const bad of [{...magic.candidates[0],lost_index:0},{...magic.candidates[0],magic:''},{...magic.candidates[0],cost:'字'.repeat(21)}]){
+  for(const bad of [{...magic.candidates[0],lost_index:0},{...magic.candidates[0],magic:''},{...magic.candidates[0],magic:'字'.repeat(31)}]){
     const out=filterMagic({...magic,candidates:[bad,magic.candidates[1]]},[1]);assert.equal(out.magic.candidates.length,1)
   }
   assert.throws(()=>filterMagic({...magic,candidates:magic.candidates.map(c=>({...c,magic:'指尖发光'}))},[1]),/所有魔法候选/)

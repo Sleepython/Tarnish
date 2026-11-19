@@ -13,8 +13,8 @@ import { readForgeStream } from '../../client/src/lib/forge-stream.ts'
 const analysis={front:'阶段测试',back:'test',answer:'这是用于测试的词义分析。'.repeat(30),confidence:'low',chosen_lost:[0],
   lost:[{meaning:'缺失的缝隙',cite:[],tangibility:'high',retained:'完全丢失',gap:'不含空间义'},
     {meaning:'共同意思',cite:[],tangibility:'low',retained:'完全保留',gap:''}]}
-const effect={magic:'银条贴在书架上，腾出一格空隙',cost:'忘掉一本书的位置',lost_index:0,who_needs_it:'书太多的读者',mirror:'给出空间，拿走位置的记忆'}
-const magic={candidates:[effect,effect],selected:0,selected_lost:0,magic:effect.magic,cost:effect.cost}
+const effect={magic:'银条贴在书架上，腾出一格空隙',lost_index:0,who_needs_it:'书太多的读者'}
+const magic={candidates:[effect,effect],selected:0,selected_lost:0,magic:effect.magic}
 const response=data=>Response.json({choices:[{message:{content:JSON.stringify(data)}}]})
 const settings={LLM_PROVIDER:'openai_compatible',LLM_BASE_URL:'https://api.xiaomimimo.com/v1',LLM_MODEL:'mimo-v2.6-pro',LLM_API_KEY:'fixture-mimo',LLM_AUTH_HEADER:'api-key',
   ROUND1_TEMPERATURE:'0.5',ROUND2_TEMPERATURE:'1.0',ROUND2_TOP_P:'0.95',

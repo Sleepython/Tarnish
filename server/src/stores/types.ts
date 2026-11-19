@@ -15,6 +15,7 @@ export interface CacheStore {
 export type ForgeInput = { word: string; sourceLang: Lang; targetLang: Lang }
 export type ForgeStage = 'search' | 'analysis' | 'magic'
 export type SilverBar = z.infer<typeof generationSchema> & {
+  // cost 由 schema 推导为可选，仅兼容旧记录；新生成及前端不使用。
   provider?: string // 实际模型名；历史记录允许缺省。
   id: string; frontLang: Lang; backLang: Lang; citations: Citation[]
   endorse: number; challenge: number; notes: string[]; createdAt: string

@@ -96,7 +96,7 @@ async function main() {
   }
   for (let index = 0; index < Math.max(cached.result.lost.length, fresh?.lost.length || 0); index++)
     rows.push(['lost ' + (index + 1) + ' 与引用原文', layerText(cached.result.lost[index]), layerText(fresh?.lost[index])])
-  for (const field of ['magic', 'cost', 'answer'] as const)
+  for (const field of ['magic', 'answer'] as const)
     rows.push([field, cached.result[field], fresh?.[field] || '—'])
   rows.push(['引用 ID 校验', oldValidation.valid ? JSON.stringify(oldValidation.unknownIds) : '无法校验',
     newValidation.valid ? JSON.stringify(newValidation.unknownIds) : '无法校验'])
