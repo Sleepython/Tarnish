@@ -18,6 +18,8 @@ API 网络保护不依赖 LIVE_MODE：同 IP 每分钟最多 300 次 API 请求�
 
 重建前备份 `.env`、Caddyfile 和运行时 data，保留旧镜像/旧容器用于回滚。新镜像先在隔离网络验证健康接口、首页和缓存文件，不调用业务生成。旧容器停机后启动新容器，避免同时写同一数据目录：
 
+**Docker env-file 与 dotenv 格式不同：** Docker 不移除值外的引号。此次发现旧容器将 LLM_PROVIDER、模型地址、模型名、鉴权头及主/备用密钥的引号也读进了值，演示缓存掩盖了该问题。生产文件已按 dotenv 解析后的值规范为无外层引号的 `NAME=value`；不要直接把带引号的开发 `.env` 再覆盖上去。转换在服务器内存中进行，不打印内容，拒绝含换行或 NUL 的值，输出权限 600。发布时对照 dotenv 解析后的原文件验证真实模型/采样/密钥值一致，而不是对照旧容器的错误引号值。
+
 ```sh
 docker run -d --name silver --restart unless-stopped --network web-proxy \
   --env-file /opt/silver/.env \
@@ -69,6 +71,8 @@ silver.icarusea.qzz.io {
 CloudBase SDK 4.2.1 仍锁定 Axios 0.27.2，根 package.json 对该依赖定向覆盖到已修复的 0.35.0，不升级 SDK 的其他接口；file 模式无云数据库请求。已检查 SDK 可加载、完整回归与构建；云端资源到期，未进行真实 CloudBase 读写，恢复 CloudBase 部署时需额外验收。Axios 0.x 的新版包含更严格的参数校验。[官方发布说明](https://github.com/axios/axios/releases/tag/v0.35.0)
 
 Express 隐藏版本响应头，增加 nosniff、禁止被嵌入、Referrer-Policy、Permissions-Policy；生产启用仅允许本站脚本/连接/字体的 CSP。保留内联样式以兼容现有 React 样式，不允许内联脚本。HTML 仍 no-store，哈希静态资源长缓存。
+
+2026-11-20 已部署代码提交 `999c7f9`，容器 healthy。19 根银库、12 份问答缓存及全部 14 个运行文件的切换前后哈希一致；DEMO_MODE=false、LIVE_MODE=true、日限额 300/80 已确认。dav 返回原有的 401，money/static 返回 200。备份与只读验收结果位于服务器 `/opt/silver-backup-999c7f9/`，旧的演示容器 `silver-rollback-999c7f9` 已停止且取消自动重启，留作回滚；该备份包含敏感配置，禁止公开或提交 Git。未进行真实生成/检索/追问测试，以上结论不等于实测上游业务接口可用。
 
 ## CloudBase 云托管（历史说明）
 
