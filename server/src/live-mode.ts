@@ -11,8 +11,8 @@ export class DeviceLimitError extends Error {
     ? '同一设备每分钟最多刻 6 根新银条，请稍后再试；缓存银条仍可查看。'
     : '同一设备每分钟最多追问 3 次，请稍后再试；已有回答仍可查看。') }
 }
-export function deviceId(header: string | undefined) {
-  if (!liveMode()) return undefined
+export function deviceId(header: string | undefined, required = false) {
+  if (!liveMode() && !required) return undefined
   if (!header || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(header)) throw new DeviceError()
   return digest(header)
 }

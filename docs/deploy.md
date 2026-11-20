@@ -1,4 +1,76 @@
-# CloudBase 云托管
+# 部署
+
+## VPS 现场模式与安全加固（2026-11-20）
+
+当前发布目标是 `https://silver.icarusea.qzz.io`，通过 `ssh dmit` 管理。下面的 CloudBase 章节保留为历史部署说明，不代表当前线上状态。
+
+VPS 使用 `STORE=file`、`DEMO_MODE=false`、`LIVE_MODE=true`。既有银库和问答缓存优先返回；新词可以生成。每天最多 300 次新刻银、80 次新追问；每设备每分钟分别 6 次和 3 次。限额按北京时间日期计算，失败请求也占预留额度。必须保持单个 Node 进程/单个 Silver 容器。现场模式不是登录验证，设备编号可以重置，不能当作实名或强身份凭据。
+
+新增 `TRUST_PROXY_HOPS`：本地直连默认 0；此 VPS 配置为 1，且只允许经 Caddy 一跳访问。Silver 不映射宿主机端口。Caddy 为此站明确覆盖 `X-Forwarded-For`，应用不信任用户自报的左端 IP；不要把该设置用于有不同长度代理链或可直接访问容器的部署。[Express 官方说明](https://expressjs.com/en/guide/behind-proxies/)
+
+API 网络保护不依赖 LIVE_MODE：同 IP 每分钟最多 300 次 API 请求，其中写请求最多 60 次、投票最多 30 次；写请求并发最多每 IP 12 个、全局 24 个。超限 HTTP 429、Retry-After 60 秒；健康检查豁免。计数在内存中有界保存，重启会重置 IP 窗口；原有每日额度和设备限额仍持久化。共享校园/会场出口的用户会共享 IP 限额，大规模活动需要据实际流量调整，不能简单关闭保护。
+
+独立 `/api/search` 仅用于本地开发，在生产、演示或现场模式一律 403。服务端投票在所有模式都要求设备编号并去重；说明最多 500 字，每条银条最多 200 条新说明，已存历史说明不清理。达到数量上限时仍可以不填说明投票。
+
+### VPS 发布与回滚
+
+只上传 `git archive HEAD` 的文件，排除 `.env`、未跟踪文件和 node_modules。生产 `.env` 权限保持 600；保留 LLM_API_KEY、FALLBACK_LLM_API_KEY、ZHIHU_ACCESS_SECRET 等正在使用的后端凭据。file 模式移除 TCB_ENV_ID、TCB_SECRET_ID、TCB_SECRET_KEY、CLOUDBASE_APIKEY 及仅供对比脚本的 MIMO_API_KEY，不修改主/备用模型和采样参数。
+
+重建前备份 `.env`、Caddyfile 和运行时 data，保留旧镜像/旧容器用于回滚。新镜像先在隔离网络验证健康接口、首页和缓存文件，不调用业务生成。旧容器停机后启动新容器，避免同时写同一数据目录：
+
+```sh
+docker run -d --name silver --restart unless-stopped --network web-proxy \
+  --env-file /opt/silver/.env \
+  --memory=768m --memory-swap=768m --cpus=1 --pids-limit=128 \
+  --read-only --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+  --log-driver=json-file --log-opt max-size=10m --log-opt max-file=3 \
+  -v /opt/silver/data/bars:/app/server/data/bars \
+  -v /opt/silver/data/search-cache:/app/server/data/search-cache \
+  -v /opt/silver/data/forge-cache:/app/server/data/forge-cache \
+  silver:<commit>
+```
+
+问答缓存位于 forge-cache，不能覆盖；内置演示、银库和存档留在镜像里，禁止挂载整个 server/data。容器仍以 node 用户运行。更改 `.env` 后必须重建容器，`docker restart` 不重新读取 env-file。[Docker 资源限制说明](https://docs.docker.com/engine/containers/resource_constraints/)
+
+Caddyfile 位于 `/opt/obsidian-webdav/Caddyfile`，是单文件绑定挂载。仅修改 Silver 站点块，保留 inode 和其他站点原文，先备份、validate 再 reload，禁止 restart Caddy：
+
+```caddyfile
+silver.icarusea.qzz.io {
+    header Strict-Transport-Security "max-age=2592000"
+    log {
+        output file /data/silver-access.log {
+            mode 0600
+            roll_size 10MiB
+            roll_keep 3
+            roll_keep_for 168h
+        }
+        format filter {
+            wrap json
+            fields {
+                request>headers delete
+                request>uri delete
+                resp_headers delete
+            }
+        }
+    }
+    reverse_proxy silver:8787 {
+        header_up X-Forwarded-For {remote_host}
+    }
+}
+```
+
+访问日志只记录请求统计、来源 IP、状态与耗时，删去 URI 和请求/响应头，不记问题内容或密钥；默认单文件达到 100 MiB 才滚动，这里降为 10 MiB、最多 3 份、保留 7 天。[Caddy 日志说明](https://caddyserver.com/docs/caddyfile/directives/log)
+
+验证 `/api/health`、首页、`/api/config` 的 liveMode，以及原有 dav/money/static 站点的基线状态。安全回归使用本地临时 Store 和模拟上游，不对线上投票、生成或追问。回滚时停新 Silver 容器、恢复旧容器名并启动旧容器；数据目录原地保留，不用旧备份覆盖新产生的数据。Caddy 如需回滚，使用 `cat 备份 > 原文件` 保持 inode，然后 validate/reload。旧容器保留启动时环境；恢复 `.env` 仅为下一次重建保持一致。
+
+### 依赖与浏览器边界
+
+CloudBase SDK 4.2.1 仍锁定 Axios 0.27.2，根 package.json 对该依赖定向覆盖到已修复的 0.35.0，不升级 SDK 的其他接口；file 模式无云数据库请求。已检查 SDK 可加载、完整回归与构建；云端资源到期，未进行真实 CloudBase 读写，恢复 CloudBase 部署时需额外验收。Axios 0.x 的新版包含更严格的参数校验。[官方发布说明](https://github.com/axios/axios/releases/tag/v0.35.0)
+
+Express 隐藏版本响应头，增加 nosniff、禁止被嵌入、Referrer-Policy、Permissions-Policy；生产启用仅允许本站脚本/连接/字体的 CSP。保留内联样式以兼容现有 React 样式，不允许内联脚本。HTML 仍 no-store，哈希静态资源长缓存。
+
+## CloudBase 云托管（历史说明）
 
 ## silver-009 待发布状态（2026-11-19）
 

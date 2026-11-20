@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile, readdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import type { CacheEntry, CacheStore, ForgeInput, SilverBar, Store, Vote } from './types.js'
-import { DuplicateVoteError } from './types.js'
+import { DuplicateVoteError, checkVoteNote } from './types.js'
 import { normalizeBar, matchesInput } from '../bar-normalize.js'
 
 type StoredBar = SilverBar & { _voters?: string[] }
@@ -87,6 +87,7 @@ export class FileStore implements Store {
       const bar = await this.read(id)
       if (!bar) return undefined
       if (device && bar._voters?.includes(device)) throw new DuplicateVoteError()
+      checkVoteNote(bar, vote)
       if (device) bar._voters = [...(bar._voters ?? []), device]
       bar[vote.type]++
       if (vote.type === 'challenge' && vote.note) bar.notes.push(vote.note)

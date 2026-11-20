@@ -1,6 +1,9 @@
 {
   "name": "lost-in-translation-silver",
   "private": true,
+  "overrides": {
+    "@cloudbase/node-sdk": { "axios": "0.35.0" }
+  },
   "workspaces": [
     "client",
     "server"

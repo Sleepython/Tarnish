@@ -48,7 +48,7 @@ test('银库包含种子，旧版同词不重复展示，种子投票经 Store �
     assert.ok(rows.some(bar => bar.front === 'serendipity'))
     const id = seeds[0].id
     const voted = await (await fetch(base + '/bars/' + id + '/vote', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'endorse' }),
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Silver-Device': '11111111-1111-4111-8111-111111111111' }, body: JSON.stringify({ type: 'endorse' }),
     })).json()
     assert.equal(voted.endorse, 1)
     assert.equal((await (await fetch(base + '/bars/' + id)).json()).endorse, 1)

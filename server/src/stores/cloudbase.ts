@@ -1,7 +1,7 @@
 import cloudbase from '@cloudbase/node-sdk'
 import { digest } from '../live-mode.js'
 import { normalizeBar, sourceAliases } from '../bar-normalize.js'
-import { DuplicateVoteError, type CacheEntry, type CacheStore, type ForgeInput, type SilverBar, type Store, type Vote } from './types.js'
+import { DuplicateVoteError, checkVoteNote, type CacheEntry, type CacheStore, type ForgeInput, type SilverBar, type Store, type Vote } from './types.js'
 
 // SDK 普通 get 返回数组，事务内 doc.get 返回单个对象；不将数据库元数据返回前端。
 function publicBar(row: SilverBar & { _id?: string; _openid?: string }): SilverBar {
@@ -93,6 +93,7 @@ export class CloudBaseStore implements Store {
       const data = await getDocument(doc)
       if (!data) return undefined
       const bar = publicBar(data)
+      checkVoteNote(bar, vote)
       if (device) {
         const ballot = transaction.collection('votes').doc(digest(id + ':' + device))
         if (await getDocument(ballot)) throw new DuplicateVoteError()

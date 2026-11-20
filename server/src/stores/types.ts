@@ -21,6 +21,15 @@ export type SilverBar = z.infer<typeof generationSchema> & {
   endorse: number; challenge: number; notes: string[]; createdAt: string
 }
 export type Vote = { type: 'endorse' | 'challenge'; note?: string }
+export const VOTE_NOTE_MAX_LENGTH = 500
+export const VOTE_NOTE_MAX_COUNT = 200
+export class VoteNoteLimitError extends Error {
+  constructor() { super('说明最多 500 字，每根银条最多保存 200 条说明；说明已满时仍可不填说明投票。') }
+}
+export function checkVoteNote(bar: SilverBar, vote: Vote) {
+  if (vote.type === 'challenge' && vote.note &&
+    (vote.note.length > VOTE_NOTE_MAX_LENGTH || bar.notes.length >= VOTE_NOTE_MAX_COUNT)) throw new VoteNoteLimitError()
+}
 export class DuplicateVoteError extends Error {
   constructor() { super('这台设备已经为这根银条投过票了。') }
 }

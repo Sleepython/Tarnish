@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdtemp, rm, readdir } from 'node:fs/promises'
@@ -21,7 +22,7 @@ async function serve(store) {
     close: () => new Promise(resolve => server.close(resolve)),
     call(path, body) {
       const args = ['--silent', '--show-error', '--noproxy', '*', '--max-time', '10', '--write-out', '\n%{http_code}']
-      if (body !== undefined) args.push('-H', 'Content-Type: application/json', '--data-binary', '@-')
+      if (body !== undefined) args.push('-H', 'Content-Type: application/json', '-H', 'X-Silver-Device: ' + randomUUID(), '--data-binary', '@-')
       return new Promise((resolve, reject) => {
         const proc = execFile('curl', [...args, origin + path], (error, stdout) => {
           if (error) return reject(error)

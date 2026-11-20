@@ -39,7 +39,7 @@ export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChang
     </div>
     {editing && <form className="challenge-form" onSubmit={challenge}>
       <label>你家乡 / 你理解的意思是……
-        <textarea autoFocus rows={3} value={note} disabled={busy} onChange={event => setNote(event.target.value)} placeholder="可以补充你的理解（选填）" />
+        <textarea autoFocus rows={3} maxLength={500} value={note} disabled={busy} onChange={event => setNote(event.target.value)} placeholder="可以补充你的理解（选填，最多 500 字）" />
       </label>
       <div className="vote-actions"><button disabled={busy} className="primary">{busy ? '提交中…' : '提交质疑'}</button>
         <button type="button" disabled={busy} onClick={() => setEditing(false)}>取消</button></div>
