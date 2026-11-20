@@ -208,8 +208,6 @@ option { background: #24272e; color: #eeece7; }
 @keyframes idle-light { 0%,35% { transform:translateX(-130%); } 65%,100% { transform:translateX(130%); } }
 .forging-status { position: absolute; right: 1rem; bottom: .65rem; width: 185px; min-height: 100px; grid-template-columns: 66px minmax(0,1fr); gap: .4rem; font-size: .72rem; line-height: 1.55; color: #cacdd4; }
 .forging-status .kanshan-slot img { width: 66px; height: 90px; }
-.forge-page[data-has-result="true"] .workbench form { order: 1; padding-top: 0; }
-.forge-page[data-has-result="true"] .workbench-display { order: 2; }
 .forge-page[data-has-result="true"] .masthead { padding-top: .5rem; padding-bottom: .7rem; }
 .forge-page[data-has-result="true"] .masthead h1 { font-size: 2.8rem; }
 .result { border: 0; padding-top: .3rem; }
