@@ -4,6 +4,8 @@
 
 当前发布目标是 `https://silver.icarusea.qzz.io`，通过 `ssh dmit` 管理。下面的 CloudBase 章节保留为历史部署说明，不代表当前线上状态。
 
+2026-11-20 后续银库发布：已上线 `1e26987`（镜像 `silver:1e26987`），包含原著版囫囵吞枣与气。容器 healthy，首页和健康检查 200；现场模式、环境变量、Caddy、安全限制及数据挂载保持不变。21 个运行文件哈希一致，四根演示的 12 条预设问答缓存均有效。内置 19 根；线上另有原先生成的 `traduttore en→zh`，列表共 20 根，未清理。备份目录 `/opt/silver-backup-1e26987/`，旧容器 `silver-rollback-1e26987` 停止且禁止自动重启，回滚时保留当前数据目录。未调用任何上游业务接口。详见 [部署验收](../verification/deploy-1e26987.md)。
+
 VPS 使用 `STORE=file`、`DEMO_MODE=false`、`LIVE_MODE=true`。既有银库和问答缓存优先返回；新词可以生成。每天最多 300 次新刻银、80 次新追问；每设备每分钟分别 6 次和 3 次。限额按北京时间日期计算，失败请求也占预留额度。必须保持单个 Node 进程/单个 Silver 容器。现场模式不是登录验证，设备编号可以重置，不能当作实名或强身份凭据。
 
 新增 `TRUST_PROXY_HOPS`：本地直连默认 0；此 VPS 配置为 1，且只允许经 Caddy 一跳访问。Silver 不映射宿主机端口。Caddy 为此站明确覆盖 `X-Forwarded-For`，应用不信任用户自报的左端 IP；不要把该设置用于有不同长度代理链或可直接访问容器的部署。[Express 官方说明](https://expressjs.com/en/guide/behind-proxies/)
