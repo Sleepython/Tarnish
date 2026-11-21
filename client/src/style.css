@@ -163,7 +163,7 @@ body { background: radial-gradient(ellipse at 50% 12%, #30313866, transparent 65
 main { width: min(1200px, 92%); padding: 2rem 0 4rem; }
 button, input, select, textarea { border-radius: 7px; }
 button { min-height: 44px; background: #292c33; border-color: #565a64; transition: border-color .18s, background .18s; }
-button:hover:not(:disabled) { background: #363941; border-color: #969ca8; }
+button:hover:not(:disabled):where(:not(.ingot)) { background: #363941; border-color: #969ca8; }
 .primary { background: #1766d5; border-color: #4386e3; color: #fff; }
 .primary:hover:not(:disabled) { background: #1b5cba; }
 a { color: #c5c8d0; text-decoration: none; }
