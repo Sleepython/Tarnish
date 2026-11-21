@@ -17,11 +17,16 @@ test('选定演示版本无网络返回，serendipity 只在银库种子中', as
   t.mock.method(globalThis, 'fetch', () => { throw Error('离线验证不得访问网络') })
   const seeds = await readVaultSeeds()
   const service = new BarService(new BrowserStore())
-  for (const word of ['缘分', '捱', '居場所', 'traduttore', '气']) {
+  for (const word of ['缘分', '捱', '居場所', 'traduttore', '气', '囫囵吞枣']) {
     const bar = seeds.find(row => row.front === word)
     const result = await service.forge({ word, sourceLang: bar.frontLang, targetLang: bar.backLang })
     assert.equal(result.id, bar.id)
-    assert.equal(result.provider, word === '气' ? 'mimo-v2.6-pro' : 'deepseek-flash')
+    const originalBack = { 气: 'steam', 囫囵吞枣: 'to accept without thinking' }[word]
+    assert.equal(result.provider, originalBack ? undefined : 'deepseek-flash')
+    if (originalBack) {
+      assert.equal(result.back, originalBack)
+      assert.match(result.answer, /巴别塔/)
+    }
     assert.equal(result.fromCache, true)
     const validation = validateContent(JSON.stringify(bar), word, bar.citations)
     assert.ok(validation.valid)
@@ -59,7 +64,7 @@ test('银库包含种子，旧版同词不重复展示，种子投票经 Store �
   }
 })
 
-test('三根 C 版使用预分配 ID，旧版仅按 ID 回读，旧问答键不迁移', async () => {
+test('三根 C 版保持选版，多次替换链的旧版仍可按 ID 回读且不重复展示', async () => {
   const archive = JSON.parse(await readFile(new URL('../data/vault-archive.json', import.meta.url), 'utf8'))
   const seeds = await readVaultSeeds()
   const store = new BrowserStore()
@@ -69,16 +74,24 @@ test('三根 C 版使用预分配 ID，旧版仅按 ID 回读，旧问答键不�
   const base = 'http://127.0.0.1:' + server.address().port + '/api'
   try {
     const rows = await (await fetch(base + '/bars')).json()
+    const byOldId = new Map(archive.map(row => [row.bar.id, row]))
     for (const {bar, replacedBy} of archive) {
-      const candidate = seeds.find(row => row.id === replacedBy)
+      let currentId = replacedBy
+      const visited = new Set([bar.id])
+      while (byOldId.has(currentId)) {
+        assert.ok(!visited.has(currentId), '归档替换链不能成环')
+        visited.add(currentId)
+        currentId = byOldId.get(currentId).replacedBy
+      }
+      const candidate = seeds.find(row => row.id === currentId)
       assert.ok(candidate)
-      if (['追溯','依赖','诗歌','囫囵吞枣'].includes(bar.front)) {
+      if (['追溯','依赖','诗歌'].includes(bar.front)) {
         const selected = JSON.parse(await readFile(new URL('../../verification/vault-regen-v2/' + bar.front + '.json', import.meta.url), 'utf8')).candidate
         assert.equal(replacedBy, selected.id)
         assert.deepEqual(candidate, selected)
       }
       assert.equal(rows.filter(row => row.front === bar.front).length, 1)
-      assert.equal(rows.find(row => row.front === bar.front).id, replacedBy)
+      assert.equal(rows.find(row => row.front === bar.front).id, currentId)
       const old = await (await fetch(base + '/bars/' + bar.id)).json()
       assert.equal(old.id, bar.id)
       assert.equal(old.magic, bar.magic)
