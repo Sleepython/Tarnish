@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import type { SilverBar } from '../types'
 import CitationList from './CitationList'
-import AnswerExport from './AnswerExport'
 import KanshanPortrait from './KanshanPortrait'
 import AskZhihu from './AskZhihu'
 import SupplementNote from './SupplementNote'
@@ -19,6 +18,7 @@ export default function ResultCard({ bar, community }: { bar: SilverBar; communi
         {bar.usageScenario?.trim() && <section className="usage-scenario"><h3>使用场景</h3><p>{bar.usageScenario}</p></section>}
       </div><KanshanPortrait variant="magic" />
     </div>
+    {community}
     <section className="reveal meanings"><div className="section-heading"><h2>丢失的意义</h2><span>翻译之间的余韵</span></div>
       {bar.confidence === 'low' && <p className="notice">成色存疑，欢迎质疑</p>}
       <ol className="layers">{bar.lost.map((layer, i) => <li key={i} data-chosen={chosen === i}>
@@ -40,8 +40,7 @@ export default function ResultCard({ bar, community }: { bar: SilverBar; communi
         })}
       </li>)}</ol>
     </section>
-    <CitationList rows={bar.citations} used={used} /><AnswerExport answer={bar.answer} />
-    {community}
+    <CitationList rows={bar.citations} used={used} />
     <AskZhihu key={bar.id} bar={bar} />
   </article>
 }
