@@ -12,6 +12,7 @@ export default function KanshanPortrait({ variant }: { variant: 'magic' | 'ask' 
     <img className="kanshan-original" src={idle} alt="刘看山" width="320" height="320" />
     {enabled && <>
       <img className="kanshan-prop" src={variant === 'magic' ? magic : book} alt="" aria-hidden="true" />
+      {variant === 'ask' && <img className="kanshan-prop prop-hat" src={magic} alt="" aria-hidden="true" />}
       {variant === 'magic' && <img className="kanshan-prop prop-sparkle" src={sparkle} alt="" aria-hidden="true" />}
     </>}
   </span>

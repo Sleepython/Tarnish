@@ -41,11 +41,13 @@ export default function ForgePage() {
     finally { setBusy(false) }
   }
 
-  return <main className="forge-page" data-has-result={!!bar}><header className="masthead"><p className="eyebrow">词义的另一面 · 夜间刻银工坊</p><h1>失译之银</h1>
+  return <main className="forge-page" data-has-result={!!bar}><header className="masthead"><h1>失译之银</h1>
+    <p className="tarnish-title" lang="en">Tarnish</p>
     <p>在银条两面刻下原词和译词，看看哪些意思遗失在了翻译之间。</p>
   </header>
   <section className="workbench" aria-label="刻银台"><form onSubmit={forge}>
-    <fieldset disabled={busy}><legend>从一个词开始</legend>
+    <ForgingLoader busy={busy} error={error} result={bar} stage={stage} />
+    <fieldset disabled={busy} aria-label="输入词语与语言">
       <WordInput value={word} change={value => language({ type: 'input', value })} />
       <div className="language-pair"><LanguagePicker label="原语言" value={source} automatic={automatic}
         change={value => language({ type: 'manual', field: 'source', value })} />
@@ -57,7 +59,6 @@ export default function ForgePage() {
     {bar && <p role="status" className="status">{bar.fromCache ? cacheNotice[bar.cacheReason || ''] || '已读取缓存银条' : '银条已刻好'}</p>}
   </form><div className="workbench-display">
     <SilverBar key={bar?.id || 'blank'} bar={bar} cracked={bar && isCracked(bar)} />
-    <ForgingLoader busy={busy} error={error} result={bar} stage={stage} />
   </div></section>
   {bar && <ResultCard key={bar.id} bar={bar} community={<Community bar={bar} onChange={updated => setBar(previous => ({ ...previous, ...updated }))} />} />}
   {import.meta.env.DEV && <details className="standalone"><summary>单独检索引用</summary><CitationSearch /></details>}

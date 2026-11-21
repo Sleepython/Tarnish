@@ -50,6 +50,8 @@ verification/babel-reference/ 的五张图片是团队提供的章节整理材�
 | Noto Serif SC | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) | 本地托管 500 字重子集；保留 [OFL.txt](../client/src/assets/fonts/OFL.txt)，SIL OFL 1.1；[处理说明](../client/src/assets/fonts/README.md) |
 | OpenCC 字表 | [BYVoid/OpenCC](https://github.com/BYVoid/OpenCC) 的 TSCharacters.txt、JPShinjitaiCharacters.txt | 原样字表用于字符匹配，不改引用原文；保留 [LICENSE](../server/data/opencc/LICENSE)，Apache-2.0；[说明](../server/data/opencc/README.md) |
 
+字体许可复核：Noto Serif SC 的 OFL 1.1 允许使用、嵌入、修改及随软件分发，须保留版权和许可声明，不能将字体本身单独出售。当前唯一随网页分发的字体是上述 Noto Serif SC 子集；其余字体名是系统回退。生产包也附带 [许可证副本](../client/public/licenses/NotoSerifSC-OFL.txt)，路径 `/licenses/NotoSerifSC-OFL.txt`。这不替代刘看山素材等其他内容各自的授权。
+
 ## 主要开源组件
 
 以下版本来自本次干净安装的 package-lock.json 与安装包元数据；不是对最新版本的推荐。许可证原文随对应 npm 包分发，依赖锁文件记录传递依赖与确切版本。
