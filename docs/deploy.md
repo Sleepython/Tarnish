@@ -111,4 +111,4 @@ silver.example.com {
 
 CloudBase 适配实现与相关脚本仍在仓库，但不是当前默认部署方案。恢复 STORE=cloudbase 前需确认资源与凭据可用，并重新验收真实读写；不能以本地测试替代云端验收。历史平台研究和实验不作为当前平台政策承诺。
 
-最近的发布记录见 [结果区顺序调整验收](../verification/deploy-b074b91.md)；此前的 [Tarnish 页面更新验收](../verification/deploy-cd25655.md)、[银库发布验收](../verification/deploy-1e26987.md) 和 [现场模式安全验证](../verification/security-live.md) 保留作为历史记录。这些结论注明了验证日期，不表示每次读到文档时线上状态都已重新检查。
+最近的发布记录见 [银条翻转底色修复验收](../verification/deploy-65cfbc9.md)；此前的 [结果区顺序调整验收](../verification/deploy-b074b91.md)、[Tarnish 页面更新验收](../verification/deploy-cd25655.md)、[银库发布验收](../verification/deploy-1e26987.md) 和 [现场模式安全验证](../verification/security-live.md) 保留作为历史记录。这些结论注明了验证日期，不表示每次读到文档时线上状态都已重新检查。
