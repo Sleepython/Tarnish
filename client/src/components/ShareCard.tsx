@@ -26,7 +26,7 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
   const source = [shareSource(bar), bar.confidence === 'low' ? '成色存疑' : '', cracked ? '意义仍在讨论中' : ''].filter(Boolean).join(' · ')
   return <div className="share-card-stage" aria-hidden="true">
     <div className="share-card" ref={cardRef}>
-      <header className="share-card-brand">失译之银 <span lang="en">Tarnish</span></header>
+      <header className="share-card-brand"><span>失译之银 <span lang="en">Tarnish</span></span><span className="share-brand-rule" /></header>
       {dedication && <p className="share-dedication">送给 {dedication}</p>}
       <div className="share-faces">
         <Face term={bar.front} language={languages[bar.frontLang]} cracked={cracked} />
