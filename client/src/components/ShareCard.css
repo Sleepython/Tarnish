@@ -25,14 +25,15 @@
 .share-spell h3 { color:#c9a96a; }
 .share-spell p { margin-top:16px; font:500 38px/1.45 "Noto Serif SC",serif; color:#e6cf9a; overflow-wrap:anywhere; }
 .share-card-evidence { font-size:22px; line-height:1.5; color:#8d9099; overflow-wrap:anywhere; }
-.share-card-footer { margin-top:32px; padding-top:32px; border-top:1px solid #535862; display:flex; align-items:flex-start; justify-content:flex-end; gap:32px; }
-.share-footer-copy { flex:0 1 auto; min-width:0; padding-top:10px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right; }
+.share-card-footer { margin-top:32px; padding:32px 24px 0; border-top:1px solid #535862; display:flex; align-items:flex-start; justify-content:space-between; gap:32px; }
+.share-footer-copy { flex:0 1 auto; min-width:0; padding-top:10px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; text-align:left; }
 .share-qr { flex:none; border:1px solid #484f5b; border-radius:14px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 18px 32px -20px #000b; }
 .share-qr-code { background:linear-gradient(115deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#b4b8c0 80%,#d9dbe0); mask-size:100% 100%; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; -webkit-mask-repeat:no-repeat; }
 .share-qr-code img { opacity:0; }
 .share-card-footer img { display:block; width:200px; height:200px; image-rendering:pixelated; }
 .share-card-footer p { font-size:26px; color:#d9dbe0; }
-.share-card .share-footer-wordmark { font-size:26px; }
+.share-card .share-footer-wordmark { font-size:26px; color:#d9dbe0; }
+.share-card .share-footer-wordmark .wordmark-en { font-size:1em; color:inherit; }
 .share-card-footer .share-footer-invite { color:#8d9099; font-size:22px; }
 .share-card [class],.share-card p,.share-card h3,.share-card strong { font-variant-numeric:lining-nums; }
 .share-preview { display:block; width:100%; max-width:360px; height:auto; margin:0 auto 16px; border-radius:6px; }
