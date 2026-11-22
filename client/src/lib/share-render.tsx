@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import type { SilverBar } from '../types'
 import ShareCard from '../components/ShareCard'
-import { isSafari, shareMeanings, shareSource, fitShareSource } from './share-card'
+import { isSafari, shareMeanings, shareSource, fitShareSource, shareExportDate } from './share-card'
 import { isCracked } from './purity'
 import fontUrl from '../assets/fonts/NotoSerifSC-500.woff2?url'
 
@@ -17,9 +17,9 @@ const dataUrl = (blob: Blob) => new Promise<string>((resolve, reject) => {
   reader.onerror = () => reject(Error('图片读取失败'))
   reader.readAsDataURL(blob)
 })
-export function cardKey(bar: SilverBar, dedication: string, url: string) {
+export function cardKey(bar: SilverBar, dedication: string, url: string, exportDate = shareExportDate()) {
   return JSON.stringify([bar.id, bar.front, bar.back, bar.frontLang, bar.backLang, shareMeanings(bar),
-    bar.magic, shareSource(bar), bar.confidence, isCracked(bar), dedication, url])
+    bar.magic, shareSource(bar), bar.confidence, isCracked(bar), dedication, url, exportDate])
 }
 export const cachedCard = (key: string) => cache.get(key)
 function fit(node: HTMLElement) {
@@ -44,7 +44,7 @@ function fit(node: HTMLElement) {
   }
   if (footer.getBoundingClientRect().bottom > bottom() + 1 || node.scrollHeight > 1440) throw Error('卡片内容过长')
 }
-async function render(bar: SilverBar, dedication: string, url: string): Promise<CardImage> {
+async function render(bar: SilverBar, dedication: string, url: string, exportDate: string): Promise<CardImage> {
   const [image, qr] = await Promise.all([import('html-to-image'), import('qrcode')])
   await document.fonts.ready
   await document.fonts.load('500 46px "Noto Serif SC"', bar.front + bar.back + bar.magic)
@@ -54,7 +54,7 @@ async function render(bar: SilverBar, dedication: string, url: string): Promise<
   const root = createRoot(host)
   let node: HTMLDivElement | null = null
   try {
-    flushSync(() => root.render(<ShareCard bar={bar} dedication={dedication} qr={qrUrl} cardRef={el => { node = el }} />))
+    flushSync(() => root.render(<ShareCard bar={bar} dedication={dedication} qr={qrUrl} exportDate={exportDate} cardRef={el => { node = el }} />))
     if (!node) throw Error('卡片未就绪')
     const card = node as HTMLDivElement
     await Promise.all([...card.querySelectorAll('img')].map(img => img.decode()))
@@ -74,11 +74,12 @@ async function render(bar: SilverBar, dedication: string, url: string): Promise<
   } finally { root.unmount(); host.remove() }
 }
 export function renderCard(bar: SilverBar, dedication: string, url: string) {
-  const key = cardKey(bar, dedication, url)
+  const exportDate = shareExportDate()
+  const key = cardKey(bar, dedication, url, exportDate)
   const hit = cache.get(key)
   if (hit) return Promise.resolve(hit)
   if (pending.has(key)) return pending.get(key)!
-  const task = queue.then(() => render(bar, dedication, url)).then(image => {
+  const task = queue.then(() => render(bar, dedication, url, exportDate)).then(image => {
     cache.set(key, image)
     while (cache.size > 8) cache.delete(cache.keys().next().value!)
     return image

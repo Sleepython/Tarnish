@@ -1,9 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cardMeaning, dedicationText, shareMeanings, shareSource, fitShareSource, shareUrl, shareFilename, saveMode, isSafari } from '../src/lib/share-card.ts'
+import { cardMeaning, dedicationText, shareMeanings, shareSource, fitShareSource, shareExportDate, shareUrl, shareFilename, saveMode, isSafari } from '../src/lib/share-card.ts'
 
 const row = (id, votes, extra = {}) => ({ id, votes, author: '作者', question: '词的意思', url: `https://www.zhihu.com/question/1/answer/${id}`, type: 'Answer', source: 'zhihu_search', ...extra })
 const bar = extra => ({ id: 'bar-1', front: '词', lost: [{ meaning: '第一层', cite: ['a'] }, { meaning: '第二层', cite: ['b'] }, { meaning: '第三层', cite: [] }], citations: [row('a', 10), row('b', 20)], ...extra })
+
+test('分享日期按北京时间跨日，日期补零且不带前缀', () => {
+  assert.equal(shareExportDate(new Date('2026-11-21T15:59:59Z')), '2026-11-21')
+  assert.equal(shareExportDate(new Date('2026-11-21T16:00:00Z')), '2026-11-22')
+  assert.equal(shareExportDate(new Date('2026-12-31T16:00:00Z')), '2027-01-01')
+})
 
 test('底栏出处只按完整作者名截断，不添加省略号，保留所有状态', () => {
   const base = '出自 3 位知乎答主的讨论'

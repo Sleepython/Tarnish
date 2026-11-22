@@ -1,6 +1,11 @@
 import type { SilverBar, Citation } from '../types'
 
 export const characters = (text: string) => Array.from(text)
+export function shareExportDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now)
+  const part = (type: string) => parts.find(item => item.type === type)!.value
+  return `${part('year')}-${part('month')}-${part('day')}`
+}
 export const dedicationText = (text: string) => characters(text.replace(/[\r\n\t]/g, ' ')).slice(0, 20).join('')
 function outsideQuotes(text: string[], punctuation: string) {
   const pairs: Record<string, string> = { '“': '”', '「': '」', '‘': '’', '"': '"' }

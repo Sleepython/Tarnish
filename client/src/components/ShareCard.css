@@ -24,7 +24,7 @@
 .share-spell:first-child { margin-top:0; }
 .share-spell h3 { color:#c9a96a; }
 .share-spell p { margin-top:16px; font:500 38px/1.45 "Noto Serif SC",serif; color:#e6cf9a; overflow-wrap:anywhere; }
-.share-card-evidence { width:100%; font:400 22px/1.5 system-ui,sans-serif; color:#8d9099; white-space:nowrap; overflow:hidden; }
+.share-card-evidence,.share-card-date { width:100%; font:400 22px/1.5 system-ui,sans-serif; color:#8d9099; white-space:nowrap; overflow:hidden; }
 /* 与正文已有的 36px 下留白合计至少 56px；紧凑模式对应 12px + 44px。 */
 .share-card-footer { margin-top:20px; padding:40px 0 0; border-top:1px solid #535862; display:flex; align-items:flex-start; justify-content:space-between; gap:32px; }
 .share-footer-copy { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:12px; text-align:left; }
