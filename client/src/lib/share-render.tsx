@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import type { SilverBar } from '../types'
 import ShareCard from '../components/ShareCard'
-import { isSafari, shareMeanings, shareSource } from './share-card'
+import { isSafari, shareMeanings, shareSource, fitShareSource } from './share-card'
 import { isCracked } from './purity'
 import fontUrl from '../assets/fonts/NotoSerifSC-500.woff2?url'
 
@@ -23,6 +23,11 @@ export function cardKey(bar: SilverBar, dedication: string, url: string) {
 }
 export const cachedCard = (key: string) => cache.get(key)
 function fit(node: HTMLElement) {
+  const source = node.querySelector<HTMLElement>('.share-card-evidence')!
+  source.textContent = fitShareSource(source.dataset.source!, source.dataset.sourceStatus!, text => {
+    source.textContent = text
+    return source.scrollWidth <= source.clientWidth
+  })
   for (const term of node.querySelectorAll<HTMLElement>('[data-fit="term"]')) {
     let size = parseFloat(getComputedStyle(term).fontSize)
     const available = term.parentElement!.clientWidth - 64
@@ -32,7 +37,7 @@ function fit(node: HTMLElement) {
   const footer = node.querySelector<HTMLElement>('.share-card-footer')!
   const magic = node.querySelector<HTMLElement>('[data-fit="magic"]')!
   let size = parseFloat(getComputedStyle(magic).fontSize)
-  const bottom = () => node.getBoundingClientRect().top + 1440 - 58
+  const bottom = () => node.getBoundingClientRect().bottom - parseFloat(getComputedStyle(node).paddingBottom)
   while (footer.getBoundingClientRect().bottom > bottom() && size > 34) magic.style.fontSize = --size + 'px'
   if (footer.getBoundingClientRect().bottom > bottom() + 1) {
     node.dataset.compact = 'true'
@@ -43,7 +48,7 @@ async function render(bar: SilverBar, dedication: string, url: string): Promise<
   const [image, qr] = await Promise.all([import('html-to-image'), import('qrcode')])
   await document.fonts.ready
   await document.fonts.load('500 46px "Noto Serif SC"', bar.front + bar.back + bar.magic)
-  const qrUrl = await qr.toDataURL(url, { width: 200, margin: 4, errorCorrectionLevel: 'M', color: { dark: '#ffffffff', light: '#00000000' } })
+  const qrUrl = await qr.toDataURL(url, { width: 158, margin: 4, errorCorrectionLevel: 'M', color: { dark: '#ffffffff', light: '#00000000' } })
   const host = document.createElement('div')
   document.body.appendChild(host)
   const root = createRoot(host)

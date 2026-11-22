@@ -51,6 +51,16 @@ export function shareSource(bar: SilverBar) {
   const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
   return `出自 ${authors.size} 位知乎答主的讨论${author && author !== '知乎用户' ? ' · @' + author + (authors.size > 1 ? ' 等' : '') : ''}`
 }
+export function fitShareSource(source: string, status: string, fits: (text: string) => boolean) {
+  const withStatus = (text: string) => [text, status].filter(Boolean).join(' · ')
+  const full = withStatus(source)
+  if (fits(full)) return full
+  // 目前只署名最高赞答主；放不下时整段移除，不切开名字或省略状态。
+  const authorStart = source.indexOf(' · @')
+  const shorter = withStatus(authorStart < 0 ? source : source.slice(0, authorStart))
+  if (fits(shorter)) return shorter
+  throw Error('出处行无法排入图片')
+}
 export const shareUrl = (id: string, origin: string) => new URL('/#/bars/' + encodeURIComponent(id), origin).href
 export const shareFilename = (word: string) => '失译之银-' + (word.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().slice(0, 80) || '银条') + '.png'
 export function saveMode(ua: string, canShareFiles: boolean, touchPoints = 0): 'wechat' | 'share' | 'download' {
