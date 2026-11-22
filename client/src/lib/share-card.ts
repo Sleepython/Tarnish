@@ -2,18 +2,39 @@ import type { SilverBar, Citation } from '../types'
 
 export const characters = (text: string) => Array.from(text)
 export const dedicationText = (text: string) => characters(text.replace(/[\r\n\t]/g, ' ')).slice(0, 20).join('')
-export function shorten(text: string, limit = 60) {
-  const clean = text.trim()
-  if (characters(clean).length <= limit) return clean
-  const head = characters(clean).slice(0, limit).join('')
-  const end = [...head.matchAll(/[。！？.!?；;]/g)].at(-1)?.index
-  return (end === undefined ? head.trimEnd() : head.slice(0, end + 1)) + '……'
+function outsideQuotes(text: string[], punctuation: string) {
+  const pairs: Record<string, string> = { '“': '”', '「': '」', '‘': '’', '"': '"' }
+  const stack: string[] = [], positions: number[] = []
+  text.forEach((char, index) => {
+    if (char === stack.at(-1)) stack.pop()
+    else if (pairs[char]) stack.push(pairs[char])
+    else if (!stack.length && punctuation.includes(char)) positions.push(index)
+  })
+  return positions
+}
+export function cardMeaning(text: string): string | undefined {
+  const clean = text.trim().replace(
+    /^(?:翻译成|译成|译为)\s*(?:“[^”]*”|「[^」]*」|"[^"]*"|‘[^’]*’|[^，,]*?)\s*后\s*[，,]\s*(?:丢掉了|丢失了|失去了|少了)?\s*/, ''
+  ).replace(/…+|\.{3,}/g, '')
+  const chars = characters(clean)
+  const end = outsideQuotes(chars, '：；。')[0] ?? chars.length
+  let result = chars.slice(0, end)
+  if (result.length > 48) {
+    const comma = outsideQuotes(result, '，、').filter(index => index <= 48).at(-1)
+    if (comma === undefined) return undefined
+    result = result.slice(0, comma)
+  }
+  return result.join('').trim().replace(/[，、；：。！？,.!?;:]+$/u, '').trim() || undefined
 }
 export function shareMeanings(bar: SilverBar) {
   const valid = (i: unknown): i is number => Number.isInteger(i) && Number(i) >= 0 && Number(i) < bar.lost.length
-  const preferred = valid(bar.selected_lost) ? bar.selected_lost : valid(bar.chosen_lost) ? bar.chosen_lost : undefined
-  const indexes = [...new Set([...(preferred === undefined ? [] : [preferred]), ...bar.lost.map((_, i) => i)])].slice(0, 2)
-  return indexes.map(i => shorten(bar.lost[i].meaning))
+  const preferred = valid(bar.selected_lost) ? bar.selected_lost : valid(bar.chosen_lost) ? bar.chosen_lost : 0
+  // 无法在完整分句处收短时，依次尝试下一层；不截出半句话。
+  for (let offset = 0; offset < bar.lost.length; offset++) {
+    const meaning = cardMeaning(bar.lost[(preferred + offset) % bar.lost.length].meaning)
+    if (meaning) return [meaning]
+  }
+  return []
 }
 function onZhihu(row: Citation) {
   if (row.source === 'local') return false
@@ -25,8 +46,9 @@ export function shareSource(bar: SilverBar) {
   const rows = [...new Map(bar.citations.filter(row => used.has(row.id) && onZhihu(row)).map(row => [row.id, row])).values()]
   rows.sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
   if (!rows.length) return '暂无知乎出处，欢迎补充'
-  const row = rows[0], title = shorten(row.question, 28), author = shorten(row.author || '知乎用户', 12)
-  return `依据 ${author === '知乎用户' ? '' : '@' + author}《${title}》等 ${rows.length} 条知乎讨论`
+  const author = (rows[0].author || '').trim()
+  const authors = new Set(rows.map(row => row.author?.trim() && row.author.trim() !== '知乎用户' ? row.author.trim() : row.id))
+  return `出自 ${authors.size} 位知乎答主的讨论${!author || author === '知乎用户' ? '' : ' · @' + author}`
 }
 export const shareUrl = (id: string, origin: string) => new URL('/#/bars/' + encodeURIComponent(id), origin).href
 export const shareFilename = (word: string) => '失译之银-' + (word.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().slice(0, 80) || '银条') + '.png'

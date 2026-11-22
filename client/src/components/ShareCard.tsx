@@ -5,10 +5,11 @@ import { isCracked } from '../lib/purity'
 import { shareMeanings, shareSource, characters } from '../lib/share-card'
 import './ShareCard.css'
 
-function Face({ term, language, cracked, side }: { term: string; language: string; cracked: boolean; side: string }) {
-  const size = characters(term).length <= 6 ? 94 : characters(term).length <= 12 ? 72 : 54
-  return <div className="share-metal">
-    <span className="share-metal-caption">{language} · {side}</span>
+function Face({ term, language, cracked = false, back = false }: { term: string; language: string; cracked?: boolean; back?: boolean }) {
+  const length = characters(term).length
+  const size = back ? length <= 6 ? 80 : length <= 12 ? 64 : 48 : length <= 6 ? 140 : length <= 12 ? 100 : 68
+  return <div className={'share-metal ' + (back ? 'share-metal-back' : 'share-metal-front')}>
+    <span className="share-metal-caption">{language} · {back ? '背面' : '正面'}</span>
     <strong data-fit="term" style={{ fontSize: size }}>{term}</strong>
     {cracked && <svg className="share-fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
       <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
@@ -20,23 +21,23 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
   bar: SilverBar; dedication: string; qr: string; cardRef: Ref<HTMLDivElement>
 }) {
   const cracked = isCracked(bar)
+  const meaning = shareMeanings(bar)[0]
+  const magicSize = characters(bar.magic).length <= 30 ? 52 : characters(bar.magic).length <= 45 ? 44 : 38
+  const source = [shareSource(bar), bar.confidence === 'low' ? '成色存疑' : '', cracked ? '意义仍在讨论中' : ''].filter(Boolean).join(' · ')
   return <div className="share-card-stage" aria-hidden="true">
     <div className="share-card" ref={cardRef}>
-      <header className="share-card-brand"><span>失译之银 <span lang="en">Tarnish</span></span><span className="share-brand-rule" /></header>
+      <header className="share-card-brand">失译之银 <span lang="en">Tarnish</span></header>
       {dedication && <p className="share-dedication">送给 {dedication}</p>}
       <div className="share-faces">
-        <Face term={bar.front} language={languages[bar.frontLang]} cracked={cracked} side="正面" />
-        <div className="share-translation"><span />译作<span /></div>
-        <Face term={bar.back} language={languages[bar.backLang]} cracked={cracked} side="背面" />
+        <Face term={bar.front} language={languages[bar.frontLang]} cracked={cracked} />
+        <Face term={bar.back} language={languages[bar.backLang]} back />
       </div>
-      <section className="share-meanings"><h3>翻译之间，丢失了</h3>
-        {shareMeanings(bar).map((meaning, i) => <p key={i}><span className="share-number">0{i + 1}</span><span>{meaning}</span></p>)}
-      </section>
-      <section className="share-spell"><h3>银条的魔法</h3><p data-fit="magic">{bar.magic}</p></section>
-      <div className="share-card-evidence"><p>{shareSource(bar)}</p>
-        {(cracked || bar.confidence === 'low') && <p className="share-card-status">{[bar.confidence === 'low' ? '成色存疑' : '', cracked ? '这根银条的意义仍在讨论中' : ''].filter(Boolean).join(' · ')}</p>}
+      <div className="share-story">
+        {meaning && <section className="share-meanings"><h3>翻译之间，丢失了</h3><p>{meaning}</p></section>}
+        <section className="share-spell"><h3>于是这根银条能</h3><p data-fit="magic" style={{ fontSize: magicSize }}>{bar.magic}</p></section>
       </div>
-      <footer className="share-card-footer"><img src={qr} width="168" height="168" alt="" />
+      <div className="share-card-evidence"><p>{source}</p></div>
+      <footer className="share-card-footer"><div className="share-qr"><img src={qr} width="168" height="168" alt="" /></div>
         <div><p>扫码看这根银条的知乎出处</p><p>也刻一根你自己的</p></div>
       </footer>
     </div>
