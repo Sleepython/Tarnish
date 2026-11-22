@@ -20,7 +20,7 @@
 .share-story { flex:1 0 auto; padding:20px 0 24px; display:flex; flex-direction:column; justify-content:center; }
 .share-dedication ~ .share-story { padding-bottom:8px; }
 .share-card h3 { font:400 24px/1.5 system-ui,sans-serif; color:#8d9099; }
-.share-meanings p { margin-top:16px; font-size:34px; line-height:1.5; overflow-wrap:anywhere; text-wrap:balance; }
+.share-meanings p { margin-top:16px; font-size:34px; line-height:1.5; overflow-wrap:anywhere; }
 .share-spell { margin-top:48px; }
 .share-spell:first-child { margin-top:0; }
 .share-spell h3 { color:#c9a96a; }
