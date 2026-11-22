@@ -7,7 +7,7 @@ import './ShareCard.css'
 
 function Face({ term, language, cracked = false, back = false }: { term: string; language: string; cracked?: boolean; back?: boolean }) {
   const length = characters(term).length
-  const size = back ? length <= 6 ? 80 : length <= 12 ? 64 : 48 : length <= 6 ? 140 : length <= 12 ? 100 : 68
+  const size = length <= 6 ? 94 : length <= 12 ? 72 : 54
   return <div className={'share-metal ' + (back ? 'share-metal-back' : 'share-metal-front')}>
     <span className="share-metal-caption">{language} · {back ? '背面' : '正面'}</span>
     <strong data-fit="term" style={{ fontSize: size }}>{term}</strong>
@@ -30,6 +30,7 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
       {dedication && <p className="share-dedication">送给 {dedication}</p>}
       <div className="share-faces">
         <Face term={bar.front} language={languages[bar.frontLang]} cracked={cracked} />
+        <div className="share-translation"><span />译作<span /></div>
         <Face term={bar.back} language={languages[bar.backLang]} back />
       </div>
       <div className="share-story">
