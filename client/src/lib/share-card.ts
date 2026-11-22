@@ -46,9 +46,10 @@ export function shareSource(bar: SilverBar) {
   const rows = [...new Map(bar.citations.filter(row => used.has(row.id) && onZhihu(row)).map(row => [row.id, row])).values()]
   rows.sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
   if (!rows.length) return '暂无知乎出处，欢迎补充'
-  const author = (rows[0].author || '').trim()
-  const authors = new Set(rows.map(row => row.author?.trim() && row.author.trim() !== '知乎用户' ? row.author.trim() : row.id))
-  return `出自 ${authors.size} 位知乎答主的讨论${!author || author === '知乎用户' ? '' : ' · @' + author}`
+  const name = (row: Citation) => (row.author || '').trim().replace(/^@+/, '').trim()
+  const named = [...new Set(rows.map(name).filter(author => author && author !== '知乎用户'))]
+  const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
+  return `出自 ${authors.size} 位知乎答主的讨论${named.length ? ' · ' + named.map(author => '@' + author).join('、') : ''}`
 }
 export const shareUrl = (id: string, origin: string) => new URL('/#/bars/' + encodeURIComponent(id), origin).href
 export const shareFilename = (word: string) => '失译之银-' + (word.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().slice(0, 80) || '银条') + '.png'

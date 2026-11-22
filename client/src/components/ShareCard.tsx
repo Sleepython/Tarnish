@@ -38,8 +38,9 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
         <section className="share-spell"><h3>于是这根银条能</h3><p data-fit="magic" style={{ fontSize: magicSize }}>{bar.magic}</p></section>
       </div>
       <div className="share-card-evidence"><p>{source}</p></div>
-      <footer className="share-card-footer"><div className="share-qr"><img src={qr} width="168" height="168" alt="" /></div>
-        <div><p>扫码看这根银条的知乎出处</p><p>也刻一根你自己的</p></div>
+      <footer className="share-card-footer">
+        <div className="share-footer-copy"><p>扫码看这根银条的知乎出处</p><p>也刻一根你自己的</p></div>
+        <div className="share-qr"><img src={qr} width="168" height="168" alt="" /></div>
       </footer>
     </div>
   </div>
