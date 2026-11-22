@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { voteBar } from '../api'
+import ShareButton from './ShareButton'
 import type { SilverBar, Vote } from '../types'
 
 export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChange: (bar: SilverBar) => void }) {
@@ -36,6 +37,7 @@ export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChang
     <div className="vote-actions">
       <button disabled={busy} onClick={() => void vote('endorse')}>认可 · {bar.endorse}</button>
       <button disabled={busy} aria-expanded={editing} onClick={() => setEditing(true)}>质疑 · {bar.challenge}</button>
+      <ShareButton bar={bar} />
     </div>
     {editing && <form className="challenge-form" onSubmit={challenge}>
       <label>你家乡 / 你理解的意思是……
