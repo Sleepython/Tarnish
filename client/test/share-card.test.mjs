@@ -23,7 +23,7 @@ test('兼容旧单值选层；无效索引与候选数组不会被猜成最终�
 })
 test('仅统计被引用且可定位到知乎的条目，文章与回答平等，按赞同排序', () => {
   const b = bar({ citations: [row('a', 10), row('b', 20, { author: '旺财', type: 'Article', url: 'https://zhuanlan.zhihu.com/p/123', question: '一篇文章' }), row('c', 9999)] })
-  assert.equal(shareSource(b), '出自 2 位知乎答主的讨论 · @旺财、@作者')
+  assert.equal(shareSource(b), '出自 2 位知乎答主的讨论 · @旺财 等')
 })
 test('过滤本地语料与伪知乎域名，重复 ID 只计一次', () => {
   assert.equal(shareSource(bar({ citations: [row('a', 10, { source: 'local' }), row('b', 100, { url: 'https://zhihu.com.evil.test/123' })] })), '暂无知乎出处，欢迎补充')
@@ -36,12 +36,14 @@ test('匿名来源不带 @，不显示标题；已知同名作者合并计数', 
   assert.equal(shareSource(bar()), '出自 1 位知乎答主的讨论 · @作者')
 })
 
-test('最高赞匿名时仍列出其他具名答主，去掉已有 @ 并合并同名署名', () => {
+test('只署名最高赞答主，有其他作者加等；最高赞匿名时省略署名', () => {
   const b = bar({ lost: [{ meaning: '意思', cite: ['a', 'b', 'c', 'd'] }], citations: [
     row('a', 100, { author: '知乎用户' }), row('b', 30, { author: ' @旺财 ' }),
     row('c', 20, { author: '旺财' }), row('d', 10, { author: '小明' }), row('e', 999, { author: '未被引用' }),
   ] })
-  assert.equal(shareSource(b), '出自 3 位知乎答主的讨论 · @旺财、@小明')
+  assert.equal(shareSource(b), '出自 3 位知乎答主的讨论')
+  b.citations[0].votes = 0
+  assert.equal(shareSource(b), '出自 3 位知乎答主的讨论 · @旺财 等')
 })
 
 test('居場所第一层在分号前结束，第二层只在引号外逗号截断', () => {

@@ -47,9 +47,9 @@ export function shareSource(bar: SilverBar) {
   rows.sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
   if (!rows.length) return '暂无知乎出处，欢迎补充'
   const name = (row: Citation) => (row.author || '').trim().replace(/^@+/, '').trim()
-  const named = [...new Set(rows.map(name).filter(author => author && author !== '知乎用户'))]
+  const author = name(rows[0])
   const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
-  return `出自 ${authors.size} 位知乎答主的讨论${named.length ? ' · ' + named.map(author => '@' + author).join('、') : ''}`
+  return `出自 ${authors.size} 位知乎答主的讨论${author && author !== '知乎用户' ? ' · @' + author + (authors.size > 1 ? ' 等' : '') : ''}`
 }
 export const shareUrl = (id: string, origin: string) => new URL('/#/bars/' + encodeURIComponent(id), origin).href
 export const shareFilename = (word: string) => '失译之银-' + (word.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().slice(0, 80) || '银条') + '.png'
