@@ -6,7 +6,7 @@
 .share-card-brand { display:flex; flex-direction:column; align-items:stretch; gap:16px; font:500 30px/1.4 "Noto Serif SC",serif; letter-spacing:2px; }
 .share-card .share-wordmark { font-size:30px; }
 .share-brand-rule { height:1px; background:#535862; }
-.share-card .share-dedication { font-size:32px; color:#d9dbe0; margin-top:40px; line-height:1.5; white-space:nowrap; }
+.share-card .share-dedication { min-height:48px; font-size:32px; color:#d9dbe0; margin-top:40px; line-height:1.5; white-space:nowrap; }
 .share-faces { width:100%; margin:24px 0 0; padding:27px 43px; border:1px solid #484f5b; border-radius:18px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 24px 48px -28px #000b; }
 .share-metal { width:100%; height:156px; position:relative; display:flex; align-items:center; justify-content:center; padding:34px 32px 18px; border-radius:5px; color:#5b5e66; text-shadow:0 2px 0 #fff9;
  background:repeating-linear-gradient(177deg,transparent 0 1px,#fff2 1.4px,transparent 2px 3.8px,#363b400d 4px 4.6px),linear-gradient(178deg,#fff9,transparent 16%,transparent 76%,#51576144),linear-gradient(111deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#a6aab2 80%,#8d9099);
@@ -26,18 +26,23 @@
 .share-spell p { margin-top:16px; font:500 38px/1.45 "Noto Serif SC",serif; color:#e6cf9a; overflow-wrap:anywhere; }
 .share-card-evidence { font-size:22px; line-height:1.5; color:#8d9099; overflow-wrap:anywhere; }
 .share-card-footer { margin-top:32px; padding-top:32px; border-top:1px solid #535862; display:flex; align-items:flex-start; justify-content:flex-end; gap:32px; }
-.share-footer-copy { flex:0 1 auto; min-width:0; padding-top:18px; text-align:right; }
-.share-qr { flex:none; padding:8px; border:1px solid #484f5b; border-radius:14px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 18px 32px -20px #000b; }
+.share-footer-copy { flex:0 1 auto; min-width:0; padding-top:10px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right; }
+.share-qr { flex:none; border:1px solid #484f5b; border-radius:14px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 18px 32px -20px #000b; }
 .share-qr-code { background:linear-gradient(115deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#b4b8c0 80%,#d9dbe0); mask-size:100% 100%; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; -webkit-mask-repeat:no-repeat; }
 .share-qr-code img { opacity:0; }
-.share-card-footer img { display:block; width:184px; height:184px; image-rendering:pixelated; }
+.share-card-footer img { display:block; width:200px; height:200px; image-rendering:pixelated; }
 .share-card-footer p { font-size:26px; color:#d9dbe0; }
-.share-card-footer p + p { color:#8d9099; margin-top:12px; font-size:22px; }
+.share-card .share-footer-wordmark { font-size:26px; }
+.share-card-footer .share-footer-invite { color:#8d9099; font-size:22px; }
 .share-card [class],.share-card p,.share-card h3,.share-card strong { font-variant-numeric:lining-nums; }
 .share-preview { display:block; width:100%; max-width:360px; height:auto; margin:0 auto 16px; border-radius:6px; }
 .share-preview-pending { opacity:.45; pointer-events:none; }
 .share-dedication-input { margin-top:16px; }
 .share-dedication-hint { color:#b2b7c2; font-size:.75rem; }
 .share-save-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-.share-card[data-compact="true"] .share-story { padding-top:24px; padding-bottom:22px; }
-.share-card[data-compact="true"] .share-card-footer { margin-top:24px; padding-top:24px; }
+.share-card[data-compact="true"] .share-story { padding-top:12px; padding-bottom:12px; }
+.share-card[data-compact="true"] .share-meanings p { line-height:1.35; }
+.share-card[data-compact="true"] .share-spell { margin-top:32px; }
+.share-card[data-compact="true"] .share-spell:first-child { margin-top:0; }
+.share-card[data-compact="true"] .share-spell p { line-height:1.3; }
+.share-card[data-compact="true"] .share-card-footer { margin-top:16px; padding-top:16px; }

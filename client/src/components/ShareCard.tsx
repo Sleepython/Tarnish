@@ -26,7 +26,7 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
   return <div className="share-card-stage" aria-hidden="true">
     <div className="share-card" ref={cardRef}>
       <header className="share-card-brand"><span className="wordmark share-wordmark"><span className="wordmark-zh">失译之银</span><span className="wordmark-dot">·</span><span className="wordmark-en" lang="en">Tarnish</span></span><span className="share-brand-rule" /></header>
-      {dedication && <p className="share-dedication">To. {dedication}</p>}
+      <p className="share-dedication">{dedication ? `To. ${dedication}` : ''}</p>
       <div className="share-faces">
         <Face term={bar.front} language={languages[bar.frontLang]} cracked={cracked} />
         <div className="share-translation"><span />译作<span /></div>
@@ -38,8 +38,8 @@ export default function ShareCard({ bar, dedication, qr, cardRef }: {
       </div>
       <div className="share-card-evidence"><p>{source}</p></div>
       <footer className="share-card-footer">
-        <div className="share-footer-copy"><p>扫码看这根银条的知乎出处</p><p>也刻一根你自己的</p></div>
-        <div className="share-qr"><div className="share-qr-code" style={{ maskImage: `url("${qr}")`, WebkitMaskImage: `url("${qr}")` }}><img src={qr} width="184" height="184" alt="" /></div></div>
+        <div className="share-footer-copy"><p>扫码看这根银条的知乎出处</p><span className="wordmark share-footer-wordmark"><span className="wordmark-zh">失译之银</span><span className="wordmark-dot">·</span><span className="wordmark-en" lang="en">Tarnish</span></span><p className="share-footer-invite">也刻一根你自己的</p></div>
+        <div className="share-qr"><div className="share-qr-code" style={{ maskImage: `url("${qr}")`, WebkitMaskImage: `url("${qr}")` }}><img src={qr} width="200" height="200" alt="" /></div></div>
       </footer>
     </div>
   </div>

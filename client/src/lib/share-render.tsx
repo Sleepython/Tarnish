@@ -43,7 +43,7 @@ async function render(bar: SilverBar, dedication: string, url: string): Promise<
   const [image, qr] = await Promise.all([import('html-to-image'), import('qrcode')])
   await document.fonts.ready
   await document.fonts.load('500 46px "Noto Serif SC"', bar.front + bar.back + bar.magic)
-  const qrUrl = await qr.toDataURL(url, { width: 184, margin: 4, errorCorrectionLevel: 'M', color: { dark: '#ffffffff', light: '#00000000' } })
+  const qrUrl = await qr.toDataURL(url, { width: 200, margin: 4, errorCorrectionLevel: 'M', color: { dark: '#ffffffff', light: '#00000000' } })
   const host = document.createElement('div')
   document.body.appendChild(host)
   const root = createRoot(host)
