@@ -54,15 +54,12 @@ export function shareSource(bar: SilverBar) {
   const name = (row: Citation) => (row.author || '').trim().replace(/^@+/, '').trim()
   const author = name(rows[0])
   const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
-  return `出自 ${authors.size} 位知乎答主的讨论${author && author !== '知乎用户' ? ' · @' + author + (authors.size > 1 ? ' 等' : '') : ''}`
+  return author && author !== '知乎用户' ? '@' + author + (authors.size > 1 ? ' 等' : '') : '知乎讨论'
 }
-export function fitShareSource(source: string, status: string, fits: (text: string) => boolean) {
-  const withStatus = (text: string) => [text, status].filter(Boolean).join(' · ')
-  const full = withStatus(source)
-  if (fits(full)) return full
-  // 目前只署名最高赞答主；放不下时整段移除，不切开名字或省略状态。
-  const authorStart = source.indexOf(' · @')
-  const shorter = withStatus(authorStart < 0 ? source : source.slice(0, authorStart))
+export function fitShareSource(source: string, fits: (text: string) => boolean) {
+  if (fits(source)) return source
+  // 放不下时使用通用出处，不切开作者名。
+  const shorter = source.startsWith('@') ? '知乎讨论' : source
   if (fits(shorter)) return shorter
   throw Error('出处行无法排入图片')
 }

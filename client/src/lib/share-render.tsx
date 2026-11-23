@@ -24,7 +24,7 @@ export function cardKey(bar: SilverBar, dedication: string, url: string, exportD
 export const cachedCard = (key: string) => cache.get(key)
 function fit(node: HTMLElement) {
   const source = node.querySelector<HTMLElement>('.share-card-evidence')!
-  source.textContent = fitShareSource(source.dataset.source!, source.dataset.sourceStatus!, text => {
+  source.textContent = fitShareSource(source.dataset.source!, text => {
     source.textContent = text
     return source.scrollWidth <= source.clientWidth
   })
