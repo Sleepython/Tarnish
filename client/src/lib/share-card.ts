@@ -58,14 +58,17 @@ export function shareSource(bar: SilverBar) {
   const named = rows.find(row => name(row) && name(row) !== '知乎用户')
   const author = named ? name(named) : ''
   const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
+  const attribution = author && authors.size === 1 ? '@' + author
+    : `${author ? '@' + author + ' 等 ' : ''}${authors.size} 位答主`
   return '依据：' + shareSources(bar).map(source => source === 'zhihu'
-    ? `知乎（${author ? '@' + author + ' 等 ' : ''}${authors.size} 位答主）`
+    ? `知乎（${attribution}）`
     : source === 'dict' ? '词典' : '大模型').join(' · ')
 }
 export function fitShareSource(source: string, fits: (text: string) => boolean) {
   if (fits(source)) return source
   // 放不下时使用通用出处，不切开作者名。
   const shorter = source.replace(/知乎（@.* 等 (\d+) 位答主）/, '知乎（$1 位答主）')
+    .replace(/知乎（@.*）(?= · |$)/, '知乎（1 位答主）')
   if (fits(shorter)) return shorter
   throw Error('出处行无法排入图片')
 }

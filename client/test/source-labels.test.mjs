@@ -32,7 +32,7 @@ test('分享依据按知乎、词典顺序；无法定位引用按大模型处�
   assert.equal(shareSource(withCite([])), '依据：大模型')
   assert.equal(shareSource(withCite(['missing'])), '依据：大模型')
   assert.equal(shareSource(withCite(['dict:pine'])), '依据：词典')
-  assert.equal(shareSource(withCite(['dict:pine', '-123'])), '依据：知乎（@作者 等 1 位答主） · 词典')
+  assert.equal(shareSource(withCite(['dict:pine', '-123'])), '依据：知乎（@作者） · 词典')
 })
 test('成色先截在 0–100，再按 low 减 20，引用数量无影响', () => {
   assert.equal(purity(bar),70)

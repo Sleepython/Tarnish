@@ -20,7 +20,8 @@ test('依据行过长时省略完整作者名，保留来源与人数', () => {
 
 test('无署名依据保留原文；无法放入时明确失败', () => {
   assert.equal(fitShareSource('依据：大模型', () => true), '依据：大模型')
-  assert.throws(() => fitShareSource('依据：知乎（@作者 等 1 位答主）', () => false), /出处行无法排入图片/)
+  assert.throws(() => fitShareSource('依据：知乎（@作者）', () => false), /出处行无法排入图片/)
+  assert.equal(fitShareSource('依据：知乎（@' + '很长'.repeat(100) + '） · 词典', text => text.length <= 40), '依据：知乎（1 位答主） · 词典')
 })
 
 test('赠言按 Unicode 字符限制到 20，去掉换行', () => {
@@ -41,16 +42,29 @@ test('兼容旧单值选层；无效索引与候选数组不会被猜成最终�
 })
 test('分享仅统计魔法所选层，文章与回答平等，按赞同排序', () => {
   const b = bar({ selected_lost: 1, citations: [row('a', 999), row('b', 20, { author: '旺财', type: 'Article' }), row('c', 9999)] })
-  assert.equal(shareSource(b), '依据：知乎（@旺财 等 1 位答主）')
+  assert.equal(shareSource(b), '依据：知乎（@旺财）')
 })
 test('本地与知识库命中也算知乎；重复 ID 只计一次', () => {
   for (const source of ['local', 'knowledge', 'zhihu_search']) {
-    assert.equal(shareSource(bar({ citations: [row('a', null, { source }), row('a', null, { source })] })), '依据：知乎（@作者 等 1 位答主）')
+    assert.equal(shareSource(bar({ citations: [row('a', null, { source }), row('a', null, { source })] })), '依据：知乎（@作者）')
   }
 })
 test('匿名来源不带 @，不显示标题；已知同名作者合并计数', () => {
   for (const author of ['知乎用户', '']) assert.equal(shareSource(bar({ citations: [row('a', 1, { author })] })), '依据：知乎（1 位答主）')
-  assert.equal(shareSource(bar({ lost: [{meaning: '意思', cite: ['a','b']}] })), '依据：知乎（@作者 等 1 位答主）')
+  assert.equal(shareSource(bar({ lost: [{meaning: '意思', cite: ['a','b']}] })), '依据：知乎（@作者）')
+})
+test('一位具名答主仅署名，知乎用户加后缀是有效昵称', () => {
+  for (const author of ['旺财', '知乎用户rDNwCy']) {
+    assert.equal(shareSource(bar({ citations: [row('a', 10, { author })] })), `依据：知乎（@${author}）`)
+  }
+})
+test('两位具名答主显示等与人数，单一匿名来源只显示一位答主', () => {
+  assert.equal(shareSource(bar({ lost: [{ meaning: '意思', cite: ['a', 'b'] }], citations: [
+    row('a', 20, { author: '知乎用户rDNwCy' }), row('b', 10, { author: '旺财' }),
+  ] })), '依据：知乎（@知乎用户rDNwCy 等 2 位答主）')
+  for (const author of ['知乎用户', '']) {
+    assert.equal(shareSource(bar({ citations: [row('a', 10, { author })] })), '依据：知乎（1 位答主）')
+  }
 })
 test('署名层内最高赞的非匿名答主，不使用别层或未引用作者', () => {
   const b = bar({ lost: [{ meaning: '意思', cite: ['a', 'b', 'c', 'd'] }], citations: [
