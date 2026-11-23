@@ -1,4 +1,5 @@
 import type { SilverBar, Citation } from '../types'
+import { isVisibleLayer, layerSources, magicLayerIndex } from './layer-sources'
 
 export const characters = (text: string) => Array.from(text)
 export function shareExportDate(now = new Date()) {
@@ -32,34 +33,39 @@ export function cardMeaning(text: string): string | undefined {
   return result.join('').trim().replace(/[，、；：。！？,.!?;:]+$/u, '').trim() || undefined
 }
 export function shareMeanings(bar: SilverBar) {
-  const valid = (i: unknown): i is number => Number.isInteger(i) && Number(i) >= 0 && Number(i) < bar.lost.length
-  const preferred = valid(bar.selected_lost) ? bar.selected_lost : valid(bar.chosen_lost) ? bar.chosen_lost : 0
+  const preferred = magicLayerIndex(bar)
+  if (preferred === undefined) return []
   // 无法在完整分句处收短时，依次尝试下一层；不截出半句话。
   for (let offset = 0; offset < bar.lost.length; offset++) {
-    const meaning = cardMeaning(bar.lost[(preferred + offset) % bar.lost.length].meaning)
+    const layer = bar.lost[(preferred + offset) % bar.lost.length]
+    if (!isVisibleLayer(layer)) continue
+    const meaning = cardMeaning(layer.meaning)
     if (meaning) return [meaning]
   }
   return []
 }
-function onZhihu(row: Citation) {
-  if (row.source === 'local') return false
-  try { const url = new URL(row.url); return /^https?:$/.test(url.protocol) && (url.hostname === 'zhihu.com' || url.hostname.endsWith('.zhihu.com')) }
-  catch { return false }
+export function shareSources(bar: SilverBar) {
+  const index = magicLayerIndex(bar)
+  return index === undefined ? [] : layerSources(bar.lost[index], bar)
 }
 export function shareSource(bar: SilverBar) {
-  const used = new Set(bar.lost.flatMap(layer => layer.cite))
-  const rows = [...new Map(bar.citations.filter(row => used.has(row.id) && onZhihu(row)).map(row => [row.id, row])).values()]
+  const index = magicLayerIndex(bar)
+  if (index === undefined) return '依据：暂无可展示的依据'
+  const used = new Set(bar.lost[index].cite)
+  const rows = [...new Map(bar.citations.filter(row => used.has(row.id)).map(row => [row.id, row])).values()]
   rows.sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
-  if (!rows.length) return '暂无知乎出处，欢迎补充'
   const name = (row: Citation) => (row.author || '').trim().replace(/^@+/, '').trim()
-  const author = name(rows[0])
+  const named = rows.find(row => name(row) && name(row) !== '知乎用户')
+  const author = named ? name(named) : ''
   const authors = new Set(rows.map(row => name(row) && name(row) !== '知乎用户' ? `author:${name(row)}` : `anonymous:${row.id}`))
-  return author && author !== '知乎用户' ? '@' + author + (authors.size > 1 ? ' 等' : '') : '知乎讨论'
+  return '依据：' + shareSources(bar).map(source => source === 'zhihu'
+    ? `知乎（${author ? '@' + author + ' 等 ' : ''}${authors.size} 位答主）`
+    : source === 'dict' ? '词典' : '大模型').join(' · ')
 }
 export function fitShareSource(source: string, fits: (text: string) => boolean) {
   if (fits(source)) return source
   // 放不下时使用通用出处，不切开作者名。
-  const shorter = source.startsWith('@') ? '知乎讨论' : source
+  const shorter = source.replace(/知乎（@.* 等 (\d+) 位答主）/, '知乎（$1 位答主）')
   if (fits(shorter)) return shorter
   throw Error('出处行无法排入图片')
 }

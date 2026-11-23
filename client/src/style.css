@@ -97,6 +97,16 @@ a { color: #8cbbff; text-underline-offset: .16em; }
 .supplement-note { display: inline-block; position: relative; }
 .supplement-note > [role="tooltip"] { display: none; position: absolute; top: 100%; left: 0; z-index: 2; width: max-content; max-width: 220px; margin: .3rem 0; padding: .4rem .7rem; border: 1px solid #555b65; border-radius: .4rem; background: #292f39; box-shadow: 0 4px 12px #0005; font-size: .85rem; }
 .supplement-note[data-open="true"] > [role="tooltip"] { display: block; }
+.layer-sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.45rem; margin:.6rem 0; }
+.layer-sources .evidence-tag { display:inline-block; min-height:0; min-width:0; margin:0; padding:.15rem .5rem; border:1px solid #626977; border-radius:5px; background:#292e37; color:#d6d9e0; font:400 .75rem/1.5 system-ui,sans-serif; text-decoration:none; }
+.layer-sources button.evidence-tag,.layer-sources summary.evidence-tag { cursor:pointer; }
+.layer-sources summary.evidence-tag { list-style:none; }
+.layer-sources summary.evidence-tag::-webkit-details-marker { display:none; }
+.layer-reference-numbers button { background:none; border:0; padding:0 .1rem; color:#d6d9e0; font:inherit; cursor:pointer; }
+.dictionary-evidence { max-width:100%; }
+.dictionary-entries { padding:.5rem 0; overflow-wrap:anywhere; }
+.dictionary-entries blockquote { margin:.5rem 0; white-space:pre-wrap; }
+.dictionary-entries p { font-size:.85rem; }
 @media (hover: hover) { .supplement-note:hover > [role="tooltip"] { display: block; } }
 .site-nav { width: min(1120px, 92%); margin: 1.25rem auto 0; display: flex; gap: 1.5rem; }
 .site-nav a[aria-current="page"] { color: #d9dbe0; text-decoration-thickness: 2px; }

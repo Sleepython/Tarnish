@@ -2,7 +2,7 @@ import type { Ref } from 'react'
 import type { SilverBar } from '../types'
 import { languages } from './LanguagePicker'
 import { isCracked } from '../lib/purity'
-import { shareMeanings, shareSource, characters } from '../lib/share-card'
+import { shareMeanings, shareSource, shareSources, characters } from '../lib/share-card'
 import './ShareCard.css'
 
 function Face({ term, language, cracked = false, back = false }: { term: string; language: string; cracked?: boolean; back?: boolean }) {
@@ -37,7 +37,9 @@ export default function ShareCard({ bar, dedication, qr, exportDate, cardRef }: 
         <section className="share-spell"><h3>于是这根银条能</h3><p data-fit="magic" style={{ fontSize: 38 }}>{bar.magic}</p></section>
       </div>
       <footer className="share-card-footer">
-        <div className="share-footer-copy"><p className="share-card-evidence" data-source={source}>{source}</p><p className="share-footer-invite">扫码看出处，也刻一根你自己的</p><time className="share-card-date" dateTime={exportDate}>{exportDate}</time></div>
+        <div className="share-footer-copy"><p className="share-card-evidence" data-source={source}>{source}</p>
+          {shareSources(bar).includes('dict') && <p className="share-dictionary-license">词典依据：Wiktionary 等开放词典，CC BY-SA</p>}
+          <p className="share-footer-invite">扫码看出处，也刻一根你自己的</p><time className="share-card-date" dateTime={exportDate}>{exportDate}</time></div>
         <div className="share-qr"><div className="share-qr-code" style={{ maskImage: `url("${qr}")`, WebkitMaskImage: `url("${qr}")` }}><img src={qr} width="158" height="158" alt="" /></div></div>
       </footer>
     </div>
