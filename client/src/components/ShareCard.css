@@ -1,0 +1,48 @@
+.share-card-stage { position:fixed; left:-10000px; top:0; pointer-events:none; }
+.share-card { width:1080px; height:1440px; padding:72px 96px 96px; display:flex; flex-direction:column; box-sizing:border-box; overflow:hidden; background:radial-gradient(ellipse at 20% 0%,#272b33 0%,#0f1115 62%); color:#d9dbe0; font:30px/1.5 system-ui,sans-serif; font-variant-numeric:lining-nums; text-align:left; color-scheme:dark; }
+.share-card * { box-sizing:border-box; }
+.share-card > * { flex-shrink:0; }
+.share-card p,.share-card h3 { margin:0; }
+.share-card-brand { display:flex; flex-direction:column; align-items:stretch; gap:16px; font:500 30px/1.4 "Noto Serif SC",serif; letter-spacing:2px; }
+.share-card .share-wordmark { font-size:30px; }
+.share-brand-rule { height:1px; background:#535862; }
+.share-card .share-dedication { min-height:48px; font-size:32px; color:#d9dbe0; margin-top:40px; line-height:1.5; white-space:nowrap; }
+.share-faces { width:100%; margin:24px 0 0; padding:27px 43px; border:1px solid #484f5b; border-radius:18px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 24px 48px -28px #000b; }
+.share-metal { width:100%; height:156px; position:relative; display:flex; align-items:center; justify-content:center; padding:34px 32px 18px; border-radius:5px; color:#5b5e66; text-shadow:0 2px 0 #fff9;
+ background:repeating-linear-gradient(177deg,transparent 0 1px,#fff2 1.4px,transparent 2px 3.8px,#363b400d 4px 4.6px),linear-gradient(178deg,#fff9,transparent 16%,transparent 76%,#51576144),linear-gradient(111deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#a6aab2 80%,#8d9099);
+ box-shadow:inset 1px 2px 1px #ffffffe0,inset -1px -5px 2px #52565e,inset 0 -7px 2px #b9bdc6,0 12px 20px -7px #000b; }
+.share-metal::before { content:""; position:absolute; inset:7px 7px 10px; border:1px solid #73778150; border-radius:3px; box-shadow:inset 0 1px #ffffff6b; }
+.share-metal strong { display:block; max-width:100%; font-family:"Noto Serif SC",serif; font-weight:500; line-height:1.15; letter-spacing:1px; white-space:nowrap; }
+.share-metal-caption { position:absolute; top:15px; left:24px; font:600 20px/1.2 system-ui,sans-serif; letter-spacing:2px; }
+.share-translation { display:flex; align-items:center; justify-content:center; gap:18px; height:64px; color:#aaaeb8; font-size:23px; letter-spacing:5px; }
+.share-translation span { width:65px; height:1px; background:#545b66; }
+.share-fracture { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#494b51; stroke-width:1.4; filter:drop-shadow(1px 1px 0 #fffb); }
+.share-story { flex:1 0 auto; padding:36px 0 36px; display:flex; flex-direction:column; justify-content:center; }
+.share-card h3 { font:400 24px/1.5 system-ui,sans-serif; color:#8d9099; }
+.share-meanings p { margin-top:16px; font-size:32px; line-height:1.5; overflow-wrap:anywhere; }
+.share-spell { margin-top:56px; }
+.share-spell:first-child { margin-top:0; }
+.share-spell h3 { color:#c9a96a; }
+.share-spell p { margin-top:16px; font:500 38px/1.45 "Noto Serif SC",serif; color:#e6cf9a; overflow-wrap:anywhere; }
+.share-card-evidence,.share-card-date { width:100%; font:400 22px/1.5 system-ui,sans-serif; color:#8d9099; white-space:nowrap; overflow:hidden; }
+/* 与正文已有的 36px 下留白合计至少 56px；紧凑模式对应 12px + 44px。 */
+.share-card-footer { margin-top:20px; padding:40px 0 0; border-top:1px solid #535862; display:flex; align-items:flex-start; justify-content:space-between; gap:32px; }
+.share-footer-copy { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:12px; text-align:left; }
+.share-card .share-dictionary-license { font:400 18px/1.5 system-ui,sans-serif; color:#8d9099; }
+.share-qr { flex:none; width:160px; height:160px; border:1px solid #484f5b; border-radius:14px; background:radial-gradient(ellipse at 50% 15%,#40434a55,transparent 65%),linear-gradient(170deg,#2c2f36,#202329); box-shadow:inset 0 1px #ffffff0d,0 18px 32px -20px #000b; }
+.share-qr-code { background:linear-gradient(115deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#b4b8c0 80%,#d9dbe0); mask-size:100% 100%; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; -webkit-mask-repeat:no-repeat; }
+.share-qr-code img { opacity:0; }
+.share-card-footer img { display:block; width:158px; height:158px; image-rendering:pixelated; }
+.share-card-footer .share-footer-invite { font:400 28px/1.5 system-ui,sans-serif; color:#d9dbe0; }
+.share-card [class],.share-card p,.share-card h3,.share-card strong { font-variant-numeric:lining-nums; }
+.share-preview { display:block; width:100%; max-width:360px; height:auto; margin:0 auto 16px; border-radius:6px; }
+.share-preview-pending { opacity:.45; pointer-events:none; }
+.share-dedication-input { margin-top:16px; }
+.share-dedication-hint { color:#b2b7c2; font-size:.75rem; }
+.share-save-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.share-card[data-compact="true"] .share-story { padding-top:12px; padding-bottom:12px; }
+.share-card[data-compact="true"] .share-meanings p { line-height:1.35; }
+.share-card[data-compact="true"] .share-spell { margin-top:32px; }
+.share-card[data-compact="true"] .share-spell:first-child { margin-top:0; }
+.share-card[data-compact="true"] .share-spell p { line-height:1.3; }
+.share-card[data-compact="true"] .share-card-footer { margin-top:44px; }

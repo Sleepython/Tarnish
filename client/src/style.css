@@ -97,6 +97,16 @@ a { color: #8cbbff; text-underline-offset: .16em; }
 .supplement-note { display: inline-block; position: relative; }
 .supplement-note > [role="tooltip"] { display: none; position: absolute; top: 100%; left: 0; z-index: 2; width: max-content; max-width: 220px; margin: .3rem 0; padding: .4rem .7rem; border: 1px solid #555b65; border-radius: .4rem; background: #292f39; box-shadow: 0 4px 12px #0005; font-size: .85rem; }
 .supplement-note[data-open="true"] > [role="tooltip"] { display: block; }
+.layer-sources { display:flex; align-items:baseline; flex-wrap:wrap; gap:.45rem; margin:.6rem 0; }
+.layer-sources .evidence-tag { display:inline-block; min-height:0; min-width:0; margin:0; padding:.15rem .5rem; border:1px solid #626977; border-radius:5px; background:#292e37; color:#d6d9e0; font:400 .75rem/1.5 system-ui,sans-serif; text-decoration:none; }
+.layer-sources button.evidence-tag,.layer-sources summary.evidence-tag { cursor:pointer; }
+.layer-sources summary.evidence-tag { list-style:none; }
+.layer-sources summary.evidence-tag::-webkit-details-marker { display:none; }
+.layer-reference-numbers button { background:none; border:0; padding:0 .1rem; color:#d6d9e0; font:inherit; cursor:pointer; }
+.dictionary-evidence { max-width:100%; }
+.dictionary-entries { padding:.5rem 0; overflow-wrap:anywhere; }
+.dictionary-entries blockquote { margin:.5rem 0; white-space:pre-wrap; }
+.dictionary-entries p { font-size:.85rem; }
 @media (hover: hover) { .supplement-note:hover > [role="tooltip"] { display: block; } }
 .site-nav { width: min(1120px, 92%); margin: 1.25rem auto 0; display: flex; gap: 1.5rem; }
 .site-nav a[aria-current="page"] { color: #d9dbe0; text-decoration-thickness: 2px; }
@@ -170,9 +180,9 @@ a { color: #c5c8d0; text-decoration: none; }
 a:hover { color: #fff; }
 :focus-visible { outline: 3px solid #f0d49e; outline-offset: 4px; }
 .site-nav { width: 100%; margin: 0; padding: .7rem max(4%, calc((100% - 1200px)/2)); min-height: 72px; align-items: center; justify-content: space-between; border-bottom: 1px solid #42454e; background: #202228; }
-.wordmark { font: 500 1.3rem/1.4 "Noto Serif SC",serif; letter-spacing: .14em; color: #efede7; white-space: nowrap; }
-.wordmark span { color: var(--gold); margin-left: .4rem; }
-.wordmark .wordmark-en { color: #b8b6b7; font-size: .8em; letter-spacing: .03em; margin-left: 0; }
+.wordmark { display: inline-flex; align-items: baseline; gap: .45em; font: 500 1.3rem/1.4 "Noto Serif SC",serif; letter-spacing: 0; color: #efede7; white-space: nowrap; }
+.wordmark .wordmark-dot { color: var(--gold); }
+.wordmark .wordmark-en { color: #b8b6b7; font-size: .8em; letter-spacing: .03em; }
 .nav-pages { display: flex; gap: .5rem; }
 .nav-pages a { display: block; padding: .45rem 1rem; border: 1px solid transparent; border-radius: 6px; }
 .site-nav a[aria-current="page"] { background: #35383f; border-color: #606570; color: #f4f2ed; }
@@ -311,8 +321,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
  :root { font-size:17px; }
  main { width:92%; padding-top:1.2rem; }
  .site-nav { padding:.7rem 4%; gap:.5rem; min-height:66px; }
- .wordmark { font-size:1.1rem; letter-spacing:.08em; }
- .wordmark span { margin-left:.1rem; }
+ .wordmark { font-size:1.1rem; }
  .nav-pages { gap:.2rem; }
  .nav-pages a { padding:.45rem .7rem; font-size:.85rem; }
  .masthead { padding:.7rem 0 1.2rem; }
