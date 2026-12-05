@@ -1,6 +1,7 @@
 import type { z } from 'zod'
 import type { generationSchema } from '../llm.js'
 import type { Citation, Lang } from '../retrievers/types.js'
+import type { AuthStore } from '../auth/types.js'
 
 export interface CacheEntry {
   expiresAt: number
@@ -37,6 +38,7 @@ export class BrowserVoteError extends Error {
   constructor() { super('browser 模式的投票由浏览器本地保存') }
 }
 export interface Store {
+  readonly auth?: AuthStore // browser-only storage cannot provide server account voting.
   readonly mode: 'file' | 'browser' | 'cloudbase'
   readonly searchCache: CacheStore
   readonly forgeCache: CacheStore

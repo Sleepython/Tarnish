@@ -375,3 +375,16 @@ h2 { font-size: 1.45rem; font-weight: 500; }
  .workbench-display .bar-stage { padding:1.2rem 1rem; min-height:230px; }
  .workbench form { padding-bottom:.6rem; }
 }
+/* OAuth controls retain anonymous layout when the feature is off. */
+.login-area { display: flex; flex-direction: column; gap: .35rem; max-width: 19rem; }
+.login-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.login-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.login-name { max-width: 10rem; overflow-wrap: anywhere; }
+.login-message, .login-vote-hint { font-size: .85rem; color: #b8bcc5; }
+.login-message { line-height: 1.5; }
+@media (max-width: 600px) {
+  .site-nav.has-login { flex-wrap: wrap; }
+  .has-login .login-area { flex-basis: 100%; max-width: 100%; }
+  .has-login .login-controls { justify-content: flex-end; }
+  .has-login .login-message { text-align: right; }
+}
