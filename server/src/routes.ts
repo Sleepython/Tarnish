@@ -11,6 +11,7 @@ import { liveMode, deviceId, DeviceError, DeviceLimitError } from './live-mode.j
 import { AskService, AskError, askInput } from './ask-service.js'
 import { ZhihuError } from './zhihu/client.js'
 import { apiGuard } from './security.js'
+import { createOAuth, type OAuthOptions } from './auth/oauth.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
@@ -18,13 +19,15 @@ const searchInput = z.object({
 })
 const voteInput = z.object({ type: z.enum(['endorse', 'challenge']), note: z.string().trim().max(VOTE_NOTE_MAX_LENGTH).optional() })
 
-export function createRoutes(store: Store, seeds: SilverBar[] = []) {
+export function createRoutes(store: Store, seeds: SilverBar[] = [], oauthOptions?: OAuthOptions) {
   const routes = Router()
   const service = new BarService(store)
   const ask = new AskService(store)
+  const auth = createOAuth(store, oauthOptions)
   routes.use(apiGuard(), json({ limit: '8kb' }))
+  routes.use(auth.router)
   routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
-  routes.get('/config', (_req, res) => { res.set('Cache-Control', 'no-store').json({ store: store.mode, loginEnabled: false, liveMode: liveMode(), kanshanProps: (process.env.KANSHAN_PROPS ?? 'true').trim().toLowerCase() === 'true' }) })
+  routes.get('/config', (_req, res) => { res.set('Cache-Control', 'no-store').json({ store: store.mode, loginEnabled: auth.enabled, liveMode: liveMode(), kanshanProps: (process.env.KANSHAN_PROPS ?? 'true').trim().toLowerCase() === 'true' }) })
   routes.post('/search', async (req, res) => {
     // 现场检索只由受限额保护的刻银流程触发，避免公开入口绕过额度控制。
     if (process.env.NODE_ENV === 'production' || process.env.DEMO_MODE === 'true' || liveMode()) {
@@ -91,10 +94,16 @@ export function createRoutes(store: Store, seeds: SilverBar[] = []) {
   routes.post('/bars/:id/vote', async (req, res) => {
     const input = voteInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择认可或质疑，说明最多 500 字' })
-    const device = deviceId(req.get('X-Silver-Device'), true)
+    const account = await auth.voter(req, res)
+    const device = account ?? deviceId(req.get('X-Silver-Device'), true)
     const seed = seeds.find(bar => bar.id === req.params.id) ?? await findArchivedBar(req.params.id)
     if (seed) await store.save(seed)
-    const bar = await store.vote(req.params.id, input.data, device)
+    let bar: SilverBar | undefined
+    try { bar = await store.vote(req.params.id, input.data, device) }
+    catch (error) {
+      if (account && error instanceof DuplicateVoteError) return res.status(409).json({ error: '你已经为这根银条投过票了。' })
+      throw error
+    }
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })
   })
   const errors: ErrorRequestHandler = (error, _req, res, _next) => {

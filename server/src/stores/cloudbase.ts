@@ -1,4 +1,5 @@
 import cloudbase from '@cloudbase/node-sdk'
+import type { AuthRecord, AuthStore } from '../auth/types.js'
 import { digest } from '../live-mode.js'
 import { normalizeBar, sourceAliases } from '../bar-normalize.js'
 import { DuplicateVoteError, checkVoteNote, type CacheEntry, type CacheStore, type ForgeInput, type SilverBar, type Store, type Vote } from './types.js'
@@ -43,11 +44,39 @@ class CloudBaseCache implements CacheStore {
   }
 }
 
+class CloudBaseAuthStore implements AuthStore {
+  constructor(private db: Database) {}
+  private doc(key: string, db = this.db) {
+    if (!/^[a-f0-9]{64}$/.test(key)) throw new Error('Invalid auth storage key')
+    return db.collection('sessions').doc(key)
+  }
+  async get(key: string): Promise<AuthRecord | undefined> {
+    const data = await getDocument(this.doc(key))
+    const value = data?.[0]?.record as AuthRecord | undefined
+    if (value && value.expiresAt <= Date.now()) { await this.delete(key); return }
+    return value
+  }
+  async put(key: string, record: AuthRecord) { await this.doc(key).set({ record }) }
+  async delete(key: string) { await this.doc(key).remove() }
+  async take(key: string): Promise<AuthRecord | undefined> {
+    return this.db.runTransaction(async (transaction: Database) => {
+      const doc = this.doc(key, transaction)
+      const data = await getDocument(doc)
+      if (!data) return undefined
+      await doc.remove()
+      const value = data.record as AuthRecord
+      return value && value.expiresAt > Date.now() ? value : undefined
+    })
+  }
+}
+
 export class CloudBaseStore implements Store {
+  readonly auth: AuthStore
   readonly mode = 'cloudbase'
   readonly searchCache: CacheStore
   readonly forgeCache: CacheStore
   constructor(private db: Database = connect()) {
+    this.auth = new CloudBaseAuthStore(db)
     this.searchCache = new CloudBaseCache(db, 'search')
     this.forgeCache = new CloudBaseCache(db, 'forge')
   }

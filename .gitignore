@@ -7,6 +7,7 @@ dist/
 server/data/search-cache/
 server/data/forge-cache/
 server/data/bars/
+server/data/auth/
 server/data/bars.json
 !server/data/demo-cache.json
 /kanshan_material/

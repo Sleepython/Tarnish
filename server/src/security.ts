@@ -1,4 +1,5 @@
 import type { RequestHandler } from 'express'
+import { readOAuthConfig } from './auth/oauth.js'
 
 export const securityHeaders: RequestHandler = (_req, res, next) => {
   res.removeHeader('X-Powered-By')
@@ -8,8 +9,12 @@ export const securityHeaders: RequestHandler = (_req, res, next) => {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   })
-  if (process.env.NODE_ENV === 'production') res.set('Content-Security-Policy',
-    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
+  if (process.env.NODE_ENV === 'production') {
+    const avatars = (process.env.STORE ?? 'file') !== 'browser' && readOAuthConfig(process.env, () => {})
+      ? ' https://*.zhimg.com https://zhimg.com' : ''
+    res.set('Content-Security-Policy',
+      "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" + avatars + "; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'")
+  }
   next()
 }
 

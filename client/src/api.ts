@@ -3,6 +3,7 @@ import { listLocalBars, readLocalBar, saveLocalBar, voteLocal } from './lib/loca
 import { deviceId } from './lib/device'
 import { readForgeStream } from './lib/forge-stream'
 import type { ForgeStage } from '../../server/src/stores/types'
+import type { AuthUser } from '../../server/src/auth/types'
 
 type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean; kanshanProps: boolean }
 async function request<T>(path: string, body?: unknown): Promise<T> {
@@ -14,6 +15,8 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   return data
 }
 export const getConfig = () => request<Config>('/config')
+export const getMe = () => request<{ user: AuthUser | null; expiresAt?: number }>('/me')
+export const logout = () => request<{ ok: boolean }>('/auth/logout', {})
 export async function forgeBar(input: ForgeInput, onStage?: (stage: ForgeStage) => void) {
   const { store } = await getConfig()
   const bar = onStage ? await readForgeStream(await fetch('/api/forge', {

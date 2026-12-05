@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import type { CacheEntry, CacheStore, ForgeInput, SilverBar, Store, Vote } from './types.js'
 import { DuplicateVoteError, checkVoteNote } from './types.js'
 import { normalizeBar, matchesInput } from '../bar-normalize.js'
+import { FileAuthStore } from './auth-file.js'
 
 type StoredBar = SilverBar & { _voters?: string[] }
 function publicBar({ _voters, ...bar }: StoredBar): SilverBar { return normalizeBar(bar) }
@@ -30,6 +31,7 @@ export class FileCache implements CacheStore {
 }
 
 export class FileStore implements Store {
+  readonly auth: FileAuthStore
   readonly mode = 'file'
   readonly searchCache: FileCache
   readonly forgeCache: FileCache
@@ -37,6 +39,7 @@ export class FileStore implements Store {
   private writes: Promise<unknown> = Promise.resolve()
 
   constructor(root = new URL('../../data/', import.meta.url)) {
+    this.auth = new FileAuthStore(new URL('auth/', root))
     this.directory = new URL('bars/', root)
     this.searchCache = new FileCache(new URL('search-cache/', root))
     this.forgeCache = new FileCache(new URL('forge-cache/', root))
