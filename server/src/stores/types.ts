@@ -32,7 +32,7 @@ export function checkVoteNote(bar: SilverBar, vote: Vote) {
     (vote.note.length > VOTE_NOTE_MAX_LENGTH || bar.notes.length >= VOTE_NOTE_MAX_COUNT)) throw new VoteNoteLimitError()
 }
 export class DuplicateVoteError extends Error {
-  constructor() { super('这台设备已经为这根银条投过票了。') }
+  constructor() { super('你已经为这根银条投过票了。') }
 }
 export class BrowserVoteError extends Error {
   constructor() { super('browser 模式的投票由浏览器本地保存') }

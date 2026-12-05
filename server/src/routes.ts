@@ -101,7 +101,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = [], oauthOptions
     let bar: SilverBar | undefined
     try { bar = await store.vote(req.params.id, input.data, device) }
     catch (error) {
-      if (account && error instanceof DuplicateVoteError) return res.status(409).json({ error: '这个知乎账号已经为这根银条投过票了。' })
+      if (account && error instanceof DuplicateVoteError) return res.status(409).json({ error: '你已经为这根银条投过票了。' })
       throw error
     }
     return bar ? res.json(bar) : res.status(404).json({ error: '银库中没有这根银条' })

@@ -28,14 +28,14 @@ export function AuthProvider({ enabled, children }: { enabled: boolean; children
     if (!enabled) return
     const url = new URL(location.href), status = url.searchParams.get('auth')
     if (!status) return
-    setMessage(status === 'success' ? '已用知乎登录。' : status === 'busy' ? '登录请求较多，请稍后再试。'
-      : '知乎授权未完成，请重新登录；你仍可继续刻银。')
+    setMessage(status === 'success' ? '登录成功。' : status === 'busy' ? '登录请求较多，请稍后再试。'
+      : '这次没能完成登录，请重试。你仍可继续刻银。')
     url.searchParams.delete('auth')
     history.replaceState(null, '', url.pathname + url.search + url.hash)
   }, [enabled])
   async function signOut() {
     setBusy(true)
-    try { await logout(); setUser(null); setMessage('已退出知乎登录。') }
+    try { await logout(); setUser(null); setMessage('你已退出登录。') }
     catch { setMessage('暂时无法退出，请稍后重试。') }
     finally { setBusy(false) }
   }

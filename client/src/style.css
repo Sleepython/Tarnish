@@ -277,7 +277,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .citations .muted { font-size:.78rem; margin:.4rem 0; }
 .citations > li > p:last-child { font-size:.86rem; }
 .citation-type { color:#d3d6dd; background:#343943; font-size:.68rem; }
-.community { border:0; padding:1.3rem 0; margin-bottom:.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 2rem; }
+.community { border:0; padding:1.3rem 0; margin-bottom:.5rem; display:flex; flex-wrap:wrap; align-items:flex-start; gap:1.5rem 2rem; }
 .community .purity { width:min(400px,100%); margin:0; }
 .purity { font-size:.74rem; }
 .purity meter { height:12px; }
@@ -290,6 +290,12 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .purity[data-low="true"] meter::-webkit-meter-optimum-value { background:linear-gradient(90deg,#5e6674,#9ba4b5); }
 .purity[data-low="true"] meter::-moz-meter-bar { background:linear-gradient(90deg,#5e6674,#9ba4b5); }
 .vote-actions { margin:0; }
+.votes { display:grid; gap:1.25rem; flex:1 1 340px; min-width:0; max-width:580px; }
+.votes > p { margin:0; line-height:1.65; }
+.votes .vote-actions { flex-wrap:wrap; gap:.8rem; }
+.votes .challenge-form { display:grid; gap:1.25rem; margin:0; }
+.votes .challenge-form label { gap:.75rem; }
+.votes .challenge-form textarea { display:block; width:100%; }
 .vote-actions button { font-size:.8rem; background:#2d313a; }
 .ask-kanshan { padding:1.7rem 2rem; margin-top:1.7rem; background:#23262d; border-color:#555c69; border-radius:10px; }
 .ask-kanshan header h2 { font-size:1.45rem; }

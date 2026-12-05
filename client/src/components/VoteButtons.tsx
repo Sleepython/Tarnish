@@ -21,7 +21,7 @@ export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChang
     setMessage('')
     try {
       onChange(await voteBar(bar.id, { type, ...(type === 'challenge' ? { note: note.trim() } : {}) }))
-      setMessage(type === 'endorse' ? '已记录认可' : '已记录质疑')
+      setMessage(type === 'endorse' ? '已记录你的认可' : '已记录你的质疑')
       setEditing(false)
       setNote('')
     } catch (cause) {
@@ -41,9 +41,9 @@ export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChang
       <button disabled={busy} aria-expanded={editing} onClick={() => setEditing(true)}>质疑 · {bar.challenge}</button>
       <ShareButton bar={bar} />
     </div>
-    {enabled && !user && <p className="login-vote-hint"><a href="/api/auth/login">用知乎登录</a>，让投票有账号依据；也可以直接投票。</p>}
+    {enabled && !user && <p className="login-vote-hint"><a href="/api/auth/login">用知乎登录</a>，让投票更可信；也可以直接投票。</p>}
     {editing && <form className="challenge-form" onSubmit={challenge}>
-      <label>你家乡 / 你理解的意思是……
+      <label>你是怎样理解这个词的？
         <textarea autoFocus rows={3} maxLength={500} value={note} disabled={busy} onChange={event => setNote(event.target.value)} placeholder="可以补充你的理解（选填，最多 500 字）" />
       </label>
       <div className="vote-actions"><button disabled={busy} className="primary">{busy ? '提交中…' : '提交质疑'}</button>
