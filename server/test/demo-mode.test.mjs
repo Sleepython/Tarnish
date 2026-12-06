@@ -60,7 +60,7 @@ test('缓存导入按词和语言对替换，保留完整银条并拒绝错误�
   const root = pathToFileURL(dir + sep)
   try {
     await writeFile(new URL('demo-cache.json', root), '[]')
-    const bar = JSON.parse(await readFile(new URL('../../verification/new-bars/traduttore.json', import.meta.url), 'utf8'))
+    const bar = JSON.parse(await readFile(new URL('./fixtures/public-bar.json', import.meta.url), 'utf8'))
     await writeFile(new URL('vault-cache.json', root), JSON.stringify([bar]))
     const input = { word: bar.front, sourceLang: bar.frontLang, targetLang: bar.backLang }
     await cacheDemo(input, bar, root)

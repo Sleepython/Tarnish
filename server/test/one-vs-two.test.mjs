@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { singlePrompt, evaluateSample, loadInputs } from '../scripts/one-vs-two.mjs'
-import { systemPrompt, magicPrompt } from '../src/prompt.ts'
+import fs from 'node:fs'
+import { systemPrompt, magicPrompt, buildMessages } from '../src/prompt.ts'
 
 const analysis={front:'测试词',back:'test',lost:[
   {meaning:'共有义',cite:[],tangibility:'low',retained:'完全保留',gap:''},
@@ -38,7 +39,24 @@ test('两组都拒绝未知引用和空选层',async()=>{
     {lost:analysis.lost.map(l=>({...l,retained:'完全保留',gap:''})),chosen_lost:[]},
   ]){let count=0;await assert.rejects(evaluateSample(kind,input,async()=>{count++;return JSON.stringify({...analysis,...patch,...magic})}));assert.equal(count,1)}
 })
-test('八词缓存摘录可读，model-compare 来源与原请求一致',()=>{
-  const inputs=loadInputs();assert.equal(inputs.length,8)
-  assert.ok(inputs.every(i=>i.citations.length&&i.citations.every(c=>c.context)))
+test('合成八词输入验证两路缓存读取及请求来源一致性，不使用私有实验数据', t => {
+  const words = ['时间','serendipity','加油','江湖','cozy','承认','嫁娶','雾霭']
+  const citations = [{ id: 'synthetic', author: '测试作者', question: '合成测试标题',
+    url: 'https://example.org/test', excerpt: '人工编写的测试摘录', context: '人工编写的测试上下文', source: 'local', type: 'Answer', votes: 0 }]
+  const inputs = words.map(word => ({ word, source: 'zh', target: 'en', citations }))
+  let mismatch = false
+  t.mock.method(fs, 'readFileSync', path => {
+    if (path === 'verification/prompt-opus/inputs.json') return JSON.stringify({ inputs: inputs.slice(0,4) })
+    if (path === 'verification/vault-regen/inputs.json') return JSON.stringify({ inputs: inputs.slice(4).map(i => ({
+      word: i.word, old: { frontLang: i.source, backLang: i.target }, citations: i.citations })) })
+    const word = String(path).match(/甲-(.+)\.json$/)?.[1]
+    assert.ok(words.includes(word))
+    return JSON.stringify({ rounds: [{ stage: 'analysis', messages: [{ role: 'user',
+      content: mismatch ? '{}' : buildMessages(word, 'zh', 'en', citations)[1].content }] }] })
+  })
+  const loaded = loadInputs()
+  assert.equal(loaded.length, 8)
+  assert.ok(loaded.every(i => i.citations.length && i.citations.every(c => c.context)))
+  mismatch = true
+  assert.throws(() => loadInputs(), /Historical citations differ/)
 })

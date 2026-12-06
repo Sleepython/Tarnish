@@ -64,38 +64,56 @@ test('银库包含种子，旧版同词不重复展示，种子投票经 Store �
   }
 })
 
-test('三根 C 版保持选版，多次替换链的旧版仍可按 ID 回读且不重复展示', async () => {
-  const archive = JSON.parse(await readFile(new URL('../data/vault-archive.json', import.meta.url), 'utf8'))
+test('公开版空归档下，当前银条可读、旧 ID 返回 404', async () => {
+  assert.deepEqual(JSON.parse(await readFile(new URL('../data/vault-archive.json', import.meta.url), 'utf8')), [])
   const seeds = await readVaultSeeds()
+  const server = express().use('/api', createRoutes(new BrowserStore(), seeds)).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  const base = 'http://127.0.0.1:' + server.address().port + '/api'
+  try {
+    assert.equal((await (await fetch(base + '/bars')).json()).length, seeds.length)
+    for (const seed of seeds) assert.equal((await (await fetch(base + '/bars/' + seed.id)).json()).id, seed.id)
+    assert.equal((await fetch(base + '/bars/00000000-0000-4000-8000-000000000000')).status, 404)
+  } finally { await new Promise(resolve => server.close(resolve)) }
+})
+
+test('合成小样本验证多次替换链：旧 ID 可回读、不进列表、不写 Store', async t => {
+  // Only the archive read is replaced in this isolated test process; no data file is edited.
+  const fs = (await import('node:fs/promises')).default
+  const { syncBuiltinESMExports } = await import('node:module')
+  const read = fs.readFile
+  const current = JSON.parse(await read(new URL('./fixtures/public-bar.json', import.meta.url), 'utf8'))
+  const first = { ...current, id: '22222222-2222-4222-8222-222222222222', magic: '旧测试一' }
+  const second = { ...current, id: '33333333-3333-4333-8333-333333333333', magic: '旧测试二' }
+  const archive = [{ bar: first, replacedBy: second.id }, { bar: second, replacedBy: current.id }]
+  const mock = t.mock.method(fs, 'readFile', async (path, ...args) =>
+    String(path).endsWith('/data/vault-archive.json') ? JSON.stringify(archive) : read(path, ...args))
+  syncBuiltinESMExports()
   const store = new BrowserStore()
-  const app = express().use('/api', createRoutes(store, seeds))
-  const server = app.listen(0, '127.0.0.1')
+  const server = express().use('/api', createRoutes(store, [current])).listen(0, '127.0.0.1')
   await once(server, 'listening')
   const base = 'http://127.0.0.1:' + server.address().port + '/api'
   try {
     const rows = await (await fetch(base + '/bars')).json()
+    assert.deepEqual(rows.map(row => row.id), [current.id])
     const byOldId = new Map(archive.map(row => [row.bar.id, row]))
-    for (const {bar, replacedBy} of archive) {
+    for (const { bar, replacedBy } of archive) {
       let currentId = replacedBy
       const visited = new Set([bar.id])
       while (byOldId.has(currentId)) {
-        assert.ok(!visited.has(currentId), '归档替换链不能成环')
+        assert.ok(!visited.has(currentId))
         visited.add(currentId)
         currentId = byOldId.get(currentId).replacedBy
       }
-      const candidate = seeds.find(row => row.id === currentId)
-      assert.ok(candidate)
-      if (['追溯','依赖','诗歌'].includes(bar.front)) {
-        const selected = JSON.parse(await readFile(new URL('../../verification/vault-regen-v2/' + bar.front + '.json', import.meta.url), 'utf8')).candidate
-        assert.equal(replacedBy, selected.id)
-        assert.deepEqual(candidate, selected)
-      }
-      assert.equal(rows.filter(row => row.front === bar.front).length, 1)
-      assert.equal(rows.find(row => row.front === bar.front).id, currentId)
-      const old = await (await fetch(base + '/bars/' + bar.id)).json()
-      assert.equal(old.id, bar.id)
-      assert.equal(old.magic, bar.magic)
+      assert.equal(currentId, current.id)
+      const result = await (await fetch(base + '/bars/' + bar.id)).json()
+      assert.equal(result.id, bar.id)
+      assert.equal(result.magic, bar.magic)
       assert.equal(await store.getBar(bar.id), undefined)
     }
-  } finally { await new Promise(resolve => server.close(resolve)) }
+  } finally {
+    await new Promise(resolve => server.close(resolve))
+    mock.mock.restore()
+    syncBuiltinESMExports()
+  }
 })

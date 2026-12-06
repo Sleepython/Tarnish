@@ -23,3 +23,6 @@ verification/kanshan/
 data-dictionaries/
 docs/claude-handoff.md
 verification/word-evidence/
+
+# 公开副本不跟踪重新生成的实验数据与截图
+/verification/
