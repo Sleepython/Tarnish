@@ -1,5 +1,6 @@
 import type { SilverBar } from '../types'
 import { isCracked } from './purity'
+import { languages } from '../components/LanguagePicker'
 
 export const vaultLanguages = { zh: '中文', en: '英文', yue: '粤语', ja: '日语', it: '意大利语', other: '其他' } as const
 export type VaultFilters = { q: string; lang: string; sort: 'latest' | 'endorse' | 'challenge'; cracked: boolean }
@@ -30,6 +31,8 @@ export function vaultHash(filters: VaultFilters) {
   return '#/vault' + (p.size ? '?' + p : '')
 }
 export const forgeHash = (word: string) => '#/?' + new URLSearchParams({ word })
+export const hasMixedTargets = (members: SilverBar[]) => new Set(members.map(bar => bar.backLang)).size > 1
+export const targetLabel = (bar: SilverBar, members: SilverBar[]) => hasMixedTargets(members) ? languages[bar.backLang] : ''
 
 export function selectVault(bars: SilverBar[], filters: VaultFilters) {
   const q = filters.q.trim().toLowerCase()

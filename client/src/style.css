@@ -388,7 +388,8 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .login-controls { display: flex; align-items: center; }
 .site-nav .zhihu-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px;
   padding: 0 .8rem; border: 1px solid #1772f6; border-radius: 999px; color: #1772f6; text-decoration: none; white-space: nowrap; }
-.zhihu-login img { height: 24px; width: auto; flex: none; }
+/* 原图 320px 画布中的非透明内容高 260px：完整等比放大，使形象可见高度约 24px，不裁切透明边。 */
+.zhihu-login img { height: 30px; width: auto; flex: none; }
 .site-nav .zhihu-login:hover { background: rgb(23 114 246 / 12%); }
 .zhihu-login:focus-visible, .account-trigger:focus-visible, .account-menu button:focus-visible, .translation-tabs a:focus-visible {
   outline: 2px solid #e6cf9a; outline-offset: 3px; }
@@ -404,10 +405,15 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .login-message, .login-vote-hint { font-size: .85rem; color: #b8bcc5; }
 .login-message { position: absolute; top: calc(100% + 10px); right: 0; z-index: 19; width: min(290px, 88vw); padding: .6rem .8rem;
   line-height: 1.5; background: #282b32; border: 1px solid #626875; border-radius: 8px; }
-.vault-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto auto; gap: 1rem; align-items: end; margin: 2rem 0 1rem; }
-.vault-cracked { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
+.vault-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto auto; grid-template-areas: "search language sort cracked" "count count count count"; gap: 1rem; align-items: end; margin: 2rem 0 1rem; }
+.vault-search { grid-area: search; }
+.vault-language { grid-area: language; }
+.vault-sort { grid-area: sort; }
+.vault-tools > label:not(.vault-cracked) { display: grid; grid-template-rows: 24px 48px; gap: 6px; line-height: 24px; }
+.vault-tools input[type="search"], .vault-tools select { height: 48px; margin: 0; }
+.vault-cracked { grid-area: cracked; display: flex; gap: .5rem; align-items: center; min-height: 48px; cursor: pointer; }
 .vault-cracked input { width: 20px; height: 20px; accent-color: #a9b1bd; }
-.vault-count { color: #b8bcc5; font-size: .9rem; }
+.vault-count { grid-area: count; margin: 0; min-height: 44px; display: flex; align-items: center; color: #b8bcc5; font-size: .9rem; }
 .vault-empty { padding: 2rem 0; }
 .vault-card { position: relative; }
 .translation-count { position: absolute; top: .4rem; right: .5rem; z-index: 2; padding: .15rem .5rem;
@@ -417,8 +423,8 @@ h2 { font-size: 1.45rem; font-weight: 500; }
   border-radius: 999px; color: #c4c8d1; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
 .translation-tabs a[aria-current="page"] { color: #f4f2ed; background: #3a3e47; border-color: #b3b9c3; }
 @media (max-width: 760px) {
-  .vault-tools { grid-template-columns: 1fr 1fr; }
-  .vault-search, .vault-cracked { grid-column: 1 / -1; }
+  .vault-tools { grid-template-columns: 1fr 1fr; grid-template-areas: "search search" "language sort" "count cracked"; }
+  .vault-cracked { justify-self: end; }
 }
 @media (max-width: 480px) {
   .site-nav, .site-nav.has-login { display: flex; flex-wrap: nowrap; gap: 6px; padding: .6rem 3%; min-height: 64px; }
@@ -428,9 +434,15 @@ h2 { font-size: 1.45rem; font-weight: 500; }
   .site-nav .nav-pages a { padding: 0 .45rem; font-size: .8rem; height: 44px; }
   .login-area { flex: none; }
   .site-nav .zhihu-login { padding: 0 .55rem; gap: .25rem; font-size: .8rem; }
-  .zhihu-login img { height: 20px; }
+  .zhihu-login img { height: 25px; }
   .login-label-desktop, .login-name { display: none; }
   .login-label-mobile { display: inline; }
   .account-trigger { padding: 7px; }
   .login-avatar { width: 28px; height: 28px; }
+  .vault-cracked { gap: .35rem; font-size: .8rem; min-height: 44px; }
+  .vault-cracked input { appearance: none; position: relative; padding: 0; margin: 0; flex: none; width: 30px; height: 18px;
+    border-radius: 20px; border: 1px solid #838995; background: #30343c; cursor: pointer; }
+  .vault-cracked input::before { content: ''; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #b8bcc5; top: 2px; left: 2px; }
+  .vault-cracked input:checked { background: #7b8391; }
+  .vault-cracked input:checked::before { transform: translateX(12px); background: #f2f3f5; }
 }

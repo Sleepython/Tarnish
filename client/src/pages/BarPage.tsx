@@ -5,7 +5,7 @@ import SilverBar from '../components/SilverBar'
 import ResultCard from '../components/ResultCard'
 import Community from '../components/Community'
 import { isCracked } from '../lib/purity'
-import { groupBars, groupKey } from '../lib/vault'
+import { groupBars, groupKey, targetLabel } from '../lib/vault'
 
 export default function BarPage({ id }: { id: string }) {
   const [bar, setBar] = useState<Bar>()
@@ -51,7 +51,7 @@ export default function BarPage({ id }: { id: string }) {
     {bar && !error && <>
       {groupError && <p role="status">{groupError} <button onClick={() => setAttempt(attempt + 1)}>重试</button></p>}
       {siblings.length > 1 && <nav className="translation-tabs" aria-label="这组词的不同译法">{siblings.map(row =>
-        <a key={row.id} href={'#/bars/' + encodeURIComponent(row.id)} aria-current={row.id === id ? 'page' : undefined}>{row.back}</a>)}</nav>}
+        <a key={row.id} href={'#/bars/' + encodeURIComponent(row.id)} aria-current={row.id === id ? 'page' : undefined}>{row.back}{targetLabel(row, siblings) && <> · {targetLabel(row, siblings)}</>}</a>)}</nav>}
       <div className="detail-bar"><SilverBar key={bar.id} bar={bar} cracked={isCracked(bar)} /></div>
       <ResultCard bar={bar} community={<Community bar={bar} onChange={setBar} />} />
     </>}

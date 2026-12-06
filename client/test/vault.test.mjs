@@ -1,9 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { groupBars, groupKey, readVaultFilters, vaultHash, forgeHash, selectVault } from '../src/lib/vault.ts'
+import { groupBars, groupKey, readVaultFilters, vaultHash, forgeHash, selectVault, targetLabel } from '../src/lib/vault.ts'
 const b = (id, front, extra={}) => ({ id, front, frontLang:'en', back:'译词', backLang:'zh', createdAt:'2026-12-01T00:00:00Z', endorse:0, challenge:0, ...extra })
 const rows=[b('old',' Presentation ',{back:'演讲',endorse:99}),b('new','presentation',{back:'演示',createdAt:'2026-12-04T00:00:00Z',challenge:3}),b('lang','presentation',{frontLang:'it'}),b('other','cozy',{back:'舒适',endorse:5,challenge:2})]
 const defaults=readVaultFilters('')
+
+test('仅混合目标语言的组标注语言，不受当前搜索命中范围影响',()=>{
+ const en=b('en','爱',{frontLang:'zh',back:'love',backLang:'en'})
+ const ja=b('ja','爱',{frontLang:'zh',back:'愛',backLang:'ja'})
+ assert.equal(targetLabel(en,[en,ja]),'英语')
+ assert.equal(targetLabel(ja,[en,ja]),'日语')
+ assert.equal(targetLabel(en,[en,{...en,id:'another'}]),'')
+ const found=selectVault([en,ja],{...defaults,q:'love'})[0]
+ assert.equal(targetLabel(found.bar,found.members),'英语')
+})
 test('按去空格小写原词和源语言分组，跨目标语言不拆组，不改变原数据',()=>{
  const saved=JSON.stringify(rows);const groups=groupBars(rows)
  assert.equal(groups.length,3);assert.deepEqual(groups[0].members.map(b=>b.id),['new','old'])
