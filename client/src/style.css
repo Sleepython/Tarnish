@@ -389,7 +389,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .login-area { position: relative; justify-self: end; min-width: 0; }
 .login-controls { display: flex; align-items: center; }
 .site-nav .zhihu-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px;
-  padding: 0 .8rem; border: 1px solid #4386e3; border-radius: 999px; background: #1766d5; color: #fff; text-decoration: none; white-space: nowrap; }
+  padding: 0 .8rem; border: 1px solid #4386e3; border-radius: 7px; background: #1766d5; color: #fff; text-decoration: none; white-space: nowrap; }
 /* 原图 320px 画布中的非透明内容高 260px：完整等比放大，使形象可见高度约 24px，不裁切透明边。 */
 .zhihu-login img { height: 30px; width: auto; flex: none; }
 .site-nav .zhihu-login:hover { background: #1b5cba; }
