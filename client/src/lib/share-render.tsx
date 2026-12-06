@@ -25,16 +25,16 @@ export function cardKey(bar: SilverBar, dedication: string, url: string, exportD
 export const cachedCard = (key: string) => cache.get(key)
 function fit(node: HTMLElement, bar: SilverBar) {
   const source = node.querySelector<HTMLElement>('.share-card-evidence')!
-  source.textContent = fitShareSource(source.dataset.source!, text => {
-    source.textContent = text
-    return source.scrollWidth <= source.clientWidth
-  })
-  // Fitting replaces textContent, so restore the author's no-translation boundary.
-  source.replaceChildren(...attributionParts(source.textContent, bar.citations.map(row => row.author)).map(part => {
+  // Measure the actual protected spans, including the CSS separation around names.
+  const setSource = (text: string) => source.replaceChildren(...attributionParts(text, bar.citations.map(row => row.author)).map(part => {
     const span = document.createElement('span')
     span.textContent = part.text
     if (part.protected) { span.translate = false; span.className = 'notranslate' }
     return span
+  }))
+  setSource(fitShareSource(source.dataset.source!, text => {
+    setSource(text)
+    return source.scrollWidth <= source.clientWidth
   }))
   for (const term of node.querySelectorAll<HTMLElement>('[data-fit="term"]')) {
     let size = parseFloat(getComputedStyle(term).fontSize)

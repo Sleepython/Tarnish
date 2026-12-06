@@ -425,6 +425,9 @@ h2 { font-size: 1.45rem; font-weight: 500; }
   border-radius: 999px; color: #c4c8d1; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
 .translation-tabs a[aria-current="page"] { color: #f4f2ed; background: #3a3e47; border-color: #b3b9c3; }
 .translation-tabs a { gap: .3em; }
+/* Separation survives translation removing punctuation or whitespace. */
+.mixed-words, .face-caption { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; }
+.citations .muted > .notranslate, .vault-pair > .notranslate { margin-inline: .15em; }
 @media (max-width: 760px) {
   .vault-tools { grid-template-columns: 1fr 1fr; grid-template-areas: "search search" "language sort" "count cracked"; }
   .vault-cracked { justify-self: end; }

@@ -37,7 +37,7 @@ export default function AskZhihu({ bar }: { bar: SilverBar }) {
   function submit(event: FormEvent) { event.preventDefault(); void ask(question) }
   return <section className="ask-kanshan" aria-labelledby={'ask-' + bar.id}>
     <header><KanshanPortrait variant="ask" /><div>
-      <h2 id={'ask-' + bar.id}>问问刘看山</h2><p><span>关于“</span><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span><span>”，还想知道什么？</span></p>
+      <h2 id={'ask-' + bar.id}>问问刘看山</h2><p className="mixed-words"><span>关于“</span><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span><span>”，还想知道什么？</span></p>
     </div></header>
     <div className="ask-presets">{presets.map(preset => <button key={preset} disabled={busy} onClick={() => void ask(preset)}>{preset}</button>)}</div>
     <form onSubmit={submit}>

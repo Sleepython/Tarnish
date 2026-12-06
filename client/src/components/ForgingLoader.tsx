@@ -14,7 +14,7 @@ export default function ForgingLoader({ busy, error, result, stage = 'search' }:
     <span className="kanshan-slot" aria-hidden="true"><picture>
       <source media="(prefers-reduced-motion: reduce)" srcSet={busy ? still : idle} />
       <img src={busy ? computer : idle} width="128" height="128" alt="" />
-    </picture></span><span role={error ? 'alert' : 'status'}>{!busy && !error && result ? <>
+    </picture></span><span className="mixed-words" role={error ? 'alert' : 'status'}>{!busy && !error && result ? <>
       <span>刻银完成：</span><span translate="no" className="notranslate" lang={result.frontLang === 'other' ? 'und' : result.frontLang}>{result.front}</span>
       <span> / </span><span translate="no" className="notranslate" lang={result.backLang === 'other' ? 'und' : result.backLang}>{result.back}</span>
     </> : <span>{message}</span>}</span>

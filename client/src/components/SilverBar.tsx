@@ -7,7 +7,7 @@ function Face({ term, lang, reverse = false, hidden = false, cracked = false }: 
 }) {
   return <span className={'metal-face' + (reverse ? ' reverse' : '')} aria-hidden={hidden}>
     {term ? <>
-      <small translate="no" className="notranslate">{lang?.toUpperCase()} · {reverse ? '背面' : '正面'}</small>
+      <small className="face-caption"><span translate="no" className="notranslate">{lang?.toUpperCase()}</span><span aria-hidden="true">·</span><span>{reverse ? '背面' : '正面'}</span></small>
       <strong translate="no" lang={lang === 'other' ? 'und' : lang} className={'notranslate' + (Array.from(term).length > 18 ? ' long-term' : '')}>{term}</strong>
       {!reverse && <span className="sheen" />}
       <span className="angle-glint" aria-hidden="true" />
