@@ -382,15 +382,55 @@ h2 { font-size: 1.45rem; font-weight: 500; }
  .workbench form { padding-bottom:.6rem; }
 }
 /* OAuth controls retain anonymous layout when the feature is off. */
-.login-area { display: flex; flex-direction: column; gap: .35rem; max-width: 19rem; }
-.login-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.site-nav.has-login { display: grid; grid-template-columns: 1fr auto 1fr; }
+.site-nav .nav-pages a { min-height: 44px; height: 44px; padding-block: 0; display: flex; align-items: center; justify-content: center; }
+.login-area { position: relative; justify-self: end; min-width: 0; }
+.login-controls { display: flex; align-items: center; }
+.site-nav .zhihu-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px;
+  padding: 0 .8rem; border: 1px solid #1772f6; border-radius: 999px; color: #1772f6; text-decoration: none; white-space: nowrap; }
+.zhihu-login img { height: 24px; width: auto; flex: none; }
+.site-nav .zhihu-login:hover { background: rgb(23 114 246 / 12%); }
+.zhihu-login:focus-visible, .account-trigger:focus-visible, .account-menu button:focus-visible, .translation-tabs a:focus-visible {
+  outline: 2px solid #e6cf9a; outline-offset: 3px; }
+.login-label-mobile { display: none; }
+.account-trigger { display: flex; align-items: center; gap: .5rem; padding: 5px .6rem; min-width: 44px; height: 44px; border-radius: 999px; }
 .login-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-.login-name { max-width: 10rem; overflow-wrap: anywhere; }
+.avatar-placeholder { display: grid; place-items: center; background: #4a4e58; }
+.login-name { max-width: 8em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: min(240px, 82vw); padding: 1rem;
+  border: 1px solid #626875; border-radius: 12px; background: #282b32; box-shadow: 0 12px 28px #0006; }
+.account-menu p { margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.account-menu button { width: 100%; min-height: 44px; }
 .login-message, .login-vote-hint { font-size: .85rem; color: #b8bcc5; }
-.login-message { line-height: 1.5; }
-@media (max-width: 600px) {
-  .site-nav.has-login { flex-wrap: wrap; }
-  .has-login .login-area { flex-basis: 100%; max-width: 100%; }
-  .has-login .login-controls { justify-content: flex-end; }
-  .has-login .login-message { text-align: right; }
+.login-message { position: absolute; top: calc(100% + 10px); right: 0; z-index: 19; width: min(290px, 88vw); padding: .6rem .8rem;
+  line-height: 1.5; background: #282b32; border: 1px solid #626875; border-radius: 8px; }
+.vault-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto auto; gap: 1rem; align-items: end; margin: 2rem 0 1rem; }
+.vault-cracked { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
+.vault-cracked input { width: 20px; height: 20px; accent-color: #a9b1bd; }
+.vault-count { color: #b8bcc5; font-size: .9rem; }
+.vault-empty { padding: 2rem 0; }
+.vault-card { position: relative; }
+.translation-count { position: absolute; top: .4rem; right: .5rem; z-index: 2; padding: .15rem .5rem;
+  border: 1px solid #838995; border-radius: 99px; background: #292d35; color: #e3e5e9; font-size: .72rem; }
+.translation-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.translation-tabs a { min-height: 44px; display: flex; align-items: center; padding: .5rem 1rem; border: 1px solid #626875;
+  border-radius: 999px; color: #c4c8d1; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
+.translation-tabs a[aria-current="page"] { color: #f4f2ed; background: #3a3e47; border-color: #b3b9c3; }
+@media (max-width: 760px) {
+  .vault-tools { grid-template-columns: 1fr 1fr; }
+  .vault-search, .vault-cracked { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .site-nav, .site-nav.has-login { display: flex; flex-wrap: nowrap; gap: 6px; padding: .6rem 3%; min-height: 64px; }
+  .wordmark { font-size: 1rem; flex: none; }
+  .wordmark .wordmark-dot, .wordmark .wordmark-en { display: none; }
+  .nav-pages { margin-left: auto; gap: 2px; flex: none; }
+  .site-nav .nav-pages a { padding: 0 .45rem; font-size: .8rem; height: 44px; }
+  .login-area { flex: none; }
+  .site-nav .zhihu-login { padding: 0 .55rem; gap: .25rem; font-size: .8rem; }
+  .zhihu-login img { height: 20px; }
+  .login-label-desktop, .login-name { display: none; }
+  .login-label-mobile { display: inline; }
+  .account-trigger { padding: 7px; }
+  .login-avatar { width: 28px; height: 28px; }
 }

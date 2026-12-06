@@ -18,8 +18,9 @@ const cacheNotice: Record<string, string> = {
   'upstream-error': '生成服务暂不可用，已返回已有缓存',
 }
 
-export default function ForgePage() {
-  const [{ word, source, target, automatic }, language] = useReducer(languageReducer, initialLanguage)
+export default function ForgePage({ initialWord = '' }: { initialWord?: string }) {
+  const [{ word, source, target, automatic }, language] = useReducer(languageReducer, initialWord,
+    value => languageReducer(initialLanguage, { type: 'input', value }))
   const [busy, setBusy] = useState(false)
   const [stage, setStage] = useState<ForgeStage>('search')
   const [error, setError] = useState('')

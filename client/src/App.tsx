@@ -17,17 +17,19 @@ export default function App() {
     return () => { active = false }
   }, [])
   useEffect(() => {
-    const navigate = () => { setRoute(location.hash || '#/'); window.scrollTo(0, 0) }
+    const navigate = () => { setRoute(location.hash || '#/') }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
-  const detail = route.match(/^#\/bars\/([a-zA-Z0-9-]+)$/)
+  const [path, query = ''] = route.split('?')
+  useEffect(() => { window.scrollTo(0, 0) }, [path])
+  const detail = path.match(/^#\/bars\/([a-zA-Z0-9-]+)$/)
   return <AuthProvider enabled={loginEnabled}><KanshanPropsContext.Provider value={propsEnabled}>
     <nav className={'site-nav' + (loginEnabled ? ' has-login' : '')} aria-label="主导航"><a className="wordmark" href="#/"><span className="wordmark-zh">失译之银</span><span className="wordmark-dot" aria-hidden="true">·</span><span className="wordmark-en" lang="en">Tarnish</span></a><div className="nav-pages">
-      <a href="#/" aria-current={route === '#/' ? 'page' : undefined}>刻银台</a>
-      <a href="#/vault" aria-current={(route === '#/vault' || !!detail) ? 'page' : undefined}>银库</a>
+      <a href="#/" aria-current={path === '#/' ? 'page' : undefined}>刻银台</a>
+      <a href="#/vault" aria-current={(path === '#/vault' || !!detail) ? 'page' : undefined}>银库</a>
     </div><LoginButton /></nav>
-    {route === '#/' ? <ForgePage /> : route === '#/vault' ? <VaultPage />
+    {path === '#/' ? <ForgePage key={query} initialWord={new URLSearchParams(query).get('word') ?? ''} /> : path === '#/vault' ? <VaultPage query={query} />
       : detail ? <BarPage key={detail[1]} id={detail[1]} /> : <main><h1>页面不存在</h1><a href="#/">返回刻银台</a></main>}
   </KanshanPropsContext.Provider></AuthProvider>
 }
