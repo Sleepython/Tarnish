@@ -19,3 +19,7 @@ verification/kanshan/
 *.ai
 .DS_Store
 /.cloudbase-source/
+
+data-dictionaries/
+docs/claude-handoff.md
+verification/word-evidence/
