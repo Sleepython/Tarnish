@@ -99,4 +99,4 @@ npm run build
 | verification/ | 历史候选、比较报告、截图与验收材料；部分文件为测试输入 |
 | docs/deploy.md | 通用 Docker + Caddy 部署与回滚说明 |
 
-刘看山网页素材与独立 SVG 道具分层保存，可用 KANSHAN_PROPS=false 关闭道具。原始素材包不进入仓库。字体来源与许可见 [字体说明](client/src/assets/fonts/README.md)，OpenCC 字表来源与许可见 [字形匹配数据](server/data/opencc/README.md)。第三方素材与引用内容不应被视作项目自有素材或统一适用代码许可；公开分发范围须另行核对。
+刘看山网页素材与独立 SVG 道具分层保存，可用 KANSHAN_PROPS=false 关闭道具。登录按钮复用 `client/src/assets/kanshan/idle.webp`，只等比缩放，不裁切、改色或添加滤镜。**刘看山为知乎官方赛事素材，仅限比赛期间使用。** 原始素材包不进入仓库。字体来源与许可见 [字体说明](client/src/assets/fonts/README.md)，OpenCC 字表来源与许可见 [字形匹配数据](server/data/opencc/README.md)。第三方素材与引用内容不应被视作项目自有素材或统一适用代码许可；公开分发范围须另行核对。

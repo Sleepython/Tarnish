@@ -17,8 +17,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 label { display: grid; gap: .25rem; font-size: .9rem; }
 input, select, button { font: inherit; }
 input, select { min-width: 0; width: 100%; border: 1px solid #555963; border-radius: .4rem; background: #1a1d23; color: inherit; padding: .55rem .75rem; }
-.language-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: .65rem; align-items: end; margin: .85rem 0 1rem; }
-.language-label { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.language-pair { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .65rem; align-items: end; margin: .85rem 0 1rem; min-width: 0; }
+.language-pair label, .workbench fieldset > label { min-width: 0; }
+.language-pair select { min-width: 0; max-width: 100%; }
+.language-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem; }
 .auto-language { font-size: .7rem; color: #9da9bb; font-weight: 400; }
 button, summary { cursor: pointer; }
 button { border: 1px solid #535862; border-radius: .4rem; background: #232831; color: inherit; padding: .55rem .9rem; }
@@ -320,7 +322,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .vault-card .metal-face small { top:9px; font-size:10px; }
 .vault-card .ingot::after { display:none; }
 .vault-pair { margin:.1rem 0 0; text-align:center; color:#d3d6dd; font-size:.78rem; overflow-wrap:anywhere; }
-.vault-pair > span { color:#a6adba; margin:0 .25rem; }
+.vault-pair > .pair-arrow { color:#a6adba; margin:0 .25rem; }
 @media(min-width:1500px) { .forge-page[data-has-result="false"] { min-height:calc(100svh - 72px); display:flex; flex-direction:column; justify-content:center; padding-bottom:5rem; } .forge-page[data-has-result="false"] .masthead { padding-bottom:2rem; } .forge-page[data-has-result="false"] .workbench-display .bar-stage { min-height:320px; } }
 @media(max-width:1000px) { .layers { grid-template-columns:1fr; } .vault-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .workbench-display .bar-stage { min-height:245px; padding-bottom:1.8rem; } }
 @media(max-width:760px) {
@@ -382,15 +384,71 @@ h2 { font-size: 1.45rem; font-weight: 500; }
  .workbench form { padding-bottom:.6rem; }
 }
 /* OAuth controls retain anonymous layout when the feature is off. */
-.login-area { display: flex; flex-direction: column; gap: .35rem; max-width: 19rem; }
-.login-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.site-nav.has-login { display: grid; grid-template-columns: 1fr auto 1fr; }
+.site-nav .nav-pages a { min-height: 44px; height: 44px; padding-block: 0; display: flex; align-items: center; justify-content: center; }
+.login-area { position: relative; justify-self: end; min-width: 0; }
+.login-controls { display: flex; align-items: center; }
+.site-nav .zhihu-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px;
+  padding: 0 .8rem; border: 1px solid #1772f6; border-radius: 999px; color: #1772f6; text-decoration: none; white-space: nowrap; }
+/* 原图 320px 画布中的非透明内容高 260px：完整等比放大，使形象可见高度约 24px，不裁切透明边。 */
+.zhihu-login img { height: 30px; width: auto; flex: none; }
+.site-nav .zhihu-login:hover { background: rgb(23 114 246 / 12%); }
+.zhihu-login:focus-visible, .account-trigger:focus-visible, .account-menu button:focus-visible, .translation-tabs a:focus-visible {
+  outline: 2px solid #e6cf9a; outline-offset: 3px; }
+.login-label-mobile { display: none; }
+.account-trigger { display: flex; align-items: center; gap: .5rem; padding: 5px .6rem; min-width: 44px; height: 44px; border-radius: 999px; }
 .login-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-.login-name { max-width: 10rem; overflow-wrap: anywhere; }
+.avatar-placeholder { display: grid; place-items: center; background: #4a4e58; }
+.login-name { max-width: 8em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: min(240px, 82vw); padding: 1rem;
+  border: 1px solid #626875; border-radius: 12px; background: #282b32; box-shadow: 0 12px 28px #0006; }
+.account-menu p { margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.account-menu button { width: 100%; min-height: 44px; }
 .login-message, .login-vote-hint { font-size: .85rem; color: #b8bcc5; }
-.login-message { line-height: 1.5; }
-@media (max-width: 600px) {
-  .site-nav.has-login { flex-wrap: wrap; }
-  .has-login .login-area { flex-basis: 100%; max-width: 100%; }
-  .has-login .login-controls { justify-content: flex-end; }
-  .has-login .login-message { text-align: right; }
+.login-message { position: absolute; top: calc(100% + 10px); right: 0; z-index: 19; width: min(290px, 88vw); padding: .6rem .8rem;
+  line-height: 1.5; background: #282b32; border: 1px solid #626875; border-radius: 8px; }
+.vault-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto auto; grid-template-areas: "search language sort cracked" "count count count count"; gap: 1rem; align-items: end; margin: 2rem 0 1rem; }
+.vault-search { grid-area: search; }
+.vault-language { grid-area: language; }
+.vault-sort { grid-area: sort; }
+.vault-tools > label:not(.vault-cracked) { display: grid; grid-template-rows: 24px 48px; gap: 6px; line-height: 24px; }
+.vault-tools input[type="search"], .vault-tools select { height: 48px; margin: 0; }
+.vault-cracked { grid-area: cracked; display: flex; gap: .5rem; align-items: center; min-height: 48px; cursor: pointer; }
+.vault-cracked input { width: 20px; height: 20px; accent-color: #a9b1bd; }
+.vault-count { grid-area: count; margin: 0; min-height: 44px; display: flex; align-items: center; color: #b8bcc5; font-size: .9rem; }
+.vault-empty { padding: 2rem 0; }
+.vault-card { position: relative; }
+.translation-count { position: absolute; top: .4rem; right: .5rem; z-index: 2; padding: .15rem .5rem;
+  border: 1px solid #838995; border-radius: 99px; background: #292d35; color: #e3e5e9; font-size: .72rem; }
+.translation-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.translation-tabs a { min-height: 44px; display: flex; align-items: center; padding: .5rem 1rem; border: 1px solid #626875;
+  border-radius: 999px; color: #c4c8d1; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
+.translation-tabs a[aria-current="page"] { color: #f4f2ed; background: #3a3e47; border-color: #b3b9c3; }
+.translation-tabs a { gap: .3em; }
+/* Separation survives translation removing punctuation or whitespace. */
+.mixed-words, .face-caption { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; }
+.citations .muted > .notranslate, .vault-pair > .notranslate { margin-inline: .15em; }
+@media (max-width: 760px) {
+  .vault-tools { grid-template-columns: 1fr 1fr; grid-template-areas: "search search" "language sort" "count cracked"; }
+  .vault-cracked { justify-self: end; }
+}
+@media (max-width: 480px) {
+  .site-nav, .site-nav.has-login { display: flex; flex-wrap: nowrap; gap: 6px; padding: .6rem 3%; min-height: 64px; }
+  .wordmark { font-size: 1rem; flex: none; }
+  .site-nav .wordmark .wordmark-dot, .site-nav .wordmark .wordmark-en { display: none; }
+  .nav-pages { margin-left: auto; gap: 2px; flex: none; }
+  .site-nav .nav-pages a { padding: 0 .45rem; font-size: .8rem; height: 44px; }
+  .login-area { flex: none; }
+  .site-nav .zhihu-login { padding: 0 .55rem; gap: .25rem; font-size: .8rem; }
+  .zhihu-login img { height: 25px; }
+  .login-label-desktop, .login-name { display: none; }
+  .login-label-mobile { display: inline; }
+  .account-trigger { padding: 7px; }
+  .login-avatar { width: 28px; height: 28px; }
+  .vault-cracked { gap: .35rem; font-size: .8rem; min-height: 44px; }
+  .vault-cracked input { appearance: none; position: relative; padding: 0; margin: 0; flex: none; width: 30px; height: 18px;
+    border-radius: 20px; border: 1px solid #838995; background: #30343c; cursor: pointer; }
+  .vault-cracked input::before { content: ''; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #b8bcc5; top: 2px; left: 2px; }
+  .vault-cracked input:checked { background: #7b8391; }
+  .vault-cracked input:checked::before { transform: translateX(12px); background: #f2f3f5; }
 }

@@ -43,7 +43,7 @@ export default function ShareDialog({ bar, url }: { bar: SilverBar; url: string 
     {failed ? <p role="alert">卡片生成失败，可以先复制链接分享</p> : !ready && <p role="status">正在铸卡……</p>}
     {image && !failed && <img className={'share-preview' + (!ready ? ' share-preview-pending' : '')} src={image.data.dataUrl}
       alt={bar.front + ' → ' + bar.back + ' 的分享卡片'} width="1080" height="1440" />}
-    <label className="share-dedication-input">送给谁？（可不填）
+    <label className="share-dedication-input"><span>送给谁？（可不填）</span>
       <input value={dedication} onChange={e => setDedication(dedicationText(e.target.value))} placeholder="最多 20 字" autoComplete="off" />
     </label><p className="share-dedication-hint">赠言仅用于这张卡片，不会上传。</p>
     {mode === 'wechat' ? <p>长按图片保存或发送给朋友</p> : <div className="share-save-actions">
