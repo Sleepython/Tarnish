@@ -1,5 +1,9 @@
 # 失译之银 · Tarnish
 
+<p align="center">
+  <img src="client/public/brand/tarnish-logo.png" width="240" alt="失译之银 Tarnish 品牌标志" />
+</p>
+
 > 把翻译中丢失的意义刻成一根银条。
 
 [**在线体验 →**](https://silver.icarusea.qzz.io/)
