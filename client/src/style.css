@@ -323,7 +323,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .vault-card .ingot::after { display:none; }
 .vault-pair { margin:.1rem 0 0; text-align:center; color:#d3d6dd; font-size:.78rem; overflow-wrap:anywhere; }
 .vault-pair > .pair-arrow { color:#a6adba; margin:0 .25rem; }
-@media(min-width:1500px) { .forge-page[data-has-result="false"] { min-height:calc(100svh - 72px); display:flex; flex-direction:column; justify-content:center; padding-bottom:5rem; } .forge-page[data-has-result="false"] .masthead { padding-bottom:2rem; } .forge-page[data-has-result="false"] .workbench-display .bar-stage { min-height:320px; } }
+@media(min-width:1500px) { .forge-page[data-has-result="false"] { min-height:calc(100svh - 72px); display:flex; flex-direction:column; justify-content:flex-start; padding-bottom:5rem; } .forge-page[data-has-result="false"] .masthead { padding-bottom:2rem; } .forge-page[data-has-result="false"] .workbench-display .bar-stage { min-height:320px; } }
 @media(max-width:1000px) { .layers { grid-template-columns:1fr; } .vault-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .workbench-display .bar-stage { min-height:245px; padding-bottom:1.8rem; } }
 @media(max-width:760px) {
  :root { font-size:17px; }
@@ -389,10 +389,10 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .login-area { position: relative; justify-self: end; min-width: 0; }
 .login-controls { display: flex; align-items: center; }
 .site-nav .zhihu-login { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px;
-  padding: 0 .8rem; border: 1px solid #1772f6; border-radius: 999px; color: #1772f6; text-decoration: none; white-space: nowrap; }
+  padding: 0 .8rem; border: 1px solid #4386e3; border-radius: 999px; background: #1766d5; color: #fff; text-decoration: none; white-space: nowrap; }
 /* 原图 320px 画布中的非透明内容高 260px：完整等比放大，使形象可见高度约 24px，不裁切透明边。 */
 .zhihu-login img { height: 30px; width: auto; flex: none; }
-.site-nav .zhihu-login:hover { background: rgb(23 114 246 / 12%); }
+.site-nav .zhihu-login:hover { background: #1b5cba; }
 .zhihu-login:focus-visible, .account-trigger:focus-visible, .account-menu button:focus-visible, .translation-tabs a:focus-visible {
   outline: 2px solid #e6cf9a; outline-offset: 3px; }
 .login-label-mobile { display: none; }
