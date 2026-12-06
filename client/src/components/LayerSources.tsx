@@ -20,7 +20,7 @@ export default function LayerSources({ layer, bar, onReference }: {
         </span>
       : source === 'dict' && entries.length ? <details key={source} className="dictionary-evidence">
           <summary className="evidence-tag">词典</summary>
-          <div className="dictionary-entries">{entries.map((entry, i) => <div key={entry.id + i}>
+          <div className="dictionary-entries notranslate" translate="no">{entries.map((entry, i) => <div key={entry.id + i}>
             <blockquote>{entry.text}</blockquote>
             <p>{entry.url ? <a href={entry.url} target="_blank" rel="noreferrer">{entry.source}</a> : entry.source}
               {entry.licenseUrl && <> · <a href={entry.licenseUrl} target="_blank" rel="noreferrer">许可说明</a></>}</p>
@@ -29,6 +29,6 @@ export default function LayerSources({ layer, bar, onReference }: {
       : <span key={source} className="evidence-tag">{sourceNames[source]}</span>)}
     {ids.length > 0 && <sup className="layer-reference-numbers">{ids.map(id => <button type="button" key={id}
       onClick={() => onReference(id)} aria-label={'查看引用 ' + (bar.citations.findIndex(row => row.id === id) + 1)}>
-      [{bar.citations.findIndex(row => row.id === id) + 1}]</button>)}</sup>}
+      <span>{`[${bar.citations.findIndex(row => row.id === id) + 1}]`}</span></button>)}</sup>}
   </div>
 }

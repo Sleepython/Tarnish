@@ -37,19 +37,19 @@ export default function AskZhihu({ bar }: { bar: SilverBar }) {
   function submit(event: FormEvent) { event.preventDefault(); void ask(question) }
   return <section className="ask-kanshan" aria-labelledby={'ask-' + bar.id}>
     <header><KanshanPortrait variant="ask" /><div>
-      <h2 id={'ask-' + bar.id}>问问刘看山</h2><p>关于“{bar.front}”，还想知道什么？</p>
+      <h2 id={'ask-' + bar.id}>问问刘看山</h2><p><span>关于“</span><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span><span>”，还想知道什么？</span></p>
     </div></header>
     <div className="ask-presets">{presets.map(preset => <button key={preset} disabled={busy} onClick={() => void ask(preset)}>{preset}</button>)}</div>
     <form onSubmit={submit}>
-      <label>你的问题<textarea value={question} onChange={event => setQuestion(event.target.value)} maxLength={200}
+      <label><span>你的问题</span><textarea value={question} onChange={event => setQuestion(event.target.value)} maxLength={200}
         rows={2} required disabled={busy} placeholder="问问用法、语境，或你在意的细微差别……" /></label>
       <button className="primary" disabled={busy || !question.trim()}>{busy ? '刘看山正在回答…' : '追问刘看山'}</button>
     </form>
     {(busy || answer) && <div className="ask-response" aria-busy={busy}>
-      <p className="ask-attribution">由知乎直答回答{cached === true ? ' · 已读取缓存回答' : ''}</p>
+      <p className="ask-attribution">{'由知乎直答回答' + (cached === true ? ' · 已读取缓存回答' : '')}</p>
       {answer ? <AnswerMarkdown text={answer} /> : busy && <p role="status">刘看山正在想……</p>}
       {!busy && !error && <p className="ask-status" role="status">回答完毕</p>}
     </div>}
-    {error && <p className="error" role="alert">{error}{answer ? ' 以上为已收到的部分内容。' : ''}</p>}
+    {error && <p className="error" role="alert">{error + (answer ? ' 以上为已收到的部分内容。' : '')}</p>}
   </section>
 }

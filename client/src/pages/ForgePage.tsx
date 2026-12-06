@@ -42,8 +42,8 @@ export default function ForgePage({ initialWord = '' }: { initialWord?: string }
     finally { setBusy(false) }
   }
 
-  return <main className="forge-page" data-has-result={!!bar}><header className="masthead"><h1>失译之银</h1>
-    <p className="tarnish-title" lang="en">Tarnish</p>
+  return <main className="forge-page" data-has-result={!!bar}><header className="masthead"><h1 translate="no" className="notranslate" lang="zh">失译之银</h1>
+    <p className="tarnish-title notranslate" translate="no" lang="en">Tarnish</p>
     <p>在银条两面刻下原词和译词，看看哪些意思遗失在了翻译之间。</p>
   </header>
   <section className="workbench" aria-label="刻银台"><form onSubmit={forge}>

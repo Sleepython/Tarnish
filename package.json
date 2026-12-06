@@ -2,7 +2,9 @@
   "name": "lost-in-translation-silver",
   "private": true,
   "overrides": {
-    "@cloudbase/node-sdk": { "axios": "0.35.0" }
+    "@cloudbase/node-sdk": {
+      "axios": "0.35.0"
+    }
   },
   "workspaces": [
     "client",
@@ -19,8 +21,9 @@
     "zhihu": "node server/scripts/zhihu-cli.mjs"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "concurrently": "^9.2.0",
-    "typescript": "~5.8.3",
-    "@types/node": "^22.0.0"
+    "playwright": "^1.65.2",
+    "typescript": "~5.8.3"
   }
 }

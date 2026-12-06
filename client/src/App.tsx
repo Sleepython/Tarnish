@@ -25,7 +25,7 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0) }, [path])
   const detail = path.match(/^#\/bars\/([a-zA-Z0-9-]+)$/)
   return <AuthProvider enabled={loginEnabled}><KanshanPropsContext.Provider value={propsEnabled}>
-    <nav className={'site-nav' + (loginEnabled ? ' has-login' : '')} aria-label="主导航"><a className="wordmark" href="#/"><span className="wordmark-zh">失译之银</span><span className="wordmark-dot" aria-hidden="true">·</span><span className="wordmark-en" lang="en">Tarnish</span></a><div className="nav-pages">
+    <nav className={'site-nav' + (loginEnabled ? ' has-login' : '')} aria-label="主导航"><a className="wordmark" href="#/"><span className="wordmark-zh notranslate" translate="no" lang="zh">失译之银</span><span className="wordmark-dot" aria-hidden="true">·</span><span className="wordmark-en notranslate" translate="no" lang="en">Tarnish</span></a><div className="nav-pages">
       <a href="#/" aria-current={path === '#/' ? 'page' : undefined}>刻银台</a>
       <a href="#/vault" aria-current={(path === '#/vault' || !!detail) ? 'page' : undefined}>银库</a>
     </div><LoginButton /></nav>

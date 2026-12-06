@@ -5,6 +5,7 @@ import ShareCard from '../components/ShareCard'
 import { isSafari, shareMeanings, shareSource, fitShareSource, shareExportDate } from './share-card'
 import { isCracked } from './purity'
 import fontUrl from '../assets/fonts/NotoSerifSC-500.woff2?url'
+import { attributionParts } from './translation'
 
 export type CardImage = { blob: Blob; dataUrl: string }
 const cache = new Map<string, CardImage>()
@@ -22,12 +23,19 @@ export function cardKey(bar: SilverBar, dedication: string, url: string, exportD
     bar.magic, shareSource(bar), bar.confidence, isCracked(bar), dedication, url, exportDate])
 }
 export const cachedCard = (key: string) => cache.get(key)
-function fit(node: HTMLElement) {
+function fit(node: HTMLElement, bar: SilverBar) {
   const source = node.querySelector<HTMLElement>('.share-card-evidence')!
   source.textContent = fitShareSource(source.dataset.source!, text => {
     source.textContent = text
     return source.scrollWidth <= source.clientWidth
   })
+  // Fitting replaces textContent, so restore the author's no-translation boundary.
+  source.replaceChildren(...attributionParts(source.textContent, bar.citations.map(row => row.author)).map(part => {
+    const span = document.createElement('span')
+    span.textContent = part.text
+    if (part.protected) { span.translate = false; span.className = 'notranslate' }
+    return span
+  }))
   for (const term of node.querySelectorAll<HTMLElement>('[data-fit="term"]')) {
     let size = parseFloat(getComputedStyle(term).fontSize)
     const available = term.parentElement!.clientWidth - 64
@@ -58,7 +66,7 @@ async function render(bar: SilverBar, dedication: string, url: string, exportDat
     if (!node) throw Error('卡片未就绪')
     const card = node as HTMLDivElement
     await Promise.all([...card.querySelectorAll('img')].map(img => img.decode()))
-    fit(card)
+    fit(card, bar)
     fonts ??= fetch(fontUrl).then(async response => {
       if (!response.ok) throw Error('字体加载失败')
       const embedded = await dataUrl(await response.blob())

@@ -28,11 +28,11 @@ export default function LoginButton() {
         <button className="account-trigger" ref={trigger} aria-label={'账号菜单：' + user.nickname} aria-expanded={open} aria-controls={menuId}
           onClick={() => setOpen(value => !value)}>
           {user.avatarUrl ? <img className="login-avatar" src={user.avatarUrl} alt="" referrerPolicy="no-referrer" />
-            : <span className="login-avatar avatar-placeholder" aria-hidden="true">{Array.from(user.nickname)[0] || '我'}</span>}
-          <span className="login-name">{user.nickname}</span>
+            : <span className="login-avatar avatar-placeholder notranslate" translate="no" aria-hidden="true">{Array.from(user.nickname)[0] || '我'}</span>}
+          <span className="login-name notranslate" translate="no">{user.nickname}</span>
         </button>
         {open && <div className="account-menu" id={menuId}>
-          <p>{user.nickname}</p><button ref={exit} disabled={busy} onClick={() => void signOut().then(() => setOpen(false))}>{busy ? '退出中…' : '退出'}</button>
+          <p translate="no" className="notranslate">{user.nickname}</p><button ref={exit} disabled={busy} onClick={() => void signOut().then(() => setOpen(false))}>{busy ? '退出中…' : '退出'}</button>
         </div>}
       </> : <a className="zhihu-login" href="/api/auth/login" aria-label="用知乎登录">
         {/* 刘看山为知乎官方赛事素材，仅限比赛期间使用；原图等比缩放，不裁切或改色。 */}

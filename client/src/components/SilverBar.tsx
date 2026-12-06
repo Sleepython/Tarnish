@@ -7,11 +7,11 @@ function Face({ term, lang, reverse = false, hidden = false, cracked = false }: 
 }) {
   return <span className={'metal-face' + (reverse ? ' reverse' : '')} aria-hidden={hidden}>
     {term ? <>
-      <small>{lang?.toUpperCase()} · {reverse ? '背面' : '正面'}</small>
-      <strong className={Array.from(term).length > 18 ? 'long-term' : undefined}>{term}</strong>
+      <small translate="no" className="notranslate">{lang?.toUpperCase()} · {reverse ? '背面' : '正面'}</small>
+      <strong translate="no" lang={lang === 'other' ? 'und' : lang} className={'notranslate' + (Array.from(term).length > 18 ? ' long-term' : '')}>{term}</strong>
       {!reverse && <span className="sheen" />}
       <span className="angle-glint" aria-hidden="true" />
-    </> : <span className="blank-mark"><span aria-hidden="true">缘分</span><span className="idle-glint" /></span>}
+    </> : <span className="blank-mark"><span aria-hidden="true" translate="no" className="notranslate" lang="zh">缘分</span><span className="idle-glint" /></span>}
     {cracked && <svg className="fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
       <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
       <polyline points="320,35 308,34 303,39 294,38" />

@@ -38,11 +38,11 @@ export default function ResultCard({ bar, community }: { bar: SilverBar; communi
           if (!row) return null
           const repeated = displayed.has(id)
           displayed.add(id)
-          const label = row.author + ' · ' + (row.type === 'Article' ? '文章' : '回答')
-          return repeated ? <a className="source-label repeated-source" key={id} href={row.url} target="_blank" rel="noreferrer">{label} ↗</a>
+          const label = <><span translate="no" className="notranslate">{row.author}</span><span>{' · ' + (row.type === 'Article' ? '文章' : '回答')}</span></>
+          return repeated ? <a className="source-label repeated-source" key={id} href={row.url} target="_blank" rel="noreferrer">{label}<span> ↗</span></a>
             : <details className="layer-citation" key={id} id={referenceId(id)} tabIndex={-1}>
-              <summary><span className="excerpt-preview">{row.excerpt}</span><span className="source-label">{label}<span className="expand-label">展开摘录</span></span></summary>
-              <blockquote><p>{row.excerpt}</p><a href={row.url} target="_blank" rel="noreferrer">{row.question} ↗</a></blockquote>
+              <summary><span className="excerpt-preview notranslate" translate="no">{row.excerpt}</span><span className="source-label">{label}<span className="expand-label">展开摘录</span></span></summary>
+              <blockquote><p translate="no" className="notranslate">{row.excerpt}</p><a href={row.url} target="_blank" rel="noreferrer" translate="no" className="notranslate">{row.question} ↗</a></blockquote>
             </details>
         })}
       </li>)}</ol>
