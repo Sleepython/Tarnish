@@ -421,6 +421,7 @@ h2 { font-size: 1.45rem; font-weight: 500; }
 .translation-count { position: absolute; top: .4rem; right: .5rem; z-index: 2; padding: .15rem .5rem;
   border: 1px solid #838995; border-radius: 99px; background: #292d35; color: #e3e5e9; font-size: .72rem; }
 .translation-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.breadcrumbs + .translation-tabs { margin-top: 24px; }
 .translation-tabs a { min-height: 44px; display: flex; align-items: center; padding: .5rem 1rem; border: 1px solid #626875;
   border-radius: 999px; color: #c4c8d1; text-decoration: none; overflow-wrap: anywhere; max-width: 100%; }
 .translation-tabs a[aria-current="page"] { color: #f4f2ed; background: #3a3e47; border-color: #b3b9c3; }
