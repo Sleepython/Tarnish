@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { singlePrompt, evaluateSample, loadInputs } from '../scripts/one-vs-two.mjs'
 import fs from 'node:fs'
-import { systemPrompt, magicPrompt, buildMessages } from '../src/prompt.ts'
+import { systemPrompt, magicPrompt, buildMessages } from '../src/experiments/legacy/prompt.ts'
 
 const analysis={front:'测试词',back:'test',lost:[
   {meaning:'共有义',cite:[],tangibility:'low',retained:'完全保留',gap:''},

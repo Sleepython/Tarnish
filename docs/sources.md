@@ -13,7 +13,7 @@
 
 公开版不含章节整理图片、小说原文段落或第三方词表。原著情节概述、知乎释义证据和模型创作须分别归因。
 
-## 知乎引用与直答
+## 历史社区引用与可选检索
 
 检索通过[知乎数据开放平台](https://developer.zhihu.com/)提供的能力进行，统一封装在 server/src/zhihu/client.ts。项目同时收录知乎回答和专栏文章。
 
@@ -22,16 +22,14 @@
 - 页面展示的 excerpt 最多 100 字；模型分析使用关键词附近的 context，最多约 400 字。
 - lost 中的 cite 指向实际引用 ID；无法由摘录支持的分析允许不引用，并显示“大模型”依据标签。
 - 引用 ID 校验只能证明引用存在，不能自动证明解释被原文充分支持。知乎摘录用于词义和语境讨论，不冒充小说魔法的出处。
-- “问问刘看山”使用知乎直答，回答标注服务来源。实时回答和缓存回答都是模型输出，不等同于某位知乎作者原文。
 - 实验与评测原始数据仅保留在私有仓库；公开版仅含 demo-cache.json、vault-cache.json、corpus.json 中用于体验的短摘录及原文链接。
 
 应用不会自动发布知乎回答或文章。引用内容的权利归原作者及相应权利人；用户应通过来源链接阅读完整讨论。
 
-## 刘看山官方素材与独立道具
+## 自有视觉与词典
 
-刘看山是知乎官方 IP。[知乎黑客松 S3 官方页面](https://hackathon-s3.event.zhihu.com/)提供创作支持与刘看山素材入口，其中可直接找到[官方三视图素材包](https://hackathon-s3.event.zhihu.com/assets/kanshan-three-views.zip)。公开版未包含任何刘看山人物素材或含人物的截图。三个原文件名由全透明 WebP 占位，说明见 [占位素材](../client/src/assets/kanshan/README.md)。刘看山为知乎官方赛事素材，仅限比赛期间使用；需要自行从官方渠道取得并确认使用范围，不能将比赛使用许可理解为公开再分发许可。
-
-帽子、魔法棒、书和闪光为项目自行绘制的独立 SVG，不含人物轮廓或官方像素；保留项目自产道具，详见 [道具说明](../client/src/assets/props/README.md)。
+银条及刻刀图形由项目自行绘制，不包含第三方角色素材。
+Kaikki 英/中/日/意抽取与 CC-CEDICT 提供可选词典依据，许可与字段裁剪见 [词典 NOTICE](../data-dictionaries/NOTICE)。SQLite 和原始下载不在仓库中。
 
 ## 字体与字形匹配数据
 
@@ -40,7 +38,7 @@
 | Noto Serif SC | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notoserifsc) | 本地托管 500 字重子集；保留 [OFL.txt](../client/src/assets/fonts/OFL.txt)，SIL OFL 1.1；[处理说明](../client/src/assets/fonts/README.md) |
 | OpenCC 字表 | [BYVoid/OpenCC](https://github.com/BYVoid/OpenCC) 的 TSCharacters.txt、JPShinjitaiCharacters.txt | 原样字表用于字符匹配，不改引用原文；保留 [LICENSE](../server/data/opencc/LICENSE)，Apache-2.0；[说明](../server/data/opencc/README.md) |
 
-字体许可复核：Noto Serif SC 的 OFL 1.1 允许使用、嵌入、修改及随软件分发，须保留版权和许可声明，不能将字体本身单独出售。当前唯一随网页分发的字体是上述 Noto Serif SC 子集；其余字体名是系统回退。生产包也附带 [许可证副本](../client/public/licenses/NotoSerifSC-OFL.txt)，路径 `/licenses/NotoSerifSC-OFL.txt`。这不替代刘看山素材等其他内容各自的授权。
+字体许可复核：Noto Serif SC 的 OFL 1.1 允许使用、嵌入、修改及随软件分发，须保留版权和许可声明，不能将字体本身单独出售。当前唯一随网页分发的字体是上述 Noto Serif SC 子集；其余字体名是系统回退。生产包也附带 [许可证副本](../client/public/licenses/NotoSerifSC-OFL.txt)，路径 `/licenses/NotoSerifSC-OFL.txt`。各类数据适用各自的许可。
 
 ## 主要开源组件
 

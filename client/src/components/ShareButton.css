@@ -7,3 +7,25 @@
 .share-dialog p { overflow-wrap:anywhere; }
 .share-link { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid #464d58; font-size:.82rem; }
 .share-link input { flex-basis:100%; }
+.share-panel-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.share-dialog .share-preview { width:auto; max-width:100%; max-height:36dvh; object-fit:contain; }
+.share-dialog button, .share-longpress-dialog button { min-height:44px; min-width:44px; }
+.share-panel-actions button { white-space:normal; overflow-wrap:anywhere; padding:10px 12px; }
+.share-panel-actions .primary { background:var(--action-bg); color:var(--action-fg); border-color:var(--accent); }
+.share-panel-actions .primary:hover:not(:disabled) { background:var(--action-hover); border-color:var(--action-hover); }
+.share-dialog button:focus-visible, .share-longpress-dialog button:focus-visible,
+.share-copy-text textarea:focus-visible, .share-dialog a:focus-visible { outline:2px solid #e6cf9a; outline-offset:3px; }
+.share-panel-status { font-size:.88rem; line-height:1.6; }
+.share-panel-status:has(span:empty) { display:none; }
+.share-copy-text { display:flex; flex-direction:column; gap:10px; width:100%; margin-top:18px; font-size:.88rem; }
+.share-copy-text textarea { box-sizing:border-box; width:100%; resize:vertical; min-height:112px; font:inherit; font-size:16px; line-height:1.6; user-select:text; -webkit-user-select:text; }
+.share-longpress-dialog { box-sizing:border-box; width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; padding:20px 12px; border:0; background:#16181cf5; color:#e4e5e9; overflow:auto; }
+.share-longpress-dialog::backdrop { background:#080a0dcc; }
+.share-longpress-content { max-width:540px; margin:auto; padding:16px; border:1px solid #666c79; border-radius:14px; background:#202329; }
+.share-longpress-content img { display:block; width:100%; height:auto; border-radius:6px; -webkit-touch-callout:default; }
+.share-longpress-content p { line-height:1.6; overflow-wrap:anywhere; }
+@media (max-width:480px) {
+  .share-dialog { padding:16px; }
+  .share-dialog-heading { gap:10px; }
+  .share-dialog-heading h2 { font-size:1.05rem; }
+}

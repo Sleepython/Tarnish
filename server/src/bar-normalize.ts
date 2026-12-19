@@ -32,6 +32,6 @@ export function cleanAnswer(answer: string) {
 }
 // 不改 ID、票数、魔法或引用 ID；读旧缓存时同样得到规范化的数据。
 export function normalizeBar<T extends SilverBar>(bar: T): T {
-  return { ...bar, frontLang: sourceLanguage(bar.front, bar.frontLang), answer: cleanAnswer(bar.answer),
+  return { ...bar, frontLang: sourceLanguage(bar.front, bar.frontLang),
     citations: bar.citations.map(cleanCitation) }
 }

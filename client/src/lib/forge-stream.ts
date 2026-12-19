@@ -1,6 +1,7 @@
-import type { ForgeStage, SilverBar } from '../../../server/src/stores/types'
+import type { ForgeStage, ForgeProgress, SilverBar } from '../../../server/src/stores/types'
+import {validProgress} from './forge-progress'
 
-export async function readForgeStream(response: Response, onStage: (stage: ForgeStage) => void): Promise<SilverBar & { fromCache?: boolean; cacheReason?: string }> {
+export async function readForgeStream(response: Response, onStage: (stage: ForgeStage) => void,onProgress?:(event:ForgeProgress)=>void): Promise<SilverBar & { fromCache?: boolean; cacheReason?: string }> {
   if (!response.ok) {
     const data = await response.json().catch(() => ({}))
     throw Error(data.error || '刻银服务暂不可用。')
@@ -20,7 +21,8 @@ export async function readForgeStream(response: Response, onStage: (stage: Forge
           if (lines.length) {
             const data = JSON.parse(lines.join('\n'))
             if (event === 'error') throw Error(data.error || '刻银失败，请稍后重试。')
-            if (event === 'stage' && ['search','analysis','magic'].includes(data.stage)) onStage(data.stage)
+            if (event === 'stage' && ['search','select-back','analysis','magic'].includes(data.stage)) onStage(data.stage)
+            if (event === 'progress' && validProgress(data)) onProgress?.(data)
             if (event === 'result' && typeof data.id === 'string') return data
           }
           event = ''; lines = []

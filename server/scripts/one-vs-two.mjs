@@ -3,9 +3,9 @@ import fs from 'node:fs'
 import { createHash, randomInt } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import dotenv from 'dotenv'
-import { systemPrompt, magicPrompt, buildMessages, buildMagicMessages } from '../src/prompt.ts'
-import { validateAnalysis, filterMagic } from '../src/two-round.ts'
-import { complete, modelConfig, roundSampling, validateContent } from '../src/llm.ts'
+import { systemPrompt, magicPrompt, buildMessages, buildMagicMessages } from '../src/experiments/legacy/prompt.ts'
+import { validateAnalysis, filterMagic } from '../src/experiments/legacy/two-round.ts'
+import { complete, modelConfig, roundSampling, validateContent } from '../src/experiments/legacy/llm.ts'
 
 // Mechanical merge: remove only round boundaries and replace the two JSON envelopes.
 const analysisEnvelope = systemPrompt.split('\n').at(-1)

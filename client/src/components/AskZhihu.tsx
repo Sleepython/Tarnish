@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { SilverBar } from '../types'
 import { askStream } from '../lib/ask-stream'
-import KanshanPortrait from './KanshanPortrait'
+import EngraverMark from './EngraverMark'
 import AnswerMarkdown from './AnswerMarkdown'
 
 const presets = ['这个词在什么场合用？', '和相近的词有什么不同？', '能给一个使用例句吗？']
@@ -35,19 +35,19 @@ export default function AskZhihu({ bar }: { bar: SilverBar }) {
     } finally { finished = true }
   }
   function submit(event: FormEvent) { event.preventDefault(); void ask(question) }
-  return <section className="ask-kanshan" aria-labelledby={'ask-' + bar.id}>
-    <header><KanshanPortrait variant="ask" /><div>
-      <h2 id={'ask-' + bar.id}>问问刘看山</h2><p className="mixed-words"><span>关于“</span><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span><span>”，还想知道什么？</span></p>
+  return <section className="ask-guide" aria-labelledby={'ask-' + bar.id}>
+    <header><EngraverMark variant="ask" /><div>
+      <h2 id={'ask-' + bar.id}>问问刻银师</h2><p className="mixed-words"><span>关于“</span><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span><span>”，还想知道什么？</span></p>
     </div></header>
     <div className="ask-presets">{presets.map(preset => <button key={preset} disabled={busy} onClick={() => void ask(preset)}>{preset}</button>)}</div>
     <form onSubmit={submit}>
       <label><span>你的问题</span><textarea value={question} onChange={event => setQuestion(event.target.value)} maxLength={200}
         rows={2} required disabled={busy} placeholder="问问用法、语境，或你在意的细微差别……" /></label>
-      <button className="primary" disabled={busy || !question.trim()}>{busy ? '刘看山正在回答…' : '追问刘看山'}</button>
+      <button className="primary" disabled={busy || !question.trim()}>{busy ? '刻银师正在回答…' : '追问刻银师'}</button>
     </form>
     {(busy || answer) && <div className="ask-response" aria-busy={busy}>
       <p className="ask-attribution">{'由知乎直答回答' + (cached === true ? ' · 已读取缓存回答' : '')}</p>
-      {answer ? <AnswerMarkdown text={answer} /> : busy && <p role="status">刘看山正在想……</p>}
+      {answer ? <AnswerMarkdown text={answer} /> : busy && <p role="status">刻银师正在想……</p>}
       {!busy && !error && <p className="ask-status" role="status">回答完毕</p>}
     </div>}
     {error && <p className="error" role="alert">{error + (answer ? ' 以上为已收到的部分内容。' : '')}</p>}

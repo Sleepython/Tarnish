@@ -2,10 +2,10 @@ import type { ForgeInput, SilverBar, Vote } from './types'
 import { listLocalBars, readLocalBar, saveLocalBar, voteLocal } from './lib/localVotes'
 import { deviceId } from './lib/device'
 import { readForgeStream } from './lib/forge-stream'
-import type { ForgeStage } from '../../server/src/stores/types'
+import type { ForgeStage, ForgeProgress } from '../../server/src/stores/types'
 import type { AuthUser } from '../../server/src/auth/types'
 
-type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean; kanshanProps: boolean }
+type Config = { store: 'file' | 'browser' | 'cloudbase'; loginEnabled: boolean; liveMode: boolean; zhihuRetrievalEnabled: boolean; askEnabled: boolean }
 async function request<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch('/api' + path, body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Silver-Device': deviceId() }, body: JSON.stringify(body),
@@ -17,11 +17,11 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 export const getConfig = () => request<Config>('/config')
 export const getMe = () => request<{ user: AuthUser | null; expiresAt?: number }>('/me')
 export const logout = () => request<{ ok: boolean }>('/auth/logout', {})
-export async function forgeBar(input: ForgeInput, onStage?: (stage: ForgeStage) => void) {
+export async function forgeBar(input: ForgeInput, onStage?: (stage: ForgeStage) => void,onProgress?:(event:ForgeProgress)=>void) {
   const { store } = await getConfig()
   const bar = onStage ? await readForgeStream(await fetch('/api/forge', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', 'X-Silver-Device': deviceId() }, body: JSON.stringify(input),
-  }), onStage) : await request<SilverBar & { fromCache?: boolean; cacheReason?: string }>('/forge', input)
+  }), onStage,onProgress) : await request<SilverBar & { fromCache?: boolean; cacheReason?: string }>('/forge', input)
   if (store !== 'browser') return bar
   const { fromCache, cacheReason, ...contents } = bar
   return { ...saveLocalBar(contents), fromCache, cacheReason }

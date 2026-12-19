@@ -4,9 +4,17 @@ import { KnowledgeRetriever } from './knowledge.js'
 import { LocalRetriever } from './local.js'
 import type { RetrievedCitation, Lang, Retriever } from './types.js'
 
+let searches:Promise<unknown>=Promise.resolve()
+
 export class CombinedRetriever implements Retriever {
   constructor(private client?: ZhihuClient, private kbId?: string) {}
   async search(word: string, _sourceLang: Lang = 'zh', targetLang: Lang = 'en', stopOnLimit = false) {
+    if(!this.client)return this.searchSerial(word,targetLang,stopOnLimit)
+    const task=searches.then(()=>this.searchSerial(word,targetLang,stopOnLimit))
+    searches=task.catch(()=>{})
+    return task
+  }
+  private async searchSerial(word:string,targetLang:Lang,stopOnLimit:boolean) {
     const citations: RetrievedCitation[] = []
     function append(rows: RetrievedCitation[]) {
       for (const row of rows) {
@@ -21,8 +29,9 @@ export class CombinedRetriever implements Retriever {
       try {
         const language = { zh: '中文', en: '英语', yue: '粤语', ja: '日语', it: '意大利语', other: '' }[targetLang]
         const suffixes = ['翻译', language, '无法翻译', '什么意思'].filter(Boolean)
-        for (const suffix of suffixes.slice(0, 3)) {
-          hits.push(...await search.query(word, suffix))
+        // Restore the baseline's early stop; serialize across forge requests too.
+        for (const suffix of suffixes.slice(0,3)) {
+          hits.push(...await search.query(word,suffix))
           hits.sort((a, b) => b.score - a.score)
           citations.length = 0
           append(hits.map(hit => hit.citation))

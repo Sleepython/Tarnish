@@ -1,5 +1,5 @@
 import type { SilverBar, Citation } from '../types'
-import { isVisibleLayer, layerSources, magicLayerIndex } from './layer-sources'
+import { isVisibleLayer, layerSources, magicLayerIndex, isDictionaryCitation } from './layer-sources'
 
 export const characters = (text: string) => Array.from(text)
 export function shareExportDate(now = new Date()) {
@@ -52,7 +52,7 @@ export function shareSource(bar: SilverBar) {
   const index = magicLayerIndex(bar)
   if (index === undefined) return '依据：暂无可展示的依据'
   const used = new Set(bar.lost[index].cite)
-  const rows = [...new Map(bar.citations.filter(row => used.has(row.id)).map(row => [row.id, row])).values()]
+  const rows = [...new Map(bar.citations.filter(row => used.has(row.id) && !isDictionaryCitation(row)).map(row => [row.id, row])).values()]
   rows.sort((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
   const name = (row: Citation) => (row.author || '').trim().replace(/^@+/, '').trim()
   const named = rows.find(row => name(row) && name(row) !== '知乎用户')

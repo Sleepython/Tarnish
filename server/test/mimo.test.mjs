@@ -32,7 +32,7 @@ test('载体只能银条，船/婚书/镜等可作对象；不新增 carrier 字
   assert.equal(filtered.filtering.selectedOriginalIndex,1);assert.ok(!('carrier' in filtered.magic.candidates[0]))
 })
 
-test('主备用独立鉴权，关闭思考和 JSON 参数一致；未配置鉴权时默认 Bearer',async t=>{
+test('主备用独立鉴权；默认 MiMo api-key，DeepSeek Bearer；关闭思考和 JSON 参数一致',async t=>{
   const old={...process.env};Object.assign(process.env,settings)
   const calls=[];t.mock.method(globalThis,'fetch',async(url,init)=>{calls.push({url,...init});return response({})})
   try{
@@ -40,7 +40,8 @@ test('主备用独立鉴权，关闭思考和 JSON 参数一致；未配置鉴�
     assert.equal(calls[0].headers['api-key'],'fixture-mimo');assert.equal(calls[0].headers.Authorization,undefined)
     assert.equal(calls[1].headers.Authorization,'Bearer fixture-deepseek');assert.equal(calls[1].headers['api-key'],undefined)
     for(const call of calls){const body=JSON.parse(call.body);assert.deepEqual(body.thinking,{type:'disabled'});assert.deepEqual(body.response_format,{type:'json_object'});assert.equal(body.temperature,0.7)}
-    delete process.env.LLM_AUTH_HEADER;assert.equal(modelConfig().authHeader,'Bearer')
+    delete process.env.LLM_AUTH_HEADER;assert.equal(modelConfig().authHeader,'api-key')
+    process.env.LLM_BASE_URL='https://api.deepseek.com';assert.equal(modelConfig().authHeader,'Bearer')
     assert.doesNotMatch(JSON.stringify([modelConfig(),fallbackLlmConfig()]),/fixture-/)
   }finally{process.env=old}
 })
@@ -62,7 +63,7 @@ test('魔法轮超时只回退该轮，不重复分析；每次模型留痕',asy
   }finally{process.env=old}
 })
 
-test('分轮采样可配置、边界校验且实际写入兼容请求；直答保持三字段协议',async t=>{
+test('分轮采样可配置、边界校验且实际写入兼容请求；生成不调用直答',async t=>{
   const old={...process.env};Object.assign(process.env,settings)
   const bodies=[];t.mock.method(globalThis,'fetch',async(_url,init)=>{bodies.push(JSON.parse(init.body));return response({})})
   try {
@@ -73,18 +74,18 @@ test('分轮采样可配置、边界校验且实际写入兼容请求；直答�
     process.env.ROUND2_TOP_P='2';assert.throws(roundSampling)
     let payload
     const client=new ZhihuClient('fixture',new BrowserStore().searchCache,async(_url,init)=>{payload=JSON.parse(init.body);return response({})})
-    await complete({provider:'zhida',model:'zhida-fast-1p5',base:'https://developer.zhihu.com/v1',sampling:{temperature:1,top_p:0.95}},[],client)
-    assert.deepEqual(Object.keys(payload).sort(),['messages','model','stream'])
+    await assert.rejects(complete({provider:'zhida',model:'zhida-fast-1p5',base:'https://developer.zhihu.com/v1',sampling:{temperature:1,top_p:0.95}},[],client),/不再调用知乎直答/)
+    assert.equal(payload,undefined)
   }finally{process.env=old}
 })
 
-test('主备均报错后沿用直答回退；真实请求预算不由此测试消耗',async t=>{
+test('主备均报错后明确失败，忽略旧 FALLBACK_PROVIDER，不再调用直答',async t=>{
   const old={...process.env};Object.assign(process.env,settings);let z=0;const models=[]
   t.mock.method(globalThis,'fetch',async(_url,init)=>{models.push(JSON.parse(init.body).model);return new Response('',{status:503})})
   try{
     const store=new BrowserStore(),client=new ZhihuClient('fixture',store.searchCache,async()=>response(++z===1?analysis:magic))
     const record=await generate({word:analysis.front,sourceLang:'zh',targetLang:'en'},store,{client,retriever:{search:async()=>[]}})
-    assert.deepEqual(models,['mimo-v2.6-pro','deepseek-flash']);assert.equal(z,2);assert.equal(record.result.provider,'zhida-fast-1p5')
+    assert.deepEqual(models,['mimo-v2.6-pro','deepseek-flash']);assert.equal(z,0);assert.equal(record.result,null)
   }finally{process.env=old}
 })
 

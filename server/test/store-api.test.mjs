@@ -72,11 +72,11 @@ for (const mode of ['file', 'browser']) {
     const root = pathToFileURL(dir + sep)
     const oldEnv = { ...process.env }, oldFetch = globalThis.fetch
     Object.assign(process.env, { STORE: mode, RETRIEVER: 'local', ZHIHU_ACCESS_SECRET: 'fixture',
-      LLM_PROVIDER: 'zhida', LLM_MODEL: 'zhida-fast-1p5', LLM_BASE_URL: 'https://developer.zhihu.com/v1' })
+      LLM_PROVIDER: 'openai_compatible', LLM_MODEL: 'mimo-v2.6-pro', LLM_BASE_URL: 'https://api.xiaomimimo.com/v1', LLM_API_KEY: 'fixture' })
     let calls = 0, limited = false
     globalThis.fetch = async (_url, req) => {
       calls++
-      if (limited) return Response.json({ Code: 30001 })
+      if (limited) return new Response('', { status: 429 })
       const { messages } = JSON.parse(req.body)
       const word = messages[1].content.includes('"word":"测试词"') ? '测试词' : '测试'
       const content = JSON.parse(messages[1].content).word ? {
@@ -90,12 +90,7 @@ for (const mode of ['file', 'browser']) {
     let http = await serve(store)
     try {
       assert.deepEqual((await http.call('/health')).data, { ok: true })
-      delete process.env.KANSHAN_PROPS
-      assert.deepEqual((await http.call('/config')).data, { store: mode, loginEnabled: false, liveMode: false, kanshanProps: true })
-      process.env.KANSHAN_PROPS = 'false'
-      assert.equal((await http.call('/config')).data.kanshanProps, false)
-      process.env.KANSHAN_PROPS = 'true'
-      assert.equal((await http.call('/config')).data.kanshanProps, true)
+      assert.deepEqual((await http.call('/config')).data, { store: mode, loginEnabled: false, liveMode: false, zhihuRetrievalEnabled: false, askEnabled: false })
       assert.deepEqual((await http.call('/bars')).data, [])
       assert.equal((await http.call('/bars/missing')).code, 404)
       assert.equal((await http.call('/forge', { word: '缘分', sourceLang: 'zh', targetLang: 'zh' })).code, 400)
@@ -109,7 +104,7 @@ for (const mode of ['file', 'browser']) {
       assert.ok(search.data.length && search.data.every(c => !('context' in c)))
       assert.equal(bar.id, second.data.id)
       assert.equal(calls, 2)
-      assert.ok(bar.answer.endsWith('本条银条的魔法效果是：持银条让两人相遇。'))
+      assert.equal('answer' in bar, false)
       assert.equal((await http.call('/forge', input)).data.fromCache, true)
       const route = '/bars/' + bar.id
       assert.equal((await http.call(route + '/vote', { type: 'invalid' })).code, 400)

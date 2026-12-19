@@ -18,7 +18,6 @@
 .share-card-evidence > .notranslate { margin-inline:.15em; }
 .share-translation { display:flex; align-items:center; justify-content:center; gap:18px; height:64px; color:#aaaeb8; font-size:23px; letter-spacing:5px; }
 .share-translation span:first-child, .share-translation span:last-child { width:65px; height:1px; background:#545b66; }
-.share-fracture { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#494b51; stroke-width:1.4; filter:drop-shadow(1px 1px 0 #fffb); }
 .share-story { flex:1 0 auto; padding:36px 0 36px; display:flex; flex-direction:column; justify-content:center; }
 .share-card h3 { font:400 24px/1.5 system-ui,sans-serif; color:#8d9099; }
 .share-meanings p { margin-top:16px; font-size:32px; line-height:1.5; overflow-wrap:anywhere; }

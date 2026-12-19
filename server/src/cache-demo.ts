@@ -13,10 +13,18 @@ import type { ForgeInput } from './stores/types.js'
 const lang = z.enum(['zh', 'en', 'yue', 'ja', 'it', 'other'])
 export const savedBarSchema = generationSchema.extend({
   id: z.uuid(), provider: z.string().min(1).optional(), frontLang: lang, backLang: lang,
+  backNotInDict: z.boolean().optional(),
   citations: z.array(excerptSchema.extend({
-    excerpt: z.string().min(1).refine(s => Array.from(s).length <= 100),
-    source: z.enum(['zhihu_search', 'knowledge', 'local']), voteUpCount: z.number().optional(),
-  })),
+    // Legacy cards keep the 100-character cap; paragraph IDs carry their full
+    // source text (up to the experimental card budget of 200 characters).
+    excerpt: z.string(),
+    source: z.enum(['zhihu_search', 'knowledge', 'local', 'dictionary']), voteUpCount: z.number().optional(),
+    license: z.string().optional(), licenseUrl: z.url().optional(), attribution: z.string().optional(),
+    dictionaryRole: z.enum(['source', 'target']).optional(),
+    candidateSource: z.enum(['gloss', 'wiktionary-translations', 'wiktionary-reverse', 'cedict-reverse']).optional(),
+    dictionarySources: z.array(z.object({ name: z.string(), url: z.url(), license: z.string(), licenseUrl: z.url() })).optional(),
+  }).refine(row => Array.from(row.excerpt).length <= (row.type === 'dictionary' && /^d\d+\.\d+$/.test(row.id) ? 200 : 100), { message: '摘录超过允许长度' })
+    .refine(row => row.type === 'dictionary' || row.excerpt.length > 0, { message: '非词典摘录不能为空' })),
   endorse: z.number().int().nonnegative(), challenge: z.number().int().nonnegative(),
   notes: z.array(z.string()), createdAt: z.iso.datetime(),
 })

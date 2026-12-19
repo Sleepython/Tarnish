@@ -14,10 +14,19 @@ export interface CacheStore {
   put(key: string, entry: CacheEntry): Promise<void>
 }
 export type ForgeInput = { word: string; sourceLang: Lang; targetLang: Lang }
-export type ForgeStage = 'search' | 'analysis' | 'magic'
+export type ForgeStage = 'search' | 'select-back' | 'analysis' | 'magic'
+export type ForgeProgress =
+  | { type:'queued'; stage:'search'; ahead:number; dictionary:boolean }
+  | { type:'start'; stage:ForgeStage; dictionary?:boolean }
+  | { type:'complete'; stage:'search'; count:number }
+  | { type:'complete'; stage:'select-back'; back:string }
+  | { type:'complete'; stage:'analysis'; back:string; lost:{meaning:string}[] }
+  | { type:'complete'; stage:'magic'; magic:string; usageScenario?:string }
+  | { type:'fallback'; stage:ForgeStage }
 export type SilverBar = z.infer<typeof generationSchema> & {
   // cost 由 schema 推导为可选，仅兼容旧记录；新生成及前端不使用。
   provider?: string // 实际模型名；历史记录允许缺省。
+  backNotInDict?: boolean // 内部追踪标记，不参与成色或重生成。
   id: string; frontLang: Lang; backLang: Lang; citations: Citation[]
   endorse: number; challenge: number; notes: string[]; createdAt: string
 }

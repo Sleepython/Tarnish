@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { ZhihuError } from '../src/zhihu/client.ts'
 import { BarService } from '../src/bar-service.ts'
 import { BrowserStore } from '../src/stores/browser.ts'
 import { DemoCacheMiss, readVaultSeeds } from '../src/demo.ts'
@@ -32,24 +33,27 @@ test('超时后备用也失败与 30001 均返回旧缓存并报告原因', asyn
   const old = { ...process.env }
   Object.assign(process.env, { DEMO_MODE: 'false', RETRIEVER: 'local', LLM_PROVIDER: 'openai_compatible',
     LLM_MODEL: 'deepseek-flash', LLM_BASE_URL: 'https://api.deepseek.com', LLM_API_KEY: 'fixture',
-    ZHIHU_ACCESS_SECRET: 'fixture', FALLBACK_PROVIDER: 'zhida', FORGE_DAILY_LIMIT: '100' })
+    ZHIHU_ACCESS_SECRET: 'fixture', FALLBACK_PROVIDER: 'zhida', FORGE_DAILY_LIMIT: '100',
+    FALLBACK_LLM_MODEL:'mimo-v2.6-pro',FALLBACK_LLM_BASE_URL:'https://api.xiaomimimo.com/v1',FALLBACK_LLM_API_KEY:'fixture' })
   try {
-    for (const scenario of ['timeout', 'rate-limit']) {
+    for (const scenario of ['timeout', 'upstream-error', 'rate-limit']) {
       const store = new BrowserStore()
       const previous = { ...(await readVaultSeeds())[0], front: '旧缓存测试', createdAt: '2020-01-01T00:00:00.000Z' }
       store.findLatest = async () => previous
       let calls = 0
       const mock = t.mock.method(globalThis, 'fetch', async url => {
         calls++
-        if (String(url).includes('deepseek') && scenario === 'timeout') throw new DOMException('timeout', 'TimeoutError')
-        if (String(url).includes('zhihu') && scenario === 'rate-limit') return Response.json({ Code: 30001 })
+        if (scenario === 'timeout') throw new DOMException('timeout', 'TimeoutError')
+        assert.ok(!String(url).includes('zhihu'))
         return new Response('', { status: 503 })
       })
-      const result = await new BarService(store).forge({ word: previous.front, sourceLang: 'zh', targetLang: 'en' })
+      const service = new BarService(store)
+      if(scenario==='rate-limit') service.retrieval.retriever.search=async()=>{throw new ZhihuError('fixture limit',true)}
+      const result = await service.forge({ word: previous.front, sourceLang: 'zh', targetLang: 'en' })
       assert.equal(result.id, previous.id)
       assert.equal(result.fromCache, true)
       assert.equal(result.cacheReason, scenario)
-      assert.equal(calls, 2)
+      assert.equal(calls, scenario==='rate-limit'?0:2)
       mock.mock.restore()
     }
   } finally { process.env = old }

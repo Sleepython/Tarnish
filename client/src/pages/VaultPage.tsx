@@ -3,7 +3,17 @@ import { listBars } from '../api'
 import type { SilverBar } from '../types'
 import { isCracked } from '../lib/purity'
 import PurityMeter from '../components/PurityMeter'
+import BrokenMetal from '../components/BrokenMetal'
 import { forgeHash, readVaultFilters, selectVault, targetLabel, vaultHash, vaultLanguages, type VaultFilters } from '../lib/vault'
+
+function VaultIngot({ bar }: { bar: SilverBar }) {
+  const cracked = isCracked(bar)
+  const inscription = <><small translate="no" className="notranslate">{bar.frontLang.toUpperCase()}</small>
+    <strong translate="no" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang} className={'notranslate' + (Array.from(bar.front).length > 18 ? ' long-term' : '')}>{bar.front}</strong></>
+  return <div className="ingot"><span className={'metal-face' + (cracked ? ' broken-metal' : '')}>
+    {cracked ? <BrokenMetal>{inscription}</BrokenMetal> : inscription}
+  </span></div>
+}
 
 export default function VaultPage({ query = '' }: { query?: string }) {
   const [bars, setBars] = useState<SilverBar[]>([])
@@ -38,7 +48,7 @@ export default function VaultPage({ query = '' }: { query?: string }) {
       window.removeEventListener('storage', refresh)
     }
   }, [attempt])
-  return <main className="vault-page"><header className="masthead"><p className="eyebrow">词语的收藏室 · THE SILVER ARCHIVE</p><h1>银库</h1><p>看看词语之间留下的意义。</p></header>
+  return <main className="vault-page"><header className="masthead"><p className="eyebrow">词语的收藏室 · THE SILVER ARCHIVE</p><h1>银库</h1><p>看看翻译之间遗失的意义</p></header>
     <div className="vault-tools" role="search" aria-label="搜索和筛选银库">
       <label className="vault-search"><span>搜索原词或译词</span><input type="search" value={filters.q} placeholder="找一个词……"
         onChange={event => update({ q: event.target.value })} /></label>
@@ -57,10 +67,7 @@ export default function VaultPage({ query = '' }: { query?: string }) {
     {!busy && !error && !groups.length && <p className="vault-empty"><span>{filters.cracked ? '暂时没有裂开的银条' : '没有找到，去刻一根？'}</span> <a href={forgeHash(filters.q)}>去刻银</a></p>}
     <div className="vault-grid">{groups.map(({ key, members, bar }) => <a className="vault-card" key={key} href={'#/bars/' + encodeURIComponent(bar.id)} aria-label={'查看 ' + bar.front}>
       {members.length > 1 && <span className="translation-count">{`${members.length} 种译法`}</span>}
-      <div className="ingot"><span className="metal-face"><small translate="no" className="notranslate">{bar.frontLang.toUpperCase()}</small>
-        <strong translate="no" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang} className={'notranslate' + (Array.from(bar.front).length > 18 ? ' long-term' : '')}>{bar.front}</strong>
-        {isCracked(bar) && <svg className="fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true"><polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" /></svg>}
-      </span></div><p className="vault-pair"><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span> <span className="pair-arrow" aria-hidden="true">→</span> <span translate="no" className="notranslate" lang={bar.backLang === 'other' ? 'und' : bar.backLang}>{bar.back}</span>{targetLabel(bar, members) && <span>{' · ' + targetLabel(bar, members)}</span>}</p>
+      <VaultIngot bar={bar} /><p className="vault-pair"><span translate="no" className="notranslate" lang={bar.frontLang === 'other' ? 'und' : bar.frontLang}>{bar.front}</span> <span className="pair-arrow" aria-hidden="true">→</span> <span translate="no" className="notranslate" lang={bar.backLang === 'other' ? 'und' : bar.backLang}>{bar.back}</span>{targetLabel(bar, members) && <span>{' · ' + targetLabel(bar, members)}</span>}</p>
       <PurityMeter bar={bar} />
     </a>)}</div>
   </main>

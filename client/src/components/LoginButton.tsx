@@ -1,6 +1,6 @@
 import { useAuth } from '../lib/auth'
 import { useEffect, useId, useRef, useState } from 'react'
-import kanshan from '../assets/kanshan/idle.webp'
+import EngraverMark from './EngraverMark'
 
 export default function LoginButton() {
   const { enabled, user, message, busy, signOut } = useAuth()
@@ -35,8 +35,7 @@ export default function LoginButton() {
           <p translate="no" className="notranslate">{user.nickname}</p><button ref={exit} disabled={busy} onClick={() => void signOut().then(() => setOpen(false))}>{busy ? '退出中…' : '退出'}</button>
         </div>}
       </> : <a className="zhihu-login" href="/api/auth/login" aria-label="知乎登录">
-        {/* 刘看山为知乎官方赛事素材，仅限比赛期间使用；原图等比缩放，不裁切或改色。 */}
-        <img src={kanshan} alt="" /><span className="login-label-desktop">知乎登录</span><span className="login-label-mobile" aria-hidden="true">登录</span>
+        <EngraverMark /><span className="login-label-desktop">知乎登录</span><span className="login-label-mobile" aria-hidden="true">登录</span>
       </a>}
     </div>
     {message && <span className="login-message" role="status">{message}</span>}

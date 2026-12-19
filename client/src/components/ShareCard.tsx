@@ -5,17 +5,17 @@ import { isCracked } from '../lib/purity'
 import { shareMeanings, shareSource, shareSources, characters } from '../lib/share-card'
 import './ShareCard.css'
 import { attributionParts, wordLang } from '../lib/translation'
+import BrokenMetal from './BrokenMetal'
 
 function Face({ term, language, lang, cracked = false, back = false }: { term: string; language: string; lang: string; cracked?: boolean; back?: boolean }) {
   const length = characters(term).length
   const size = length <= 6 ? 94 : length <= 12 ? 72 : 54
-  return <div className={'share-metal ' + (back ? 'share-metal-back' : 'share-metal-front')}>
+  const content = <>
     <span className="share-metal-caption"><span translate="no" className="notranslate">{language}</span><span aria-hidden="true">·</span><span>{back ? '背面' : '正面'}</span></span>
     <strong data-fit="term" style={{ fontSize: size }} translate="no" className="notranslate" lang={wordLang(lang)}>{term}</strong>
-    {cracked && <svg className="share-fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
-      <polyline points="320,35 308,34 303,39 294,38" />
-    </svg>}
+  </>
+  return <div className={'share-metal ' + (back ? 'share-metal-back' : 'share-metal-front') + (cracked ? ' broken-metal' : '')}>
+    {cracked ? <BrokenMetal>{content}</BrokenMetal> : content}
   </div>
 }
 export default function ShareCard({ bar, dedication, qr, exportDate, cardRef }: {
@@ -31,7 +31,7 @@ export default function ShareCard({ bar, dedication, qr, exportDate, cardRef }: 
       <div className="share-faces">
         <Face term={bar.front} language={languages[bar.frontLang]} lang={bar.frontLang} cracked={cracked} />
         <div className="share-translation"><span /><span>译作</span><span /></div>
-        <Face term={bar.back} language={languages[bar.backLang]} lang={bar.backLang} back />
+        <Face term={bar.back} language={languages[bar.backLang]} lang={bar.backLang} back cracked={cracked} />
       </div>
       <div className="share-story">
         {meaning && <section className="share-meanings"><h3>翻译之间丢失了</h3><p>{meaning}</p></section>}

@@ -15,11 +15,8 @@ lost 写 2–4 层，每层都点名选定的 back，说明原词翻译成它之
 - gap 写译词具体丢掉了什么：一个意象？一种体感？一段文化记忆？一种语气？如果 retained 为"完全保留"则写空字符串。
 不得把共同的动作、目的或普通语境差异说成丢失的意义。
 在填写 retained 前，先用 back 的日常义项和常见搭配反向核对：只要目标语言使用者本来就能借常见用法理解这层意思，就标为"完全保留"，不能仅以"不如中文凸显""需要上下文"或语域不同宣称丢失。源词独有的字形、构词物象可以单独成层，但不能把共有的动作、目的或属性夹带进去。"部分保留"层的 gap 只能写剩下真正没有的部分，不得再写已经保留的部分。不要根据示例倒推本词必须有什么 gap。
-chosen_lost 是从 0 开始的索引数组，最多 2 个，不重复；从 retained 为"完全丢失"或"部分保留"的层中按 tangibility 从 high 到 low 排序，选前两层；"完全保留"的层不能选。只有一层合格就选一层，没有合格层就返回 []，不得勉强选层。
 confidence 为 high / mid / low；所有层都有摘录引用时通常为 mid，缺乏摘录支撑时为 low。
-answer 只写词义、译法与摘录分析，建议 300–500 个非空白字符，不讨论魔法、银条的使用或效果。引用摘录用"@答主名 提到……"；作者为"知乎用户"时用"《实际标题》一文提到……"，不用 @。
-answer 不得提及 confidence、tangibility、chosen_lost 或其他字段名，不解释 JSON、字段取值或校验过程。
-只返回 JSON：{"front":"原词","back":"单一译词","lost":[{"meaning":"丢失的意义","cite":[],"tangibility":"high","retained":"完全丢失","gap":"译词具体丢掉了什么"},{"meaning":"另一层","cite":[],"tangibility":"mid","retained":"完全保留","gap":""}],"chosen_lost":[0],"answer":"纯分析正文","confidence":"mid"}。`
+只返回 JSON：{"front":"原词","back":"单一译词","lost":[{"meaning":"丢失的意义","cite":[],"tangibility":"high","retained":"完全丢失","gap":"译词具体丢掉了什么"},{"meaning":"另一层","cite":[],"tangibility":"mid","retained":"完全保留","gap":""}],"confidence":"mid"}。`
 
 export const magicPrompt = `世界观设定：
 - 银条两面刻着一组互为翻译的词。从正面念到背面，翻译过程中丢失的意义会化为实际的效果。方向很重要：产生魔法的是"正面有、背面没有"的那部分。

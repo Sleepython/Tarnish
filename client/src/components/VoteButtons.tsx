@@ -2,10 +2,8 @@ import { useRef, useState, type FormEvent } from 'react'
 import { voteBar } from '../api'
 import ShareButton from './ShareButton'
 import type { SilverBar, Vote } from '../types'
-import { useAuth } from '../lib/auth'
 
 export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChange: (bar: SilverBar) => void }) {
-  const { enabled, user } = useAuth()
   const [editing, setEditing] = useState(false)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
@@ -41,7 +39,6 @@ export default function VoteButtons({ bar, onChange }: { bar: SilverBar; onChang
       <button disabled={busy} aria-expanded={editing} onClick={() => setEditing(true)}><span>{`质疑 · ${bar.challenge}`}</span></button>
       <ShareButton bar={bar} />
     </div>
-    {enabled && !user && <p className="login-vote-hint"><a href="/api/auth/login">知乎登录</a><span>，让投票更可信；也可以直接投票。</span></p>}
     {editing && <form className="challenge-form" onSubmit={challenge}>
       <label><span>你是怎样理解这个词的？</span>
         <textarea autoFocus rows={3} maxLength={500} value={note} disabled={busy} onChange={event => setNote(event.target.value)} placeholder="可以补充你的理解（选填，最多 500 字）" />

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildMessages } from '../src/prompt.ts'
-import { complete, validateContent, finishAnswer } from '../src/llm.ts'
+import { complete, validateContent, generationSchema } from '../src/llm.ts'
 import { ZhihuClient } from '../src/zhihu/client.ts'
 import { MemoryCache } from '../src/stores/browser.ts'
 
@@ -11,7 +11,7 @@ const bar = { front: word, back: 'affinity', confidence: 'mid', magic: '相遇',
   lost: [{ meaning: '相遇', cite: [citations[0].id] }, { meaning: '亲疏', cite: ['unknown'] }],
   answer: '字'.repeat(380) }
 
-test('直答仅传三个字段；仅解析 content，剥离围栏，精确保留字符串 ID', async () => {
+test('保留的直答客户端协议可独立 mock；生成入口拒绝直答；旧文本解析精确保留 ID', async () => {
   const messages = buildMessages(word, 'zh', 'en', citations)
   assert.ok(messages[1].content.includes(citations[0].context))
   assert.ok(!messages[1].content.includes(citations[0].excerpt))
@@ -22,7 +22,9 @@ test('直答仅传三个字段；仅解析 content，剥离围栏，精确保留
     assert.match(req.headers['X-Request-Timestamp'], /^\d{10}$/)
     return Response.json({ choices: [{ message: { content: '```json\n' + JSON.stringify(bar) + '\n```', reasoning_content: 'discard' } }] })
   })
-  const text = await complete({ provider: 'zhida', model: 'zhida-fast-1p5' }, messages, client)
+  await assert.rejects(complete({ provider: 'zhida', model: 'zhida-fast-1p5' }, messages, client), /不再调用知乎直答/)
+  const reply = await client.chat('zhida-fast-1p5', messages)
+  const text = reply.choices[0].message.content
   const parsed = validateContent(text, word, citations)
   assert.equal(parsed.valid, true)
   assert.equal(parsed.citeCount, 2)
@@ -31,20 +33,19 @@ test('直答仅传三个字段；仅解析 content，剥离围栏，精确保留
   assert.equal(parsed.result.confidence, 'low')
 })
 
-test('自然语言、前词不符和过短正文分别报告失败', () => {
+test('自然语言与前词不符失败，短 answer 不再参与校验', () => {
   assert.equal(validateContent('缘分是一种关系', word, citations).valid, false)
   assert.equal(validateContent(JSON.stringify({ ...bar, front: '缘' }), word, citations).valid, false)
-  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '短' }), word, citations).valid, false)
+  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '短' }), word, citations).valid, true)
 })
 
-test('允许无出处的层，已有魔法尾句只保留一次', () => {
+test('允许无出处的层，新结果不包含 answer 或固定尾句', () => {
   const data = { ...bar, lost: bar.lost.map(l => ({ ...l, cite: [] })),
     answer: bar.answer + '。这根银条的魔法效果是：旧效果。' }
   const parsed = validateContent(JSON.stringify(data), word, [])
   assert.ok(parsed.valid)
   assert.deepEqual(parsed.result.lost.map(l => l.cite), [[], []])
-  assert.equal(parsed.result.answer, bar.answer + '。\n\n本条银条的魔法效果是：' + bar.magic)
-  assert.equal(finishAnswer(parsed.result.answer, bar.magic), parsed.result.answer)
+  assert.equal('answer' in parsed.result,false)
 })
 
 test('直答 30001 不重试，不当作模型文本', async () => {
@@ -57,26 +58,17 @@ test('直答 30001 不重试，不当作模型文本', async () => {
   assert.equal(calls, 1)
 })
 
-test('answer 原文与定稿均以 800 字为上限，501–800 只告警一次', t => {
-  const warn = t.mock.method(console, 'warn', () => {})
-  const ending = '本条银条的魔法效果是：' + bar.magic
-  const check = answer => validateContent(JSON.stringify({ ...bar, answer }), word, citations)
-  for (const n of [500, 501, 800, 801]) {
-    const before = warn.mock.callCount()
-    assert.equal(check('字'.repeat(n - ending.length) + ending).valid, n <= 800)
-    assert.equal(warn.mock.callCount() - before, Number(n > 500 && n <= 800))
-  }
-  assert.equal(check('字'.repeat(800)).valid, false) // 追加固定结尾后超限
+test('旧 answer 任意长度可读取；新结果不保留该字段',()=>{
+ for(const n of [0,199,200,299,300,500,501,800,801]){
+  const old={...bar,answer:'字'.repeat(n)}
+  assert.equal(generationSchema.parse(old).answer,old.answer)
+  const checked=validateContent(JSON.stringify(old),word,citations)
+  assert.equal(checked.valid,true);assert.equal('answer' in checked.result,false)
+ }
 })
-
-test('answer 200 字下限：199 失败，200–299 警告通过，300 不警告', t => {
-  const warn = t.mock.method(console, 'warn', () => {})
-  for (const n of [199, 200, 299, 300]) {
-    const before = warn.mock.callCount()
-    const result = validateContent(JSON.stringify({ ...bar, answer: ' 字\n'.repeat(n) }), word, citations)
-    assert.equal(result.valid, n >= 200)
-    assert.equal(warn.mock.callCount() - before, Number(n >= 200 && n < 300))
-  }
-  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '🌿'.repeat(199) }), word, citations).valid, false)
-  assert.equal(validateContent(JSON.stringify({ ...bar, answer: '🌿'.repeat(200) }), word, citations).valid, true)
+test('没有 answer 的银条通过校验，旧 answer 输入不被修改',()=>{
+ const {answer,...current}=bar
+ assert.equal(validateContent(JSON.stringify(current),word,citations).valid,true)
+ const before=JSON.stringify(bar);validateContent(before,word,citations)
+ assert.equal(JSON.stringify(bar),before)
 })

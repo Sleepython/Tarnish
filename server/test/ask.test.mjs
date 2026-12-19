@@ -151,7 +151,7 @@ test('追问每天默认 80，单设备滑动一分钟 3 次，与刻银计数�
 
 test('POST /api/ask 真实本地 HTTP SSE，前端解析缓存及中途错误，缺少银条时不调用', async t => {
   const old = { ...process.env }, realFetch = globalThis.fetch
-  Object.assign(process.env, { DEMO_MODE: 'false', LIVE_MODE: 'false', ASK_DAILY_LIMIT: '80', ZHIHU_ACCESS_SECRET: 'fixture' })
+  Object.assign(process.env, { ZHIHU_ASK_ENABLED: 'true', DEMO_MODE: 'false', LIVE_MODE: 'false', ASK_DAILY_LIMIT: '80', ZHIHU_ACCESS_SECRET: 'fixture' })
   const bar = (await readVaultSeeds())[0]
   let calls = 0
   t.mock.method(globalThis, 'fetch', async () => { calls++; return response(delta('你好，缘分。') + ending) })

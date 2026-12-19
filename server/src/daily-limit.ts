@@ -6,7 +6,7 @@ export class DailyLimitError extends Error {
   constructor() { super('今天的新银已经刻满，去银库看看吧') }
 }
 export class AskDailyLimitError extends Error {
-  constructor() { super('今天刘看山的追问次数已用完，已有回答仍可查看。') }
+  constructor() { super('今天刻银师的追问次数已用完，已有回答仍可查看。') }
 }
 
 const locks = new WeakMap<CacheStore, Promise<void>>()

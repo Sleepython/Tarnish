@@ -1,0 +1,62 @@
+{
+  "version": "de0090b76d1697047baeabece46125d982d15c724be6e9afff51d28ef3ca41dc",
+  "sources": [
+    {
+      "name": "kaikki-en",
+      "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+      "bytes": 534186395,
+      "lastModified": "Fri, 30 Oct 2026 23:08:49 GMT",
+      "local": "kaikki-en.jsonl.gz",
+      "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      "extractionDate": "2026-10-30",
+      "license": "CC BY-SA 4.0",
+      "changes": "Retain word/lang, first five lexical senses plus first three non-archaic/obsolete/rare/dialectal/historical and non-specialist senses; preserve tags/raw_tags/topics, form_of/alt_of, etymology and translations to en/zh/ja/it. Omit examples and media."
+    },
+    {
+      "name": "kaikki-zh",
+      "url": "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl.gz",
+      "bytes": 155996429,
+      "lastModified": "Fri, 30 Oct 2026 23:19:14 GMT",
+      "local": "kaikki-zh.jsonl.gz",
+      "sha256": "9663c01322014cea417fbe4812cc073ca2d6a6998946edb244bf4f26853819c9",
+      "extractionDate": "2026-10-30",
+      "license": "CC BY-SA 4.0",
+      "changes": "Retain word/lang, first five lexical senses plus first three non-archaic/obsolete/rare/dialectal/historical and non-specialist senses; preserve tags/raw_tags/topics, form_of/alt_of, etymology and translations to en/zh/ja/it. Omit examples and media."
+    },
+    {
+      "name": "kaikki-ja",
+      "url": "https://kaikki.org/dictionary/Japanese/kaikki.org-dictionary-Japanese.jsonl.gz",
+      "bytes": 48618944,
+      "lastModified": "Fri, 30 Oct 2026 23:06:33 GMT",
+      "local": "kaikki-ja.jsonl.gz",
+      "sha256": "1e0b1e48498e5af6665bad258c5b713b824ff6cc8f6b7d8d9e33c2ad89838158",
+      "extractionDate": "2026-10-30",
+      "license": "CC BY-SA 4.0",
+      "changes": "Retain word/lang, first five lexical senses plus first three non-archaic/obsolete/rare/dialectal/historical and non-specialist senses; preserve tags/raw_tags/topics, form_of/alt_of, etymology and translations to en/zh/ja/it. Omit examples and media."
+    },
+    {
+      "name": "kaikki-it",
+      "url": "https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl.gz",
+      "bytes": 76647674,
+      "lastModified": "Fri, 30 Oct 2026 22:55:06 GMT",
+      "local": "kaikki-it.jsonl.gz",
+      "sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+      "extractionDate": "2026-10-30",
+      "license": "CC BY-SA 4.0",
+      "changes": "Retain word/lang, first five lexical senses plus first three non-archaic/obsolete/rare/dialectal/historical and non-specialist senses; preserve tags/raw_tags/topics, form_of/alt_of, etymology and translations to en/zh/ja/it. Omit examples and media."
+    },
+    {
+      "name": "cedict",
+      "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "bytes": 3986527,
+      "lastModified": "Sun, 22 Nov 2026 09:16:07 GMT",
+      "local": "cedict.txt.gz",
+      "sha256": "32018f8a8a3a5ac62b9fdf55e8243741d83b92797060240a4707cddf39063810",
+      "extractionDate": "2026-11-22 snapshot",
+      "license": "CC BY-SA 4.0",
+      "changes": "Retain word/lang, first five lexical senses with tags, explicit form_of/alt_of, etymology and translations to en/zh/ja/it with sense/tags; omit examples, media and other languages. CC spelling pairs remain metadata."
+    }
+  ],
+  "schemaVersion": "dictionary-evidence-2.2",
+  "derivedIndex": "CEDICT whole-word English gloss index; Kaikki English exact reverse translations index by target language and word"
+}

@@ -10,7 +10,7 @@ export const excerptSchema = z.object({
   id: z.string().min(1), author: authorSchema, question: z.string().min(1),
   url: z.url({ protocol: /^https?$/ }), excerpt: z.string().min(1),
   keywords: z.array(z.string()),
-  type: z.enum(['Answer', 'Article']),
+  type: z.enum(['Answer', 'Article', 'dictionary']),
   votes: z.number().int().nonnegative().nullable(),
 })
 export function citationText(text: string, keyword = '') {
@@ -18,9 +18,14 @@ export function citationText(text: string, keyword = '') {
 }
 export type Excerpt = z.infer<typeof excerptSchema>
 export type Citation = Excerpt & {
-  source: 'zhihu_search' | 'knowledge' | 'local'
+  source: 'zhihu_search' | 'knowledge' | 'local' | 'dictionary'
   voteUpCount?: number
+  license?: string; licenseUrl?: string; attribution?: string
+  dictionaryRole?: 'source' | 'target'
+  candidateSource?: 'gloss' | 'wiktionary-translations' | 'wiktionary-reverse' | 'cedict-reverse'
+  dictionarySources?: { name: string; url: string; license: string; licenseUrl: string }[]
 }
+export const isDictionaryCitation = (row: Pick<Citation, 'source' | 'type'>) => row.source === 'dictionary' || row.type === 'dictionary'
 export interface Retriever {
   search(word: string, sourceLang: Lang, targetLang: Lang): Promise<RetrievedCitation[]>
 }

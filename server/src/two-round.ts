@@ -1,10 +1,12 @@
 import { z } from 'zod'
+import { randomUUID } from 'node:crypto'
 import { complete, generationSchema, validateContent, roundSampling, type Sampling, type ModelConfig } from './llm.js'
 import { ZhihuError } from './zhihu/client.js'
 import { buildMessages, buildMagicMessages } from './prompt.js'
-import { cleanAnswer } from './bar-normalize.js'
+import { numberEvidence, restoreCites } from './evidence-ids.js'
 import type { Lang, RetrievedCitation } from './retrievers/types.js'
 import type { ZhihuClient } from './zhihu/client.js'
+import type { ForgeProgress } from './stores/types.js'
 
 const count = (value: string) => Array.from(value.replace(/\s/g, '')).length
 const layer = z.object({ meaning: z.string().trim().min(1), cite: z.array(z.string().min(1)), tangibility: z.enum(['high', 'mid', 'low']),
@@ -14,17 +16,17 @@ const layer = z.object({ meaning: z.string().trim().min(1), cite: z.array(z.stri
       ctx.addIssue({ code: 'custom', path: ['gap'], message: '完全保留时 gap 须为空，其余须非空' })
   })
 const rank = { high: 3, mid: 2, low: 1 }
-export const analysisSchema = generationSchema.omit({ magic: true, cost: true, usageScenario: true, lost: true, chosen_lost: true, selected_lost: true }).extend({
-  lost: z.array(layer).min(2).max(4), chosen_lost: z.array(z.number().int().min(0).max(3)).max(2),
-}).strict().superRefine((value, ctx) => {
-  const eligible = value.lost.map((l, index) => ({ ...l, index })).filter(l => l.retained !== '完全保留')
-  const chosen = value.chosen_lost.map(i => value.lost[i])
-  if (new Set(value.chosen_lost).size !== value.chosen_lost.length || chosen.some(l => !l || l.retained === '完全保留'))
-    ctx.addIssue({ code: 'custom', path: ['chosen_lost'], message: '必须选不重复、尚有意义丢失的有效层' })
-  else if (chosen.length !== Math.min(2, eligible.length)
-    || eligible.some(l => !value.chosen_lost.includes(l.index) && chosen.some(c => rank[c.tangibility] < rank[l.tangibility])))
-    ctx.addIssue({ code: 'custom', path: ['chosen_lost'], message: '须选合格层中 tangibility 最高的前两层' })
-})
+export function chooseLost(lost: {retained:string;tangibility:keyof typeof rank}[]) {
+  return lost.map((layer,index)=>({...layer,index})).filter(layer=>layer.retained!=='完全保留')
+    .sort((a,b)=>rank[b.tangibility]-rank[a.tangibility]||a.index-b.index).slice(0,2).map(layer=>layer.index)
+}
+export const analysisSchema = z.preprocess(value=>{
+  if(!value||typeof value!=='object'||Array.isArray(value))return value
+  const {answer:_answer,chosen_lost:_chosen,...data}=value as Record<string,unknown>
+  return data
+},generationSchema.omit({ magic:true,cost:true,usageScenario:true,lost:true,chosen_lost:true,selected_lost:true,answer:true })
+  .extend({lost:z.array(layer).min(2).max(4)}).strict())
+  .transform(data=>({...data,chosen_lost:chooseLost(data.lost)}))
 const inscription = (max: number) => z.string().trim().min(1)
   .refine(v => count(v) <= max, `不得超过 ${max} 字`)
   .refine(v => !/从而|亲身体会|真切感到|让人意识到|掌心|指尖/.test(v), '含禁用措辞')
@@ -37,7 +39,7 @@ export function usesSilverBar(text: string) {
   return silverAction.test(action) && !otherCarrier.test(text)
     && !/银条(?:化为|变成|变为|制成)/u.test(text)
 }
-const effect = z.object({ magic: inscription(30).refine(usesSilverBar, '须以银条操作起句，不得另用其他器物施法') }).strict()
+const effect = z.object({ magic: inscription(30).refine(usesSilverBar, '须以银条操作起句，不得另用其他器物施法') })
 const candidate = effect.extend({ lost_index: z.number().int().min(0).max(3), who_needs_it: z.string().trim().min(1) })
 export const magicSchema = effect.extend({ candidates: z.array(candidate).min(1).max(4), selected: z.number().int().min(0).max(3), selected_lost: z.number().int().min(0).max(3) })
   .strict().refine(v => v.magic === v.candidates[v.selected]?.magic
@@ -65,17 +67,13 @@ export function filterMagic(raw: unknown, chosen: number[]) {
 
 function json(content: string) { return JSON.parse(content.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1')) }
 class AnalysisFormatError extends Error {}
-export function analysisOnly(answer: string) {
-  return cleanAnswer(answer).split(/(?<=[。！？!?；;])|\n+/u)
-    .filter(sentence => !/银条|刻银|魔法(?:效果|是|能|会)|代价(?:是|为)|施法|咒语/.test(sentence)).join('').trim()
-}
 export function validateAnalysis(content: string, word: string, citations: RetrievedCitation[]) {
   let raw
   try { raw = json(content) } catch { throw new AnalysisFormatError('第一轮不是有效 JSON') }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new AnalysisFormatError('第一轮缺少必填字段对象')
   if (raw.confidence === undefined) raw.confidence = Array.isArray(raw.lost) && raw.lost.length > 0
     && raw.lost.every((l: { cite?: unknown[] }) => Array.isArray(l?.cite) && l.cite.length > 0) ? 'mid' : 'low'
-  if (typeof raw.answer === 'string') raw.answer = analysisOnly(raw.answer)
+  raw=restoreCites(raw,numberEvidence(citations).idMap)
   const parsed = analysisSchema.safeParse(raw)
   if (!parsed.success) {
     const missing = parsed.error.issues.filter(issue => issue.path.length > 0
@@ -90,13 +88,14 @@ export function validateAnalysis(content: string, word: string, citations: Retri
   return data
 }
 
-export interface Round { stage: 'analysis' | 'magic'; attempt: number; provider: string; model: string; sampling?: Sampling; messages: ReturnType<typeof buildMessages>; content?: string; elapsedMs: number; error?: string }
+export interface Round { stage: 'analysis' | 'magic' | 'select-back'; attempt: number; provider: string; model: string; sampling?: Sampling; messages: ReturnType<typeof buildMessages>; content?: string; elapsedMs: number; error?: string }
 export async function twoRound(config: ModelConfig, word: string, source: Lang, target: Lang,
   citations: RetrievedCitation[], client: ZhihuClient, record: (round: Round) => void | Promise<void> = () => {}, request = complete,
-  options: { fallbacks?: ModelConfig[]; onStage?: (stage: Round['stage']) => void } = {}) {
+  options: { fallbacks?: ModelConfig[]; onStage?: (stage: Round['stage']) => void; onProgress?:(event:ForgeProgress)=>void } = {}) {
   const sampling = roundSampling()
+  const runId = randomUUID()
   async function call(actual: ModelConfig, stage: Round['stage'], messages: Round['messages'], attempt = 1) {
-    actual = { ...actual, sampling: actual.provider === 'zhida' ? undefined : sampling[stage] }
+    actual = { ...actual, telemetry: { round: stage, fallback: actual !== config, runId }, sampling: actual.provider === 'zhida' ? undefined : sampling[stage === 'select-back' ? 'analysis' : stage] }
     const started = performance.now()
     let content: string
     try { content = await request(actual, messages, client) }
@@ -109,8 +108,10 @@ export async function twoRound(config: ModelConfig, word: string, source: Lang, 
   }
   async function stage<T>(name: Round['stage'], messages: Round['messages'], validate: (text: string) => T) {
     options.onStage?.(name)
+    options.onProgress?.({type:'start',stage:name})
     let failure: unknown
     for (const actual of [config, ...(options.fallbacks ?? [])]) {
+      if(actual!==config)options.onProgress?.({type:'fallback',stage:name})
       try {
         let value: T
         try { value = validate(await call(actual, name, messages)) }
@@ -127,8 +128,9 @@ export async function twoRound(config: ModelConfig, word: string, source: Lang, 
     }
     throw failure
   }
-  const first = await stage('analysis', buildMessages(word, source, target, citations), text => validateAnalysis(text, word, citations))
+  const first = await stage('analysis', buildMessages(word, source, target, numberEvidence(citations).citations), text => validateAnalysis(text, word, citations))
   const analysis = first.value
+  options.onProgress?.({type:'complete',stage:'analysis',back:analysis.back,lost:analysis.lost.map(({meaning})=>({meaning}))})
   if (!analysis.chosen_lost.length) throw Error('没有尚有意义丢失的合格来源层，停止魔法生成')
   const layers = analysis.chosen_lost.map(index => ({ index, meaning: analysis.lost[index].meaning, gap: analysis.lost[index].gap }))
   const second = await stage('magic', buildMagicMessages(word, analysis.back, layers), text => filterMagic(json(text), analysis.chosen_lost))
@@ -137,6 +139,7 @@ export async function twoRound(config: ModelConfig, word: string, source: Lang, 
     usageScenario: magic.candidates[magic.selected].who_needs_it }), word, citations)
   if (!result.valid) throw Error(result.issues.join('；'))
   if (result.unknownIds.length) throw Error('出现未知引用 ID')
+  options.onProgress?.({type:'complete',stage:'magic',magic:result.result.magic,usageScenario:result.result.usageScenario})
   return { result: result.result, analysis, magic, filtering,
     models: { analysis: { model: first.model, provider: first.provider }, magic: { model: second.model, provider: second.provider } } }
 }

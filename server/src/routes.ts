@@ -1,6 +1,7 @@
 import { Router, json, type ErrorRequestHandler } from 'express'
 import { z } from 'zod'
 import { BarService, GenerationError } from './bar-service.js'
+import { ForgeQueueTimeout } from './forge-queue.js'
 import { forgeInput } from './generation.js'
 import { displayCitation } from './retrievers/types.js'
 import { BrowserVoteError, DuplicateVoteError, VoteNoteLimitError, VOTE_NOTE_MAX_LENGTH } from './stores/types.js'
@@ -12,6 +13,7 @@ import { AskService, AskError, askInput } from './ask-service.js'
 import { ZhihuError } from './zhihu/client.js'
 import { apiGuard } from './security.js'
 import { createOAuth, type OAuthOptions } from './auth/oauth.js'
+import { zhihuRetrievalEnabled, zhihuAskEnabled } from './features.js'
 
 const searchInput = z.object({
   word: z.string().trim().min(1).refine(s => Array.from(s).length <= 20),
@@ -27,7 +29,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = [], oauthOptions
   routes.use(apiGuard(), json({ limit: '8kb' }))
   routes.use(auth.router)
   routes.get('/health', (_req, res) => { res.set('Cache-Control', 'no-store').json({ ok: true }) })
-  routes.get('/config', (_req, res) => { res.set('Cache-Control', 'no-store').json({ store: store.mode, loginEnabled: auth.enabled, liveMode: liveMode(), kanshanProps: (process.env.KANSHAN_PROPS ?? 'true').trim().toLowerCase() === 'true' }) })
+  routes.get('/config', (_req, res) => { res.set('Cache-Control', 'no-store').json({ store: store.mode, loginEnabled: auth.enabled, liveMode: liveMode(), zhihuRetrievalEnabled: zhihuRetrievalEnabled(), askEnabled: zhihuAskEnabled() }) })
   routes.post('/search', async (req, res) => {
     // 现场检索只由受限额保护的刻银流程触发，避免公开入口绕过额度控制。
     if (process.env.NODE_ENV === 'production' || process.env.DEMO_MODE === 'true' || liveMode()) {
@@ -52,14 +54,15 @@ export function createRoutes(store: Store, seeds: SilverBar[] = [], oauthOptions
     const heartbeat = setInterval(() => { if (!res.destroyed) res.write(': keep-alive\n\n') }, 10_000)
     res.once('close', () => clearInterval(heartbeat))
     try {
-      const bar = await service.forge(input.data, device, stage => send('stage', { stage }))
+      const bar = await service.forge(input.data, device, stage => send('stage', { stage }),event=>send('progress',event))
       send('result', bar)
     } catch (error) {
       send('error', { error: error instanceof GenerationError || error instanceof DemoCacheMiss || error instanceof DailyLimitError
-        || error instanceof DeviceLimitError ? error.message : '刻银服务暂不可用，请稍后重试。' })
+        || error instanceof DeviceLimitError || error instanceof ForgeQueueTimeout ? error.message : '刻银服务暂不可用，请稍后重试。' })
     } finally { clearInterval(heartbeat); res.end() }
   })
   routes.post('/ask', async (req, res) => {
+    if (!zhihuAskEnabled()) return res.status(403).json({ error: '追问功能暂未开放。' })
     const input = askInput.safeParse(req.body)
     if (!input.success) return res.status(400).json({ error: '请选择银条，并输入 1–200 字的问题。' })
     const device = deviceId(req.get('X-Silver-Device'))
@@ -113,6 +116,7 @@ export function createRoutes(store: Store, seeds: SilverBar[] = [], oauthOptions
     else if (error instanceof DemoCacheMiss) res.status(503).json({ error: error.message })
     else if (error instanceof DailyLimitError) res.status(429).json({ error: error.message })
     else if (error instanceof GenerationError) res.status(502).json({ error: error.message })
+      else if (error instanceof ForgeQueueTimeout) res.status(503).json({ error: error.message })
     else if (error.type === 'entity.parse.failed') res.status(400).json({ error: '请求体不是有效 JSON' })
     else if (error.type === 'entity.too.large') res.status(413).json({ error: '请求体过大' })
     else res.status(500).json({ error: '服务暂时无法完成请求' })

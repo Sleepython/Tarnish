@@ -11,6 +11,8 @@
     "server"
   ],
   "scripts": {
+    "dict": "tsx server/src/dict.ts",
+    "dict:build": "node server/scripts/build-dict-index.mjs",
     "dev": "concurrently -k -n server,client \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build --workspaces",
     "start": "node server/start.mjs",

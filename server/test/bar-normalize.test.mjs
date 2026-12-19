@@ -31,7 +31,7 @@ test('演示语言迁移与 old other 请求兼容，无模型调用', async () 
   }
 })
 
-test('云 Store 和浏览器旧缓存读取同样清理并迁移', async () => {
+test('云 Store 和浏览器旧缓存保留 answer 原文并迁移语言', async () => {
   const seed = (await readVaultSeeds()).find(b => b.front === 'traduttore')
   const old = { ...seed, frontLang: 'other', answer: seed.answer + '\nconfidence 是 high。',
     citations: seed.citations.map(c => ({ ...c, author: '接口未提供作者名' })) }
@@ -48,7 +48,7 @@ test('云 Store 和浏览器旧缓存读取同样清理并迁移', async () => {
   const found = await store.findLatest({ word: 'traduttore', sourceLang: 'it', targetLang: 'zh' })
   assert.equal(found.id, seed.id)
   assert.deepEqual(requestedLanguages, ['it', 'other'])
-  assert.doesNotMatch(found.answer, /confidence/)
+  assert.equal(found.answer, old.answer)
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => JSON.stringify(old) } })
   try { assert.deepEqual(readLocalBar(seed.id), normalizeBar(old)) }
@@ -57,12 +57,11 @@ test('云 Store 和浏览器旧缓存读取同样清理并迁移', async () => {
     else delete globalThis.localStorage
   }
 })
-test('新生成在校验前清理 answer 元信息且保留固定魔法结尾', async () => {
+test('新生成剥离 answer，不再追加固定结尾', async () => {
   const bar = (await readVaultSeeds())[0]
   const result = validateContent(JSON.stringify({ ...bar, answer: bar.answer + '\nconfidence 取 mid。' }), bar.front, bar.citations)
   assert.equal(result.valid, true)
-  assert.doesNotMatch(result.result.answer, /confidence/)
-  assert.ok(result.result.answer.endsWith('本条银条的魔法效果是：' + bar.magic))
+  assert.equal('answer' in result.result, false)
 })
 test('旧文件读时清理，保留 ID、投票、引用 ID 与迁移前后查找', async () => {
   const root = await mkdtemp(join(tmpdir(), 'silver-normalize-'))
@@ -76,7 +75,7 @@ test('旧文件读时清理，保留 ID、投票、引用 ID 与迁移前后查�
     const fresh = await store.getBar(bar.id)
     assert.equal(fresh.frontLang, 'ja')
     assert.equal(fresh.endorse, 7)
-    assert.equal(fresh.answer, '原文。知乎用户 提到……')
+    assert.equal(fresh.answer, old.answer)
     assert.ok(fresh.citations.every(c => c.author === '知乎用户'))
     assert.deepEqual(fresh.citations.map(c => c.id), old.citations.map(c => c.id))
     assert.deepEqual(normalizeBar(fresh), fresh)

@@ -1,27 +1,29 @@
 import { useEffect, useState } from 'react'
 import type { SilverBar as Bar } from '../types'
 import { languages } from './LanguagePicker'
+import BrokenMetal from './BrokenMetal'
 
 function Face({ term, lang, reverse = false, hidden = false, cracked = false }: {
   term?: string; lang?: string; reverse?: boolean; hidden?: boolean; cracked?: boolean
 }) {
-  return <span className={'metal-face' + (reverse ? ' reverse' : '')} aria-hidden={hidden}>
-    {term ? <>
+  const content = term ? <>
       <small className="face-caption"><span translate="no" className="notranslate">{lang?.toUpperCase()}</span><span aria-hidden="true">·</span><span>{reverse ? '背面' : '正面'}</span></small>
       <strong translate="no" lang={lang === 'other' ? 'und' : lang} className={'notranslate' + (Array.from(term).length > 18 ? ' long-term' : '')}>{term}</strong>
       {!reverse && <span className="sheen" />}
       <span className="angle-glint" aria-hidden="true" />
-    </> : <span className="blank-mark"><span aria-hidden="true" translate="no" className="notranslate" lang="zh">缘分</span><span className="idle-glint" /></span>}
-    {cracked && <svg className="fracture" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
-      <polyline points="344,-1 331,18 335,24 320,35 324,43 309,60 312,63 301,77" />
-      <polyline points="320,35 308,34 303,39 294,38" />
-    </svg>}
+    </> : <span className="blank-mark"><span aria-hidden="true" translate="no" className="notranslate" lang="zh">缘分</span><span className="idle-glint" /></span>
+  return <span className={'metal-face' + (reverse ? ' reverse' : '') + (cracked ? ' broken-metal' : '')} aria-hidden={hidden}>
+    {cracked ? <BrokenMetal>{content}</BrokenMetal> : content}
   </span>
 }
 
-export default function SilverBar({ bar, cracked = false }: { bar?: Bar; cracked?: boolean }) {
+export default function SilverBar({ bar, cracked = false,revealBack }: { bar?: Pick<Bar,'front'|'back'|'frontLang'|'backLang'>; cracked?: boolean; revealBack?:boolean }) {
   const [back, setBack] = useState(false)
   const [flipping, setFlipping] = useState(false)
+  useEffect(()=>{
+    if(revealBack===undefined||back===revealBack)return
+    setBack(revealBack);setFlipping(true)
+  },[revealBack,back])
   useEffect(() => {
     if (!flipping) return
     const timer = window.setTimeout(() => setFlipping(false), 800)

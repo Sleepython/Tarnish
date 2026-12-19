@@ -1,0 +1,35 @@
+.broken-metal {
+  --break-shift: 7px;
+  background: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.broken-metal::before { display: none; }
+.broken-piece {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: inherit; border-radius: inherit;
+  background: repeating-linear-gradient(177deg,transparent 0 1px,#fff2 1.4px,transparent 2px 3.8px,#363b400d 4px 4.6px),
+    linear-gradient(178deg,#fff9,transparent 16%,transparent 76%,#51576144),
+    linear-gradient(111deg,#f4f5f7,#b9bcc4 27%,#e6e8ec 49%,#f4f5f7 54%,#a6aab2 80%,#8d9099);
+  box-shadow: inset 1px 2px 1px #ffffffe0, inset -1px -5px 2px #52565e, inset 0 -7px 2px #b9bdc6;
+}
+.broken-piece::before {
+  content: ''; position: absolute; inset: 5px 5px 8px; border: 1px solid #73778150;
+  border-radius: 3px; box-shadow: inset 0 1px #ffffff6b; pointer-events: none;
+}
+.broken-left {
+  clip-path: polygon(0 0,54% 0,51% 18%,53% 32%,48% 49%,51% 64%,47% 81%,49% 100%,0 100%);
+  transform: translate(calc(-1 * var(--break-shift)), -3px) rotate(-1.2deg);
+  transform-origin: 25% 50%;
+}
+.broken-right {
+  clip-path: polygon(54% 0,100% 0,100% 100%,49% 100%,47% 81%,51% 64%,48% 49%,53% 32%,51% 18%);
+  transform: translate(var(--break-shift), 5px) rotate(1.5deg);
+  transform-origin: 75% 50%;
+}
+.broken-edge { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.broken-edge polyline { stroke: #f4f5f7; stroke-width: 5px; }
+.broken-right .broken-edge polyline { stroke: #636a76; stroke-width: 7px; }
+.vault-card .broken-metal { --break-shift: 5px; }
+.share-metal.broken-metal { --break-shift: 10px; }
+@media (max-width: 480px) { .broken-metal { --break-shift: 5px; } }
